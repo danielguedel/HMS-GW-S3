@@ -12,6 +12,7 @@
 #include <esp_mac.h>
 #include <LittleFS.h>
 #include "mqtt_client.h"
+#include <esp_idf_version.h>
 #include <ArduinoJson.h>
 
 static esp_mqtt_client_handle_t _client = nullptr;
@@ -367,8 +368,22 @@ void taskMQTT(void* pvParameters) {
 
     LOG_I(MOD_MQTT, "Starting  -  broker: %s  client: %s", _uri, _clientId);
 
-    // Flat struct API (still supported in ESP-IDF 5.x for backward compatibility).
+    // ESP-IDF 5 nests the client config; the flat layout is IDF 4 (Arduino-ESP32
+    // 2.x, the PlatformIO build) and goes away together with that build.
     esp_mqtt_client_config_t cfg = {};
+#if ESP_IDF_VERSION_MAJOR >= 5
+    cfg.broker.address.uri            = _uri;
+    cfg.credentials.client_id         = _clientId;
+    cfg.session.keepalive             = MQTT_KEEPALIVE_S;
+    cfg.session.last_will.topic       = _lwtTopic;
+    cfg.session.last_will.msg         = "offline";
+    cfg.session.last_will.msg_len     = 7;
+    cfg.session.last_will.retain      = 1;
+    if (strlen(appConfig.mqttUser) > 0) {
+        cfg.credentials.username                = appConfig.mqttUser;
+        cfg.credentials.authentication.password = appConfig.mqttPass;
+    }
+#else
     cfg.uri         = _uri;
     cfg.client_id   = _clientId;
     cfg.keepalive   = MQTT_KEEPALIVE_S;
@@ -380,6 +395,7 @@ void taskMQTT(void* pvParameters) {
         cfg.username = appConfig.mqttUser;
         cfg.password = appConfig.mqttPass;
     }
+#endif
     if (appConfig.mqttTls) {
         // Load the broker CA certificate from LittleFS so it can be updated
         // independently of the firmware (via /updatefs).
@@ -390,7 +406,11 @@ void taskMQTT(void* pvParameters) {
             f.close();
             if (n == sizeof(_caCertPem) - 1)
                 LOG_W(MOD_MQTT, "TLS: /mqtt_ca.pem truncated at %d B (buffer full) - use root CA only, not fullchain", (int)n);
+#if ESP_IDF_VERSION_MAJOR >= 5
+            cfg.broker.verification.certificate = _caCertPem;
+#else
             cfg.cert_pem = _caCertPem;
+#endif
             LOG_I(MOD_MQTT, "TLS: CA cert loaded from /mqtt_ca.pem (%d bytes)", (int)n);
         } else {
             LOG_W(MOD_MQTT, "TLS: /mqtt_ca.pem not found  -  broker cert not verified");

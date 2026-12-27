@@ -1,0 +1,60 @@
+# HMS-GW-S3 on ESP32-S3-DevKitC-1 (N8R8): 8 MB QIO flash, 8 MB octal PSRAM.
+# Hardware part as in esp32s3-idf-test; the rest reproduces the settings of
+# the precompiled Arduino-ESP32 2.0.17 core the PlatformIO build used, where
+# they matter for this firmware.
+CONFIG_IDF_TARGET="esp32s3"
+
+# --- Flash, CPU, PSRAM -------------------------------------------------------
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=0
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+
+# --- Partitions and OTA ------------------------------------------------------
+# Identical to the table deployed gateways have; it must not change, OTA
+# updates cannot rewrite it.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="custom_partitions.csv"
+# The Arduino core marks a booted image valid; deployed bootloaders have
+# rollback enabled as well.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# --- Arduino core ------------------------------------------------------------
+CONFIG_AUTOSTART_ARDUINO=y
+CONFIG_FREERTOS_HZ=1000
+# Core 0 stays reserved for the WiFi/lwIP stack: Arduino loop and its event
+# task run on core 1, like all application tasks.
+CONFIG_ARDUINO_RUN_CORE1=y
+CONFIG_ARDUINO_EVENT_RUN_CORE1=y
+CONFIG_ARDUINO_LOOP_STACK_SIZE=8192
+CONFIG_ARDUHAL_LOG_DEFAULT_LEVEL_ERROR=y
+
+# --- Watchdogs (as in the Arduino 2.0.17 core) -------------------------------
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=300
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+# CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1 is not set
+
+# --- Compiler ----------------------------------------------------------------
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_CXX_EXCEPTIONS=y
+
+# --- Network -----------------------------------------------------------------
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+CONFIG_MBEDTLS_DYNAMIC_FREE_PEER_CERT=y
+CONFIG_MBEDTLS_DYNAMIC_FREE_CONFIG_DATA=y
+
+# --- Console -----------------------------------------------------------------
+# UART0 (GPIO43/44) at 115200, the IDF default.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y

@@ -1,0 +1,63 @@
+name: Build
+
+on:
+  # Every branch, so branch builds can be tried on the esp32-testbench too (it
+  # only takes push and manual builds, never pull request builds).
+  push:
+    paths-ignore:
+      - 'release/manifest.json'
+      - 'app/**'
+      - 'docs/**'
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.5
+
+    steps:
+      # The .claude/skills submodule is private tooling and not needed for the build.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      # Build numbers continue the series of the former PlatformIO builds (last
+      # one: 375). Workflow expressions cannot add, so the offset is applied here.
+      - name: Set build number
+        shell: bash
+        run: echo "BUILD_NUMBER=$((GITHUB_RUN_NUMBER + 400))" >> "$GITHUB_ENV"
+
+      - name: Build firmware and merged image
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . "$IDF_PATH/export.sh"
+          idf.py build
+          idf.py merge-bin -o merged.bin
+
+      # dist/ keeps the paths from flasher_args.json, so the file works unchanged
+      # with the collected images.
+      - name: Collect artifacts
+        shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          python tools/collect_artifacts.py build dist
+
+      - name: Size report
+        shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py size
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware-${{ env.BUILD_NUMBER }}
+          path: dist/
+          if-no-files-found: error
