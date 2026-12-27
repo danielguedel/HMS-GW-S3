@@ -42,13 +42,24 @@ and the template for build setup and artifact layout (`merged.bin`, `flasher_arg
 
 1. Plan and branch: done.
 2. IDF build skeleton (`CMakeLists.txt`, `main/`, `sdkconfig.defaults`, `version.txt`,
-   `.github/workflows/build.yml`, `tools/collect_artifacts.py`), CI build green, size checked.
+   `.github/workflows/build.yml`, `tools/collect_artifacts.py`), CI build green, size checked:
+   done. App 1.27 MB, 36 % of the app slot free.
 3. Flash `merged.bin` on the test board (never the productive gateway), smoke test over the serial
-   console and the web UI.
-4. HMS-GW-S3 slot on the testbench and a boot banner test (`testbench.yml`, `test/`).
-5. OTA test on the test board: install v0.7.2 (PlatformIO build), configure it, then do an
-   Internet update to the IDF build. `/config.json` must survive. No release without this.
-6. `release.yml` publishes an existing build; first release v0.8.0.
+   console and the web UI: done on the testbench. Boots, AP and captive portal without config,
+   WiFi, MQTT, web UI and the manifest check with config.
+4. HMS-GW-S3 slot on the testbench and boot tests (`testbench.yml`, `test/`): done, 3 tests. The
+   slot is still only in `~/bench/bench.yml` on the Pi and shares the board's udev name
+   `/dev/dut-esp32s3-idf-test`; to be committed to esp32-testbench.
+5. OTA test on the test board, done 2026-12-27: flashed v0.7.2 (Build 375: release
+   `firmware.bin` and `littlefs.bin`, bootloader and partition table from the PlatformIO build),
+   configured it through the web UI, then ran the Internet update from the dashboard against a
+   manifest on the Pi pointing to v0.8.0 (Build 407). Firmware and filesystem were downloaded
+   with MD5 check, `/config.json` was backed up, the new LittleFS image (disk v2.1) mounted by the
+   old firmware and the config restored; the old bootloader started `app1` and the IDF firmware
+   marked it valid. Configuration identical before and after (serial `config`).
+   **Not yet tested:** DTU polling (the DTU was offline after dark) and MQTT over TLS.
+6. `release.yml` publishes an existing build; first release v0.8.0. Written; waits for the DTU
+   test and the merge to `main`.
 7. Remove PlatformIO (`platformio.ini`, `version_inc.py`, `include/buildnumber.txt`), update
    CLAUDE.md, README and the specification.
 
@@ -64,3 +75,12 @@ Until step 6 `main` keeps the old PlatformIO release path.
   level still 0), so the "HMS-GW-S3 starting" banner and the LittleFS line never appear; and the
   logger drops lines it cannot get its mutex for within 50 ms, which happens during the boot
   ("All tasks started" is often missing).
+- Pre-existing in v0.7.2: a crash (`InstrFetchProhibited`, PC `0x9`, i.e. a call through a stale
+  pointer) right after "Max failures reached - cooling down" while the DTU was unreachable. The
+  IDF build ran through the same failure cycles for minutes without it. No ELF of Build 375 exists
+  to decode the backtrace (`0x420150f2 0x420151df`); release builds now ship the ELF in the
+  artifact.
+- Internal heap with WiFi, MQTT and web server up: v0.7.2 215 KB free (largest block 188 KB),
+  IDF build 194 KB free (largest block 139 KB). Enough, but less headroom.
+- Harmless: `ssl_client ... (-76)` errors when an HTTPS server closes without TLS close_notify
+  (seen with both versions against the test server).
