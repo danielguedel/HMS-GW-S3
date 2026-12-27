@@ -16,3 +16,10 @@ idf_build_set_property(COMPILE_OPTIONS "-DARDUINO_USB_CDC_ON_BOOT=0" APPEND)
 idf_build_set_property(MINIMAL_BUILD ON)
 
 project(HMS-GW-S3)
+
+# FastLED 3.10.10 includes esp_psram.h but does not list esp_psram in its
+# REQUIRES; add the missing dependency on its target.
+if(TARGET idf::fastled__fastled)
+    idf_component_get_property(fastled_lib fastled__fastled COMPONENT_LIB)
+    target_link_libraries(${fastled_lib} PRIVATE idf::esp_psram)
+endif()
