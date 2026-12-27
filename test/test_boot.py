@@ -23,9 +23,12 @@ def command(console, text, pattern, timeout=5, attempts=2):
 
 def test_boots_with_defaults_into_ap_mode(firmware, console):
     console.reset()
-    console.expect(r"All tasks started", timeout=15)
-    # Without an SSID the STA attempt times out after 15 s, then the AP starts.
+    # Without an SSID the STA attempt times out after 15 s, then the AP and the
+    # captive portal start. (Not "All tasks started": the logger drops lines it
+    # cannot get its mutex for within 50 ms, which happens during the boot.)
+    console.expect(BOOTED, timeout=15)
     console.expect(r"Starting AP  -  SSID: HMS-GW-S3", timeout=30)
+    console.expect(r"DNS captive portal started", timeout=10)
 
 
 def test_version_command_matches_build_info(firmware, console):

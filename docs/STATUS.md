@@ -53,3 +53,14 @@ and the template for build setup and artifact layout (`merged.bin`, `flasher_arg
    CLAUDE.md, README and the specification.
 
 Until step 6 `main` keeps the old PlatformIO release path.
+
+### Findings on the way
+
+- FastLED 3.10.10 lacks `esp_psram` in its component requirements; added from the top-level
+  `CMakeLists.txt`.
+- The LED task overflowed its 3072-byte stack on IDF 5 (FastLED's RMT driver setup); now 6144.
+  Caught by the testbench on the first boot after flashing.
+- Pre-existing, not caused by the migration: log lines before `configLoad()` are dropped (log
+  level still 0), so the "HMS-GW-S3 starting" banner and the LittleFS line never appear; and the
+  logger drops lines it cannot get its mutex for within 50 ms, which happens during the boot
+  ("All tasks started" is often missing).
