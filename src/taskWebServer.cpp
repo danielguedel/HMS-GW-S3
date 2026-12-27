@@ -718,7 +718,7 @@ static bool doUrlOtaPartition(const char* url, int partition, const char* expect
         LOG_I(MOD_OTA, "URL-OTA %s MD5 check enabled: %s", tag, expectedMd5);
     }
 
-    WiFiClient* stream = http.getStreamPtr();
+    auto* stream = http.getStreamPtr();   // WiFiClient* on Arduino 2.x, NetworkClient* on 3.x
     static uint8_t dlBuf[512];
     size_t written  = 0;
     int    lastPct  = -1;

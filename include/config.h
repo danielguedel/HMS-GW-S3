@@ -34,7 +34,9 @@
 #define NEOPIXEL_PIN      LED_PIN   // backward compatibility
 
 // Boot / Factory Reset
-#define BOOT_PIN           0        // BOOT button (GPIO0, internal  -  not part of the IO array)
+#ifndef BOOT_PIN                    // arduino-esp32 3.x defines it already (GPIO0 on the S3)
+  #define BOOT_PIN         0        // BOOT button (GPIO0, internal  -  not part of the IO array)
+#endif
 
 // --- NeoPixel / LED -----------------------------------------------------------
 #define LED_COUNT               1

@@ -71,9 +71,9 @@ static void publishPvData(const DataStore::PvData& pv) {
         opub("2/current",    pv.pv1_i,  2, r);    opub("2/yieldday",   pv.pv1_dE, 3, true);
         opub("2/yieldtotal", pv.pv1_tE, 3, true);
         char buf[16];
-        snprintf(buf, sizeof(buf), "%d", pv.powerLimit);
+        snprintf(buf, sizeof(buf), "%d", (int)pv.powerLimit);
         esp_mqtt_client_publish(_client, (base+"status/limit_relative").c_str(), buf, 0, 0, r?1:0);
-        snprintf(buf, sizeof(buf), "%d", pv.wifiRssi);
+        snprintf(buf, sizeof(buf), "%d", (int)pv.wifiRssi);
         esp_mqtt_client_publish(_client, (base+"dtu/rssi").c_str(), buf, 0, 0, 0);
     } else {
         char buf[16];
