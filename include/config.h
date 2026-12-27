@@ -94,7 +94,7 @@
 #define STACK_MQTT          6144
 #define STACK_WEBSERVER     8192
 #define STACK_GPIO          4096
-#define STACK_LED           3072
+#define STACK_LED           6144    // FastLED 3.10 on IDF 5 (RMT driver init) overflows 3072
 #define STACK_NEOPIXEL      STACK_LED           // backward compatibility
 #define STACK_SERIAL        4096
 #define STACK_SYSMONITOR    3072
