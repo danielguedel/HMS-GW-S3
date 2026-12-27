@@ -1,0 +1,7 @@
+# How the esp32-testbench runs this project's tests.
+name: HMS-GW-S3
+artifact: firmware-*          # name pattern of the GitHub Actions artifact
+chip: esp32s3
+console:
+  baud: 115200
+tests: test/                  # pytest directory
