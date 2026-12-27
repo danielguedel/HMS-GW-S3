@@ -1,107 +1,155 @@
 name: Release
 
+# Publishes an existing build of main instead of building again: the released
+# binaries are exactly the ones the Build workflow produced (and the testbench
+# may have tested), and version and build number come from its build-info.json.
+
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Version (e.g. 0.2.1)'
-        required: true
-        default: '0.2.0'
+      run_id:
+        description: 'Run id of the Build workflow to release (empty: newest successful build of main)'
+        required: false
+        default: ''
       notes:
-        description: 'Release Notes (optional)'
+        description: 'Release notes (optional)'
         required: false
         default: ''
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  build-and-release:
+  release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUN_ID: ${{ github.event.inputs.run_id }}
+      NOTES: ${{ github.event.inputs.notes }}
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main
+          submodules: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      - name: Install PlatformIO
-        run: pip install platformio
-
-      - name: Set FW_VERSION / FW_DATE in platformio.ini
+      # Only builds of main started by a push or by hand: pull request builds
+      # may contain code that is not on main.
+      - name: Select build
+        id: run
         run: |
-          sed -i "s/-D FW_VERSION='\"[^\"]*\"'/-D FW_VERSION='\"${{ github.event.inputs.version }}\"'/" platformio.ini
-          sed -i "s/-D FW_DATE='\"[^\"]*\"'/-D FW_DATE='\"$(date -u +%F)\"'/" platformio.ini
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build.yml --branch main \
+                       --status success --limit 20 --json databaseId,event \
+                       --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].databaseId')
+          fi
+          [ -n "$RUN_ID" ] && [ "$RUN_ID" != "null" ] || { echo "no successful build of main found"; exit 1; }
+          gh run view "$RUN_ID" -R "$GITHUB_REPOSITORY" --json workflowName,headBranch,event,conclusion,headSha > run.json
+          cat run.json
+          python3 - <<'EOF'
+          import json, sys
+          r = json.load(open("run.json"))
+          problems = []
+          if r["workflowName"] != "Build": problems.append(f"workflow is {r['workflowName']!r}, not 'Build'")
+          if r["headBranch"] != "main": problems.append(f"branch is {r['headBranch']!r}, not 'main'")
+          if r["event"] not in ("push", "workflow_dispatch"): problems.append(f"event is {r['event']!r}")
+          if r["conclusion"] != "success": problems.append(f"conclusion is {r['conclusion']!r}")
+          if problems: sys.exit("cannot release this run: " + "; ".join(problems))
+          EOF
+          echo "id=${RUN_ID}" >> "$GITHUB_OUTPUT"
 
-      - name: Build firmware
-        run: pio run -e esp32-s3-devkitc-1
+      - name: Download build artifact
+        run: gh run download "${{ steps.run.outputs.id }}" -R "$GITHUB_REPOSITORY" --pattern 'firmware-*' -D download
 
-      # version_inc.py (extra_scripts = pre:...) increments include/buildnumber.txt
-      # on EVERY `pio run` invocation, including the buildfs step below. Capture the
-      # number right here, immediately after the firmware build, so it matches what
-      # is actually compiled into firmware.bin -  not whatever buildfs bumps it to
-      # afterward (it has no compiled BUILD_NUMBER of its own, but used to throw the
-      # manifest/tag one version ahead of the real firmware -  see commit history
-      # around 2026-06-17 for the resulting OTA-revert false alarm).
-      - name: Read build number
+      # Checks the MD5 of every image against build-info.json and lays out the
+      # release files: firmware.bin (app, for the firmware OTA), littlefs.bin
+      # (filesystem OTA), merged.bin (complete image for a first flash at 0x0).
+      - name: Prepare release files
         id: meta
         run: |
-          BUILD=$(cat include/buildnumber.txt)
-          echo "build=${BUILD}" >> $GITHUB_OUTPUT
-          echo "tag=build-${BUILD}" >> $GITHUB_OUTPUT
-          echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
-
-      - name: Build filesystem image
-        run: pio run -e esp32-s3-devkitc-1 -t buildfs
-
-      - name: Pin buildnumber.txt to the firmware's actual build number
-        run: echo "${{ steps.meta.outputs.build }}" > include/buildnumber.txt
-
-      - name: Compute MD5 checksums
-        id: md5
-        run: |
-          FW_MD5=$(md5sum .pio/build/esp32-s3-devkitc-1/firmware.bin | cut -d' ' -f1)
-          FS_MD5=$(md5sum .pio/build/esp32-s3-devkitc-1/littlefs.bin | cut -d' ' -f1)
-          echo "fw_md5=${FW_MD5}" >> $GITHUB_OUTPUT
-          echo "fs_md5=${FS_MD5}" >> $GITHUB_OUTPUT
-
-      - name: Update manifest.json
-        run: |
-          cat > release/manifest.json << EOF
-          {
-            "version": "${{ steps.meta.outputs.version }}",
-            "buildNumber": ${{ steps.meta.outputs.build }},
-            "url": "https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/firmware.bin",
-            "fs_url": "https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/littlefs.bin",
-            "md5": "${{ steps.md5.outputs.fw_md5 }}",
-            "fs_md5": "${{ steps.md5.outputs.fs_md5 }}",
-            "notes": "${{ github.event.inputs.notes }}"
-          }
+          python3 - <<'EOF'
+          import glob, hashlib, json, os, shutil, sys
+          dirs = glob.glob("download/firmware-*")
+          if len(dirs) != 1: sys.exit(f"expected one firmware artifact, found {dirs}")
+          src = dirs[0]
+          info = json.load(open(os.path.join(src, "build-info.json")))
+          def md5(p): return hashlib.md5(open(p, "rb").read()).hexdigest()
+          for image in [info["merged"], info["app"], info["filesystem"], *info["images"]]:
+              if md5(os.path.join(src, image["file"])) != image["md5"]:
+                  sys.exit(f"MD5 mismatch for {image['file']}")
+          os.makedirs("out")
+          shutil.copy2(os.path.join(src, info["app"]["file"]), "out/firmware.bin")
+          shutil.copy2(os.path.join(src, info["filesystem"]["file"]), "out/littlefs.bin")
+          shutil.copy2(os.path.join(src, info["merged"]["file"]), "out/merged.bin")
+          shutil.copy2(os.path.join(src, "build-info.json"), "out/build-info.json")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"version={info['version']}\n")
+              f.write(f"build={info['buildNumber']}\n")
+              f.write(f"tag=build-{info['buildNumber']}\n")
+              f.write(f"commit={info['commit']}\n")
+              f.write(f"fw_md5={info['app']['md5']}\n")
+              f.write(f"fs_md5={info['filesystem']['md5']}\n")
           EOF
 
-      - name: Commit manifest + buildnumber
+      - name: Refuse to release a build twice
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add release/manifest.json include/buildnumber.txt platformio.ini
-          git commit -m "release: v${{ steps.meta.outputs.version }} build ${{ steps.meta.outputs.build }}" || echo "nothing to commit"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.meta.outputs.tag }}" > /dev/null; then
+            echo "tag ${{ steps.meta.outputs.tag }} exists already"; exit 1
+          fi
+
+      # Written with json.dump, so quotes or newlines in the notes cannot break
+      # the manifest the gateways parse.
+      - name: Update manifest.json
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          BUILD: ${{ steps.meta.outputs.build }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          FW_MD5: ${{ steps.meta.outputs.fw_md5 }}
+          FS_MD5: ${{ steps.meta.outputs.fs_md5 }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{os.environ['TAG']}"
+          manifest = {
+              "version": os.environ["VERSION"],
+              "buildNumber": int(os.environ["BUILD"]),
+              "url": f"{base}/firmware.bin",
+              "fs_url": f"{base}/littlefs.bin",
+              "md5": os.environ["FW_MD5"],
+              "fs_md5": os.environ["FS_MD5"],
+              "notes": os.environ.get("NOTES", ""),
+          }
+          with open("release/manifest.json", "w") as f:
+              json.dump(manifest, f, indent=2)
+              f.write("\n")
+          EOF
+          cat release/manifest.json
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ steps.meta.outputs.commit }}
           name: v${{ steps.meta.outputs.version }} (Build ${{ steps.meta.outputs.build }})
           body: ${{ github.event.inputs.notes }}
           files: |
-            .pio/build/esp32-s3-devkitc-1/firmware.bin
-            .pio/build/esp32-s3-devkitc-1/littlefs.bin
+            out/firmware.bin
+            out/littlefs.bin
+            out/merged.bin
+            out/build-info.json
             deploy/getting-started.sh
             deploy/uninstall.sh
           make_latest: true
+
+      # Last, after the release assets exist: deployed gateways poll this file
+      # and would otherwise find URLs that do not resolve yet.
+      - name: Commit manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add release/manifest.json
+          git commit -m "release: v${{ steps.meta.outputs.version }} build ${{ steps.meta.outputs.build }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
