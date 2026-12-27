@@ -62,3 +62,7 @@ CONFIG_MBEDTLS_DYNAMIC_FREE_CONFIG_DATA=y
 # --- Console -----------------------------------------------------------------
 # UART0 (GPIO43/44) at 115200, the IDF default.
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# The serial console belongs to the gateway's own log and commands: ESP-IDF
+# logs only errors and the bootloader stays quiet, as with the former core.
+CONFIG_LOG_DEFAULT_LEVEL_ERROR=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
