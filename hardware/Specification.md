@@ -155,9 +155,10 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 ### 5.6 Status LED, Buttons
 
 - **[FIXED]** Addressable RGB LED **FZ2812-1204** on +5V with 100 nF, data from GPIO38.
-- **[OPEN] → [PROPOSED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V. With
-  V_IH = 0.7 · VDD the input needs 3.5 V. Proposal: level shifter SN74AHCT1G125 on +5V with
-  33 Ω, as in ECL9370-S3, or supply the LED from 3.3 V if its data sheet allows it.
+- **[PROPOSED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V; with V_IH = 0.7 · VDD
+  the input needs 3.5 V. Level shifter **SN74AHCT1G125** (SOT-23-5) on +5V with 100 nF and 33 Ω
+  in the data line, as in ECL9370-S3 (user, 2026-12-29). Not chosen: the LED on 3.3 V, since its
+  operation there is not assured and its up to 60 mA would load the 3.3 V regulator (5.1).
 - **[FIXED]** Power LED (Würth 155124RV73200, red/green) switched by an N-MOSFET from CHIP_PU,
   1 kΩ per colour.
 - **[FIXED]** RESET button on CHIP_PU and BOOT button on GPIO0, each with 100 nF.
@@ -259,7 +260,7 @@ design during the KiCad import and checked against the data sheets.
 
 1. Power supply module: IRM-02-5 too small, IRM-05/-10 too large; candidates IRM-03-5, RAC05-05SK (5.1)
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
-3. LED data level 3.3 V on a 5 V LED (5.6)
+3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
 4. Relay load and contact rating; X2 in the mains area or not (4, 5.4)
 5. Fuse type and rating (5.1)
 6. Module memory variant, external antenna (5.2)
