@@ -387,12 +387,12 @@ HMS-GW-S3/
 │       ├── getting-started.sh    # Cloud MQTT broker setup (Mosquitto on Docker + Let's Encrypt)
 │       └── uninstall.sh          # Remove the broker installation
 ├── test/
-│   └── test_boot.py              # Boot tests run by the esp32-testbench
-├── .github/workflows/
-│   ├── build.yml                 # Builds every push with ESP-IDF, uploads the firmware-<build> artifact
-│   ├── release.yml               # Manual: publishes an existing build with its manifest
-│   └── pages.yml                 # Auto-deploys software/app/ to GitHub Pages on push
-└── testbench.yml                 # Slot settings for the esp32-testbench
+│   ├── test_boot.py              # Boot tests run by the esp32-testbench
+│   └── testbench.yml             # Slot settings for the esp32-testbench
+└── .github/workflows/
+    ├── build.yml                 # Builds every push with ESP-IDF, uploads the firmware-<build> artifact
+    ├── release.yml               # Manual: publishes an existing build with its manifest
+    └── pages.yml                 # Auto-deploys software/app/ to GitHub Pages on push
 ```
 
 ---

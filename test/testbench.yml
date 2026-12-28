@@ -4,4 +4,4 @@ artifact: firmware-*          # name pattern of the GitHub Actions artifact
 chip: esp32s3
 console:
   baud: 115200
-tests: test/                  # pytest directory
+tests: test/                  # pytest directory, relative to the repository root

@@ -17,8 +17,7 @@ software/        Specification.md (governing for the firmware), code_review.md (
                  ESP-IDF project: CMakeLists.txt, sdkconfig.defaults, dependencies.lock, version.txt,
                  custom_partitions.csv, main/, src/, include/, data/ (dashboard, LittleFS), tools/;
                  app/ (remote PWA), deploy/ (cloud MQTT broker scripts)
-test/            boot tests run by the esp32-testbench
-testbench.yml    testbench settings (must stay in the root)
+test/            boot tests run by the esp32-testbench, testbench.yml (its settings)
 ```
 
 ## Commands
@@ -37,7 +36,7 @@ cd software && idf.py build && idf.py merge-bin -o merged.bin
 esptool.py --chip esp32s3 write_flash 0x0 merged.bin
 ```
 
-The testbench ([esp32-testbench](https://github.com/danielguedel/esp32-testbench), slot `HMS-GW-S3`, see `testbench.yml`) flashes a CI artifact and runs the boot tests in `test/` over the serial console. Beyond that, verify changes with the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `otainfo`, `ledtest`, `loglevel debug`; 115200 baud) or the REST API (`/api/data.json`, `/api/info.json`) against real hardware. Never flash the productive gateway for tests.
+The testbench ([esp32-testbench](https://github.com/danielguedel/esp32-testbench), slot `HMS-GW-S3`, see `test/testbench.yml`) flashes a CI artifact and runs the boot tests in `test/` over the serial console. Beyond that, verify changes with the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `otainfo`, `ledtest`, `loglevel debug`; 115200 baud) or the REST API (`/api/data.json`, `/api/info.json`) against real hardware. Never flash the productive gateway for tests.
 
 **Version and build number:** semver lives in `software/version.txt`; the build number is `GITHUB_RUN_NUMBER + 400` (continues the former PlatformIO series, last one Build 375) and is set only by CI. A release does not rebuild: `.github/workflows/release.yml` (manual) promotes an existing successful Build run on `main` to a GitHub Release `build-<N>` with `manifest.json` as an asset.
 

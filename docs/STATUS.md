@@ -109,7 +109,7 @@ Next steps:
 
 Restructured 2026-12-28 after ECL9370-S3: firmware, dashboard, PWA and broker scripts in
 `software/` (firmware specification now `software/Specification.md`), hardware in `hardware/`,
-`docs/` only for project-wide documents, boot tests stay in `test/`, `testbench.yml` in the root.
+`docs/` only for project-wide documents, boot tests and `testbench.yml` in `test/` (esp32-testbench looks there first since 00d5991).
 
 The OTA manifest is a release asset
 (`https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`) since v0.8.1;
