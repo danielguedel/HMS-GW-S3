@@ -49,8 +49,10 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | X4 | 1 +3V3, 2 GND, 3 IO1, 4 IO2, 5 IO3 | external IOs with supply | 2278351 / 1773604 | [FIXED] |
 | USB-C | – | console and flashing (5.3); designator X1 on the USB sheet collides with X1A/X1B, renumbering **[OPEN]** | Würth 629722000214 | [FIXED] |
 
-- **[OPEN]** Load on the relay contact (SELV or 230 V, current); it decides whether X2 belongs
-  to the mains area (6).
+- **[FIXED]** Load on the relay contact as in ECL9370-S3: 230 V AC loads (pumps, actuators) up to
+  8 A, protected by the installation's line protection (user, 2026-12-29). X2 therefore belongs to
+  the mains area: reinforced insulation between X2/contact side and SELV, and X2 treated as a
+  separate mains potential (it may carry another phase) towards L/N of X1 (6).
 - **[OPEN]** Rated voltage and current of the Phoenix headers and plugs, from their data sheets.
 - **[OPEN]** Labels on the X4 plug say `GPIO0`, `GPIO2`, `GPIO3`; the nets are IO1–IO3 on
   GPIO4, GPIO2, GPIO3. Labels to be aligned with the pin table (5.2).
@@ -137,7 +139,11 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 - **[FIXED]** Relay **HF118F/005-1ZS1** (5 V coil, one changeover contact), N-channel MOSFET low
   side, 10 kΩ gate pull-down (relay off without firmware), freewheeling diode 1N4148 at the coil.
-- **[OPEN]** Contact rating from the data sheet against the load (4).
+- **[OPEN]** Contact rating of the HF118F/005-1ZS1 from the data sheet against 8 A at 250 V AC
+  (NO and NC contact), and the insulation coil–contact for reinforced insulation; if it falls
+  short, a relay as in ECL9370-S3 (Hongfa HF32FV-16, 16 A / 250 V AC, coil–contact 4000 V AC,
+  but only a make contact) or a changeover type with 16 A. Rated current of the X2 header and plug
+  (4).
 
 ### 5.5 External IOs (X4)
 
@@ -261,7 +267,7 @@ design during the KiCad import and checked against the data sheets.
 1. Power supply module: IRM-02-5 too small, IRM-05/-10 too large; candidates IRM-03-5, RAC05-05SK (5.1)
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
 3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
-4. Relay load and contact rating; X2 in the mains area or not (4, 5.4)
+4. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
 5. Fuse type and rating (5.1)
 6. Module memory variant, external antenna (5.2)
 7. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)

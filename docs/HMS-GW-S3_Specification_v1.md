@@ -77,8 +77,10 @@ The device works on its own in the local network. Broker, Home Assistant and app
   HMS-800W-2T (firmware 01.00.xx). External DTU sticks (DTU-Lite, DTU-Pro) are not supported.
 - **[FIXED]** Device and DTU in the same WiFi network; the DTU answers on TCP port 10081.
 - **[FIXED]** Mains supply 230 V AC directly on the device (hardware specification, 5.1).
-- **[OPEN]** Mounting place, ambient temperature and WiFi reception at the installation site;
-  load on the relay.
+- **[FIXED]** Load on the relay as in ECL9370-S3: 230 V AC loads such as pumps or actuators, up
+  to 8 A, protected by the installation's line protection (user, 2026-12-29). The relay contact
+  therefore belongs to the mains area (hardware specification, 4 and 6).
+- **[OPEN]** Mounting place, ambient temperature and WiFi reception at the installation site.
 
 ## 4. Fixed Constraints [FIXED]
 
@@ -204,7 +206,7 @@ the hardware is checked by hand and recorded with date and version in [`STATUS.m
 
 ## 9. Open Points
 
-1. Load on the relay and installation site (3)
+1. Installation site: mounting place, ambient temperature, WiFi reception (3)
 2. MQTT over TLS on the device (5.4)
 3. Known firmware findings: crash after "Max failures reached" seen once on v0.7.2, log lines lost
    during boot ([`STATUS.md`](STATUS.md))
