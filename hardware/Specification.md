@@ -72,29 +72,48 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   3403.0116.11 (T 1 A, 250 V AC, breaking capacity only 50–100 A, data sheet in
   [`datasheets/OMT/`](datasheets/OMT/)); it is replaced by the UMT-H type above.
 - **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
-- **[OPEN]** Module size. The design uses the **IRM-02-5** (2 W, 5 V, 0.4 A). The power budget
-  below exceeds 0.4 A, which would cause brownout resets during WiFi transmission. IRM-05-5 and
-  IRM-10-5 share a larger housing (45.7 × 25.4 × 21.5 mm) that has no room on the board (user,
-  2026-12-29). Candidates noted, not decided:
+- Space in the enclosure (drawing ME 22,5 UT/FE, 2908838, in [`datasheets/ME-22-5/`](datasheets/ME-22-5/)):
+  the PCB stands in a 2 mm guide slot; component side 15.7 ±0.32 mm to the housing wall (worst
+  case 15.38 mm), solder side 1.9 mm (solder joints and flat SMD parts only). The component height
+  limits the module, not the board area.
+- **[PROPOSED]** Module **Mean Well IRM-03-5** (3 W, 5 V, 0.6 A, 37 × 24 × 15 mm): the strongest
+  candidate that fits the height. Not a drop-in for the IRM-02: larger footprint and other pin
+  positions, needs its own footprint. The design uses the IRM-02-5 (0.4 A), which is below the
+  power budget below.
 
-| Module | Output | Size (L × W × H) | Note |
+| Module | Output | Size (L × W × H) | Result |
 |---|---|---|---|
-| Mean Well IRM-02-5 (design) | 2 W, 0.4 A | 33.7 × 22.2 × 15 mm | too weak |
-| Mean Well IRM-03-5 | 3 W, 0.6 A | same housing as IRM-02 (height 15 mm confirmed, length/width to be checked in the drawing) | drop-in; no reserve at about 0.55–0.6 A peak, would need a bulk capacitor for the WiFi peaks and a limited LED brightness |
-| RECOM RAC05-05SK | 5 W, 1 A | 25.4 × 25.4 × 16.5 mm | less board area than the IRM-02, 1.5 mm higher, other footprint; EMC without external parts and pinout to be checked in the data sheet |
+| Mean Well IRM-02-5 (design) | 2 W, 0.4 A | 33.7 × 22.2 × 15 ±0.5 mm | fits the height (tight), too weak |
+| Mean Well IRM-03-5 | 3 W, 0.6 A | 37 × 24 × 15 mm | fits the height (tight), about 20–30 % reserve |
+| RECOM RAC05-05SK | 5 W, 1 A | 25.4 × 25.4 × 16.5 mm | too high, excluded |
+| Mean Well IRM-05-5 / IRM-10-5 | 5 / 10 W | 45.7 × 25.4 × 21.5 mm | too high, excluded |
+
+- **[OPEN]** Height: with the module at its maximum (15.5 mm) and the enclosure at its minimum
+  (15.38 mm) the module touches the wall; the same applies to the IRM-02 of the design. Check in
+  KiCad with the STEP models of enclosure and module (orientation of the PCB in the slot, module
+  seated on the board).
+- **[OPEN]** Bulk capacitor on +5V for the WiFi transmit peaks (for example 220–470 µF, within
+  the module's maximum capacitive load).
 - **[FIXED]** 3.3 V from a linear regulator **SPX1117M3-L-3.3** (SOT-223) on +5V, 10 µF and
-  100 nF at input and output. At 0.5 A it dissipates about 0.85 W; check the copper area for
+  100 nF at input and output. At 0.5 A it dissipates about 0.85 W (1.7 V × 0.5 A); check the copper area for
   cooling **[OPEN]**.
 - **[FIXED]** USB VBUS can supply +5V via diode D2 for flashing without mains.
-- Power budget (estimate, data sheets to be checked):
+- Power budget from the data sheets (worst case: everything at its peak at the same time; the
+  LDO passes the 3.3 V current through, so it counts 1:1 at 5 V):
 
-| Consumer | Rail | Current from 5 V |
-|---|---|---|
-| ESP32-S3 module with WiFi, through the LDO | 3.3 V | peaks about 0.35–0.5 A (Espressif recommends ≥ 500 mA) |
-| CP2102N, power LED | 3.3 V | about 20 mA |
-| Relay K1 (5 V coil, 113 Ω) | 5 V | about 44 mA (data sheet) |
-| WS2812-type LED | 5 V | up to about 60 mA |
-| **Total** | | **about 0.55–0.6 A peak** |
+| Consumer | Rail | Current from 5 V | Source |
+|---|---|---|---|
+| ESP32-S3-WROOM-1U, WiFi transmitting (802.11b, 20.5 dBm, 100 % duty) | 3.3 V | 355 mA peak | WROOM-1 data sheet, table 6-4 |
+| CPU load in addition (240 MHz, both cores, PSRAM) | 3.3 V | up to about 50 mA (margin; the TX value is measured with the CPU idle) | ESP32-S3 data sheet, table 5-9 |
+| CP2102N (only with USB connected) | 3.3 V | about 10 mA | CP2102N data sheet, table 3.2 |
+| SPX1117 ground current, power LED | 3.3 V | about 10 mA | estimate |
+| Relay K1 (5 V coil, 113 Ω) | 5 V | 44 mA | HF118F data sheet |
+| Status LED FZ2812-1204 (3 × 12 mA at full white) | 5 V | up to 37 mA (firmware default brightness 80/255: about 12 mA) | FZ2812 data sheet |
+| **Total** | | **about 0.46–0.51 A peak** | |
+
+- The WiFi peaks last only milliseconds; the average is far lower. The IRM-03-5 covers the worst
+  case with about 20–30 % reserve; the IRM-02-5 does not. Espressif recommends a supply of at least
+  500 mA for the module.
 
 - **[PROPOSED]** Voltage supervisor on CHIP_PU (TLV803, threshold about 2.9 V) in addition to the
   RC, as in ECL9370-S3; Espressif recommends it for slow or unstable supplies.
@@ -276,7 +295,7 @@ design during the KiCad import and checked against the data sheets.
 
 ## 11. Open Points
 
-1. Power supply module: IRM-02-5 too small, IRM-05/-10 too large; candidates IRM-03-5, RAC05-05SK (5.1)
+1. Power supply module: IRM-03-5 proposed (only 0.6 A class fits the 15.7 mm height); confirm, check the height with the STEP models in KiCad, bulk capacitor (5.1)
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
 3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
 4. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
