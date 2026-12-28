@@ -1,5 +1,6 @@
 # ESP-IDF build artifacts (dependencies.lock is committed)
 build/
+!docs/build/
 dist/
 managed_components/
 sdkconfig

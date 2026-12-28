@@ -11,8 +11,9 @@ ESP32-S3 gateway (firmware on Arduino + FreeRTOS, own PCB) that gateways a Hoymi
 Same structure as [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3): a few files in the root, the work in subject folders. Empty folders hold a `.gitkeep`.
 
 ```
-docs/            HMS-GW-S3.md (main document: what the whole gateway can do), STATUS.md (current state,
-                 next steps), manual-src/ (user manual)
+docs/            HMS-GW-S3.md (main document: what the whole gateway can do) and HMS-GW-S3.pdf
+                 (built from it), STATUS.md (current state, next steps), manual-src/ (user manual),
+                 build/ (PDF build: script, Typst template, fonts; optional cover images go in img/)
 hardware/        Specification.md (governing for the hardware), datasheets/, kicad/ (KiCad.md, KiCad project, lib/)
 software/        Specification.md (governing for the firmware), code_review.md (findings history),
                  ESP-IDF project: CMakeLists.txt, sdkconfig.defaults, dependencies.lock, version.txt,
@@ -34,6 +35,10 @@ gh run download <run-id> --pattern 'firmware-*'
 
 # Optional local build (same container as CI; reports build 0 without BUILD_NUMBER)
 cd software && idf.py build && idf.py merge-bin -o merged.bin
+
+# Rebuild docs/HMS-GW-S3.pdf after every change of docs/HMS-GW-S3.md (pandoc, typst, Chrome;
+# same pipeline as the specification PDFs of pve-/netbird-/paperless-provisioning)
+bash docs/build/build-spec-pdf.sh
 
 # Flash the complete image on a test board (bootloader at 0x0 on the S3)
 esptool.py --chip esp32s3 write_flash 0x0 merged.bin
