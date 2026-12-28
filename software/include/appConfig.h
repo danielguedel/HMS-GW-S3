@@ -45,12 +45,12 @@ struct AppConfig {
 
     // GPIO  -  default pin assignment (configurable via the web GUI)
     struct {
-        uint8_t pin;            // default: GPIO1
+        uint8_t pin;            // default: GPIO4
         bool    inverted;
     } relay;
 
     struct {
-        uint8_t pin;             // defaults: GPIO2, GPIO3, GPIO4
+        uint8_t pin;             // defaults: GPIO5, GPIO6, GPIO7
         IoMode  mode;            // IO_OUTPUT / IO_INPUT / IO_RESERVED
         char    altFunction[16]; // purely informational, e.g. "I2C_SDA"  -  does not change behavior
         bool    inverted;

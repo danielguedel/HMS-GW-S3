@@ -599,11 +599,11 @@ struct AppConfig {
 
     // GPIO — default pin assignment (adjustable in the web GUI)
     struct {
-        uint8_t pin;            // default: GPIO1
+        uint8_t pin;            // default: GPIO4
         bool inverted;
     } relay;
     struct {
-        uint8_t pin;             // default: GPIO2, GPIO3, GPIO4
+        uint8_t pin;             // default: GPIO5, GPIO6, GPIO7
         enum { IO_OUTPUT, IO_INPUT, IO_RESERVED } mode;
         char    altFunction[16]; // purely informational, e.g. "I2C_SDA" — does not change behavior
         bool inverted;
@@ -668,20 +668,22 @@ reachable again.
 
 ### 8.1 GPIO Default Pin Assignment
 
+The defaults follow the pin table of the PCB (`hardware/Specification.md` 5.2; until v0.8.1: relay GPIO1, IO1–IO3 GPIO2/3/4). Only a new or factory-reset device takes them; existing devices keep their pins from `config.json`.
+
 | Function | Pin | Mode (Default) | Alt Function (Label) | Configurable |
 |---|---|---|---|---|
-| Relay | GPIO1 | OUTPUT | — | ✅ |
+| Relay | GPIO4 | OUTPUT | — | ✅ |
 | *(internal)* | GPIO0 | BOOT / factory reset | — | — |
-| IO1 | GPIO2 | OUTPUT | "I2C_SDA" | ✅ |
-| IO2 | GPIO3 | OUTPUT | "I2C_SCL" | ✅ |
-| IO3 | GPIO4 | OUTPUT | "ADC1_CH3" | ✅ |
+| IO1 | GPIO5 | OUTPUT | "I2C_SDA" | ✅ |
+| IO2 | GPIO6 | OUTPUT | "I2C_SCL" | ✅ |
+| IO3 | GPIO7 | OUTPUT | "ADC1_CH6" | ✅ |
 | LED (WS2812B) | GPIO38 | — | — | ✅ |
 
 GPIO0 is exclusively reserved for the BOOT button/factory reset (see `BOOT_PIN` in `config.h`) and is not part of the IO array — no API/MQTT access.
 
 `altFunction` is a free-text field (max. 16 characters), purely informational. It indicates what the pin would additionally be suited for according to the ESP32-S3 datasheet, but does not change the firmware logic — IO1–IO3 all start in `OUTPUT` mode and are freely reconfigurable.
 
-GPIO2 (SDA) and GPIO3 (SCL) are reserved for future I2C sensors (temperature, humidity, etc.). In `I2C_RESERVED` mode, the pins are initialized as standard GPIO but marked as "reserved" in the web GUI. The actual I2C implementation will follow in a later version.
+IO1 (GPIO5, SDA) and IO2 (GPIO6, SCL) are reserved for future I2C sensors (temperature, humidity, etc.). In `I2C_RESERVED` mode, the pins are initialized as standard GPIO but marked as "reserved" in the web GUI. The actual I2C implementation will follow in a later version.
 
 All pins are adjustable via the web GUI and stored in `config.json`.
 
@@ -1037,7 +1039,7 @@ software/
     ├── taskDTU.cpp             (TCP + manual Protobuf, no Nanopb)
     ├── taskMQTT.cpp            (esp-mqtt non-blocking, TLS, ESP-IDF 5.x config)
     ├── taskWebServer.cpp       (HTTP API, OTA file+URL, static files, semver check)
-    ├── taskGPIO.cpp            (relay GPIO1, IO1-3)
+    ├── taskGPIO.cpp            (relay GPIO4, IO1-3)
     ├── taskNeoPixel.cpp        (WS2812B GPIO38, state auto-derivation)
     ├── taskSerial.cpp          (console with commands)
     └── taskSysMonitor.cpp      (heap, uptime)

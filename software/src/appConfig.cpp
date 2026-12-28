@@ -82,7 +82,7 @@ void configSetDefaults() {
 
     appConfig.io[2].pin      = IO3_PIN;
     appConfig.io[2].mode     = IO_OUTPUT;
-    strlcpy(appConfig.io[2].altFunction, "ADC1_CH3", sizeof(appConfig.io[2].altFunction));
+    strlcpy(appConfig.io[2].altFunction, "ADC1_CH6", sizeof(appConfig.io[2].altFunction));
     appConfig.io[2].inverted = false;
     appConfig.io[2].pullup   = false;
 

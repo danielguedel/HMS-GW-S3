@@ -12,19 +12,22 @@
 #endif
 
 // --- GPIO Pin Defaults (configurable via the web GUI, persisted in config.json) -
-// Relay
+// Follow the pin table of the PCB (hardware/Specification.md 5.2). Only a new or
+// factory-reset device takes them; existing devices keep the pins in config.json.
+// Relay: no power-up glitch, no strapping function (GPIO1/2 glitch at power-up)
 #ifndef RELAY_PIN
-  #define RELAY_PIN        1    // GPIO1
+  #define RELAY_PIN        4    // GPIO4
 #endif
-// IO1-IO3 (generic IO pins, freely configurable via the web GUI)
+// IO1-IO3 (generic IO pins, freely configurable via the web GUI). The ESP32-S3 has no
+// fixed I2C pins: the GPIO matrix routes SDA/SCL to any GPIO; IO1/IO2 are meant for it.
 #ifndef IO1_PIN
-  #define IO1_PIN          2    // GPIO2  -  suitable for I2C SDA per the ESP32-S3 datasheet
+  #define IO1_PIN          5    // GPIO5  -  X4.3, intended for I2C SDA (ADC1_CH4)
 #endif
 #ifndef IO2_PIN
-  #define IO2_PIN          3    // GPIO3  -  suitable for I2C SCL per the ESP32-S3 datasheet
+  #define IO2_PIN          6    // GPIO6  -  X4.4, intended for I2C SCL (ADC1_CH5)
 #endif
 #ifndef IO3_PIN
-  #define IO3_PIN          4    // GPIO4  -  suitable for ADC1_CH3 per the ESP32-S3 datasheet
+  #define IO3_PIN          7    // GPIO7  -  X4.5, ADC1_CH6
 #endif
 
 // LED (WS2812B onboard)

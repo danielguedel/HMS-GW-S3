@@ -143,23 +143,22 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   - Main criterion for the IOs: IO1/IO2 as I²C (SDA/SCL) for sensor extensions. The ESP32-S3
     has no fixed I²C pins; the GPIO matrix routes SDA and SCL to any free GPIO, so the choice of
     pins does not restrict I²C.
-- Pin table: design state and proposal.
+- **[FIXED]** Pin table (user, 2026-12-29):
 
-| Signal | Design | Firmware default today | Proposal |
+| Signal | First design | Firmware default up to v0.8.1 | PCB and firmware default |
 |---|---|---|---|
-| RELAY | GPIO1 | GPIO1 | **[PROPOSED]** GPIO4: no power-up glitch, no strapping function |
-| IO1 (X4.3), I²C SDA | GPIO4 | GPIO2 | **[PROPOSED]** GPIO5 |
-| IO2 (X4.4), I²C SCL | GPIO2 | GPIO3 | **[PROPOSED]** GPIO6 |
-| IO3 (X4.5) | GPIO3 | GPIO4 | **[PROPOSED]** GPIO7 (off the strapping pin GPIO3) |
-| LED_DATA | GPIO38 | GPIO38 | unchanged |
-| BOOT | GPIO0 | GPIO0 | unchanged |
-| UART0 TX / RX | GPIO43 / 44 | GPIO43 / 44 | unchanged |
+| RELAY | GPIO1 | GPIO1 | **GPIO4**: no power-up glitch, no strapping function |
+| IO1 (X4.3), I²C SDA | GPIO4 | GPIO2 | **GPIO5** |
+| IO2 (X4.4), I²C SCL | GPIO2 | GPIO3 | **GPIO6** |
+| IO3 (X4.5) | GPIO3 | GPIO4 | **GPIO7** (off the strapping pin GPIO3) |
+| LED_DATA | GPIO38 | GPIO38 | GPIO38 |
+| BOOT | GPIO0 | GPIO0 | GPIO0 |
+| UART0 TX / RX | GPIO43 / 44 | GPIO43 / 44 | GPIO43 / 44 |
 
-- GPIO4–7 are ADC1 channels (analogue inputs work with WiFi running) and, side by side on
-  one edge of the module: module pins 4–7, right after EN (WROOM-1 data sheet, figure 3-1).
-- **[OPEN]** Final pin table; then the defaults in `software/include/config.h` (including its
-  misleading I²C comments) and the README pinout follow. Existing devices keep their pins, which
-  are stored in `config.json`.
+- GPIO4–7 are ADC1 channels (analogue inputs work with WiFi running) and lie side by side on one
+  edge of the module: module pins 4–7, right after EN (WROOM-1 data sheet, figure 3-1).
+- The firmware defaults in `software/include/config.h` follow this table. Only a new or
+  factory-reset device takes them; existing devices keep their pins from `config.json`.
 
 ### 5.3 USB and Programming
 
@@ -304,14 +303,13 @@ design during the KiCad import and checked against the data sheets.
 ## 11. Open Points
 
 1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, own footprint, bulk capacitor (5.1)
-2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
-3. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
-4. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
-5. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
-6. ME housing drawing: outline, keep-outs, heights (7)
-7. Creepage and clearance in the layout (6)
-8. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
-9. Manufacturer and assembly (8)
+2. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
+3. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
+4. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
+5. ME housing drawing: outline, keep-outs, heights (7)
+6. Creepage and clearance in the layout (6)
+7. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
+8. Manufacturer and assembly (8)
 
 ## 12. Sources
 

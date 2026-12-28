@@ -21,7 +21,7 @@ Based on [dtuGateway](https://github.com/ohAnd/dtuGateway) by ohAnd (Apache 2.0)
 | 📡 MQTT | Full publish/subscribe · TLS (`mqtts://`, port 8883) · Home Assistant auto-discovery · OpenDTU-compatible mode |
 | 🔌 REST API | JSON endpoints: `/api/data.json`, `/api/info.json`, `/api/gpio`, `/api/dtu`, `/api/config`, `/api/log`, `/api/ota/*` |
 | 🌈 NeoPixel LED | Onboard WS2812B (GPIO38) — 11 states via colour & animation |
-| 🔀 Relay + 3 IO | Switchable via Web GUI, REST API and MQTT · IO1/IO2 (GPIO2/3) suited for future I2C per datasheet |
+| 🔀 Relay + 3 IO | Switchable via Web GUI, REST API and MQTT · IO1/IO2 (GPIO5/6) intended for future I2C |
 | 🔧 Web config | All settings in browser — WiFi (DHCP or static IP), DTU, MQTT, GPIO, System |
 | 🔒 Web GUI protection | Optional username/password (HTTP Basic Auth, covers every route) and a configurable port (default 80) |
 | 💾 Config backup/restore | Download `config.json` from the System tab (WiFi/MQTT/web passwords stripped), restore it later in one upload — restoring re-applies everything except those passwords, which must be re-entered |
@@ -45,14 +45,16 @@ Based on [dtuGateway](https://github.com/ohAnd/dtuGateway) by ohAnd (Apache 2.0)
 | GPIO | Function | Direction | Configurable |
 |---|---|---|---|
 | 38 | NeoPixel LED (onboard WS2812B) | Output | ✅ |
-| 1 | Relay output | Output (ext. driver required) | ✅ |
+| 4 | Relay output | Output (ext. driver required) | ✅ |
 | 0 | BOOT button (internal, not user-configurable) | Input (factory reset: hold > 5 s) | — |
-| 2 | IO1 — generic, suited for I2C SDA per datasheet | Output (default) | ✅ |
-| 3 | IO2 — generic, suited for I2C SCL per datasheet | Output (default) | ✅ |
-| 4 | IO3 — generic, suited for ADC1_CH3 per datasheet | Output (default) | ✅ |
+| 5 | IO1 — generic, intended for I2C SDA | Output (default) | ✅ |
+| 6 | IO2 — generic, intended for I2C SCL | Output (default) | ✅ |
+| 7 | IO3 — generic, ADC1_CH6 | Output (default) | ✅ |
 | 43/44 | Serial TX/RX | Console 115200 baud | — |
 
-> All GPIO assignments (except Serial TX/RX and BOOT) are configurable via the web GUI and saved to `config.json`. IO1–IO3 are generic, fully reconfigurable GPIOs that default to `OUTPUT` — the "suited for" hint is purely informational (`altFunction` field) and does not restrict usage. GPIO2/GPIO3 are earmarked for future I2C sensor support (temperature, humidity etc.), but until that's implemented they behave like any other IO.
+> All GPIO assignments (except Serial TX/RX and BOOT) are configurable via the web GUI and saved to `config.json`. IO1–IO3 are generic, fully reconfigurable GPIOs that default to `OUTPUT` — the "suited for" hint is purely informational (`altFunction` field) and does not restrict usage. IO1/IO2 (GPIO5/GPIO6) are earmarked for future I2C sensor support (temperature, humidity etc.; the ESP32-S3 routes I2C to any GPIO), but until that's implemented they behave like any other IO.
+
+> The defaults follow the pin table of the own PCB (`hardware/Specification.md` 5.2; until v0.8.1: relay GPIO1, IO1–IO3 GPIO2/3/4). They apply only to a new or factory-reset device; an existing gateway keeps its pins from `config.json`. After a factory reset on a board wired for the old defaults, set the pins again in the web GUI.
 
 ---
 
