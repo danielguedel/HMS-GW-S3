@@ -64,10 +64,16 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   before the IRM. A third ferrite connects the shield net `SHLD` to PE. Fuse type and rating
   **[OPEN]**.
 - **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
-- **[OPEN] → [PROPOSED]** Module size. The design uses the **IRM-02-5** (2 W, 5 V, 0.4 A). The
-  power budget below exceeds 0.4 A, which would cause brownout resets during WiFi transmission.
-  Proposal: **IRM-05-5** (5 W, 1 A) or IRM-10-5 (10 W, 2 A, as in ECL9370-S3), chosen by the
-  height in the ME enclosure.
+- **[OPEN]** Module size. The design uses the **IRM-02-5** (2 W, 5 V, 0.4 A). The power budget
+  below exceeds 0.4 A, which would cause brownout resets during WiFi transmission. IRM-05-5 and
+  IRM-10-5 share a larger housing (45.7 × 25.4 × 21.5 mm) that has no room on the board (user,
+  2026-12-29). Candidates noted, not decided:
+
+| Module | Output | Size (L × W × H) | Note |
+|---|---|---|---|
+| Mean Well IRM-02-5 (design) | 2 W, 0.4 A | 33.7 × 22.2 × 15 mm | too weak |
+| Mean Well IRM-03-5 | 3 W, 0.6 A | same housing as IRM-02 (height 15 mm confirmed, length/width to be checked in the drawing) | drop-in; no reserve at about 0.6–0.65 A peak, would need a bulk capacitor for the WiFi peaks and a limited LED brightness |
+| RECOM RAC05-05SK | 5 W, 1 A | 25.4 × 25.4 × 16.5 mm | less board area than the IRM-02, 1.5 mm higher, other footprint; EMC without external parts and pinout to be checked in the data sheet |
 - **[FIXED]** 3.3 V from a linear regulator **SPX1117M3-L-3.3** (SOT-223) on +5V, 10 µF and
   100 nF at input and output. At 0.5 A it dissipates about 0.85 W; check the copper area for
   cooling **[OPEN]**.
@@ -238,7 +244,7 @@ design during the KiCad import and checked against the data sheets.
 
 ## 11. Open Points
 
-1. IRM size: IRM-02-5 too small for the power budget, proposed IRM-05-5 (5.1)
+1. Power supply module: IRM-02-5 too small, IRM-05/-10 too large; candidates IRM-03-5, RAC05-05SK (5.1)
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
 3. LED data level 3.3 V on a 5 V LED (5.6)
 4. Relay load and contact rating; X2 in the mains area or not (4, 5.4)
