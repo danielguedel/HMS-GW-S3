@@ -99,9 +99,10 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 ### 5.2 Processor
 
-- **[FIXED]** Module **ESP32-S3-WROOM-1U** (external antenna via u.FL). Memory variant **[OPEN]**;
-  **[PROPOSED]** N8R8 (8 MB flash, 8 MB octal PSRAM) as the DevKitC-1-N8R8 today, so that
-  `custom_partitions.csv` and `sdkconfig.defaults` stay unchanged.
+- **[FIXED]** Module **ESP32-S3-WROOM-1U-N16R8** (16 MB flash, 8 MB octal PSRAM, external
+  antenna via u.FL), the same module as in ECL9370-S3 (user, 2026-12-29). The firmware runs
+  unchanged: `custom_partitions.csv` and `sdkconfig.defaults` use 8 MB, the upper 8 MB stay free
+  until a partition change (which OTA cannot deliver; only a USB flash).
 - **[FIXED]** Antenna: the gateway sits in a distribution box, the antenna outside the box (user,
   2026-12-29). From the u.FL socket a pigtail to an SMA socket on the ME enclosure, from there an
   antenna cable to the antenna outside. **[OPEN]** Position of the SMA socket on the enclosure
@@ -247,7 +248,7 @@ per ordered revision in `kicad/fabrication/rev-A/`, ….
 | Ferrites mains | 110 Ω / 5.4 A (3 ×) | [FIXED] |
 | Fuse | type and rating [OPEN] | [OPEN] |
 | 3.3 V | SPX1117M3-L-3.3 | [FIXED] |
-| MCU | ESP32-S3-WROOM-1U, variant [OPEN] (proposed N8R8) | [FIXED] (module) |
+| MCU | ESP32-S3-WROOM-1U-N16R8 | [FIXED] |
 | USB-C | Würth 629722000214 | [FIXED] |
 | USB-UART | Silicon Labs CP2102N-A02-GQFN28 | [FIXED] |
 | Relay | Hongfa HF118F/005-1ZS1 | [FIXED] |
@@ -276,7 +277,7 @@ design during the KiCad import and checked against the data sheets.
 3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
 4. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
 5. Fuse rating, after the choice of the power supply module (5.1)
-6. Module memory variant; SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
+6. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
 7. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
 8. ME housing drawing: outline, keep-outs, heights (7)
 9. Creepage and clearance in the layout (6)
