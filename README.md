@@ -247,7 +247,7 @@ manifest.json (release asset)
 >
 > `md5`/`fs_md5` are optional but recommended: if present, the gateway calls `Update.setMD5()` before flashing, so a corrupted download (right byte count, wrong content) is rejected with a clear error instead of silently producing an unbootable image that the ESP32 bootloader rejects on its own — falling back to the previous firmware without any visible error.
 
-Releases do not rebuild anything. Every push runs `.github/workflows/build.yml`; the build number is the GitHub run number plus 400, and the semver comes from `software/version.txt`. `.github/workflows/release.yml` (manually triggered, optional `run_id` and `notes` inputs) takes an existing successful build of `main` — by default the newest — checks its MD5 sums, and publishes it as GitHub Release `build-<N>` with `manifest.json` as an asset, which makes it discoverable by every deployed gateway. Gateways up to v0.8.0 poll `release/manifest.json` on `main` and do not follow redirects; until no gateway uses that URL, the workflow also updates this file. Switch an existing gateway to the new URL in the System config after updating it to v0.8.1 or later.
+Releases do not rebuild anything. Every push runs `.github/workflows/build.yml`; the build number is the GitHub run number plus 400, and the semver comes from `software/version.txt`. `.github/workflows/release.yml` (manually triggered, optional `run_id` and `notes` inputs) takes an existing successful build of `main` — by default the newest — checks its MD5 sums, and publishes it as GitHub Release `build-<N>` with `manifest.json` as an asset, which makes it discoverable by every deployed gateway. Gateways up to v0.8.0 polled `release/manifest.json` on `main`, which no longer exists, and cannot follow the redirect of the new URL; update them once by uploading `firmware.bin` and `littlefs.bin` of a release (`/update`, `/updatefs`), then set the new manifest URL in the System config.
 
 ---
 
@@ -388,8 +388,6 @@ HMS-GW-S3/
 │       └── uninstall.sh          # Remove the broker installation
 ├── test/
 │   └── test_boot.py              # Boot tests run by the esp32-testbench
-├── release/
-│   └── manifest.json             # Legacy manifest for gateways up to v0.8.0 (transition)
 ├── .github/workflows/
 │   ├── build.yml                 # Builds every push with ESP-IDF, uploads the firmware-<build> artifact
 │   ├── release.yml               # Manual: publishes an existing build with its manifest

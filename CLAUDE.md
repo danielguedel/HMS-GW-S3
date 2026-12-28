@@ -19,7 +19,6 @@ software/        Specification.md (governing for the firmware), code_review.md (
                  app/ (remote PWA), deploy/ (cloud MQTT broker scripts)
 test/            boot tests run by the esp32-testbench
 testbench.yml    testbench settings (must stay in the root)
-release/         legacy manifest.json for gateways up to v0.8.0, removed once none polls it
 ```
 
 ## Commands
@@ -40,7 +39,7 @@ esptool.py --chip esp32s3 write_flash 0x0 merged.bin
 
 The testbench ([esp32-testbench](https://github.com/danielguedel/esp32-testbench), slot `HMS-GW-S3`, see `testbench.yml`) flashes a CI artifact and runs the boot tests in `test/` over the serial console. Beyond that, verify changes with the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `otainfo`, `ledtest`, `loglevel debug`; 115200 baud) or the REST API (`/api/data.json`, `/api/info.json`) against real hardware. Never flash the productive gateway for tests.
 
-**Version and build number:** semver lives in `software/version.txt`; the build number is `GITHUB_RUN_NUMBER + 400` (continues the former PlatformIO series, last one Build 375) and is set only by CI. A release does not rebuild: `.github/workflows/release.yml` (manual) promotes an existing successful Build run on `main` to a GitHub Release `build-<N>` with `manifest.json` as an asset (and, for the transition, rewrites `release/manifest.json`).
+**Version and build number:** semver lives in `software/version.txt`; the build number is `GITHUB_RUN_NUMBER + 400` (continues the former PlatformIO series, last one Build 375) and is set only by CI. A release does not rebuild: `.github/workflows/release.yml` (manual) promotes an existing successful Build run on `main` to a GitHub Release `build-<N>` with `manifest.json` as an asset.
 
 **Flashing `merged.bin` (or `spiffs.bin`) over USB erases `/config.json`** on an already-configured device — esptool writes the LittleFS partition directly, bypassing the app's own backup logic. Only the filesystem OTA (`/updatefs` endpoint or the Internet Update flow, both going through the running firmware) preserves the config. Dashboard changes in `software/data/www/` therefore reach a configured device through the filesystem OTA with the `littlefs.bin` of a build.
 
@@ -64,7 +63,7 @@ The user works on this project from two different machines, each with its own Cl
 
 **Config persistence** (`software/src/appConfig.cpp`, `software/include/appConfig.h`): a single `AppConfig` struct serialized to `config.json` on LittleFS. Backup/restore via `/api/config/backup` and `/api/config/restore` strips WiFi/MQTT/web passwords on export; restore re-applies everything else and requires re-entering those passwords.
 
-**OTA / release flow**: the manifest (semver `version` + `buildNumber`, firmware/filesystem URLs + MD5) is polled by deployed gateways for update checks, by default from `https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json` (a redirect; the check follows it). The URL is stored per device in `config.json`, so a new default only reaches newly set-up gateways. `.github/workflows/release.yml` (manual trigger) publishes an existing build of `main` as a GitHub Release with the manifest as an asset; it does not rebuild. Gateways up to v0.8.0 poll `release/manifest.json` on `main` without following redirects; the workflow keeps that file updated until no gateway uses it. Semver comparison always wins over build number; build number is only a tiebreaker for identical semver strings.
+**OTA / release flow**: the manifest (semver `version` + `buildNumber`, firmware/filesystem URLs + MD5) is polled by deployed gateways for update checks, by default from `https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json` (a redirect; the check follows it). The URL is stored per device in `config.json`, so a new default only reaches newly set-up gateways. `.github/workflows/release.yml` (manual trigger) publishes an existing build of `main` as a GitHub Release with the manifest as an asset; it does not rebuild. Gateways up to v0.8.0 cannot follow that redirect and polled `release/manifest.json` on `main`, which no longer exists; update them once by uploading a release's `firmware.bin` and `littlefs.bin` by hand. Semver comparison always wins over build number; build number is only a tiebreaker for identical semver strings.
 
 **ESP32-S3 quirk**: bootloader lives at flash address `0x0`, not `0x1000` as on classic ESP32 — relevant for any manual `esptool.py write_flash` invocation.
 

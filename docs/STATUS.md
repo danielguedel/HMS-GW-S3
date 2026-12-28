@@ -111,12 +111,8 @@ Restructured 2026-12-28 after ECL9370-S3: firmware, dashboard, PWA and broker sc
 `software/` (firmware specification now `software/Specification.md`), hardware in `hardware/`,
 `docs/` only for project-wide documents, boot tests stay in `test/`, `testbench.yml` in the root.
 
-The OTA manifest moves from `release/manifest.json` on `main` to a release asset
-(`https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`). Gateways
-up to v0.8.0 poll the old URL and do not follow redirects; v0.8.1 follows them and has the new
-default. The URL is stored in each gateway's `config.json`. Transition:
-1. Release v0.8.1 (the workflow also updates `release/manifest.json` once more): done 2026-12-28, Build 412.
-2. Update the test board and the productive gateway to v0.8.1.
-3. Only then set the manifest URL on both to the new one (System config); v0.8.0 answers the new
-   URL with "HTTP error 302".
-4. Remove `release/` and the step "Commit legacy manifest" from `release.yml`.
+The OTA manifest is a release asset
+(`https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`) since v0.8.1;
+v0.8.1 follows GitHub's redirect and has this URL as default. Switch done 2026-12-28: v0.8.1
+(Build 412) released, test board and productive gateway updated and set to the new URL,
+`release/` and the transition step in `release.yml` removed.

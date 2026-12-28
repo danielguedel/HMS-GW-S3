@@ -144,17 +144,3 @@ jobs:
             software/deploy/getting-started.sh
             software/deploy/uninstall.sh
           make_latest: true
-
-      # Transition, until every gateway polls the release asset: gateways up to
-      # v0.8.0 poll release/manifest.json on main and do not follow redirects.
-      # Last, after the release assets exist, so its URLs resolve. Remove this
-      # step together with release/ once no gateway uses the old URL.
-      - name: Commit legacy manifest
-        run: |
-          cp out/manifest.json release/manifest.json
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add release/manifest.json
-          git commit -m "release: v${{ steps.meta.outputs.version }} build ${{ steps.meta.outputs.build }}"
-          git pull --rebase origin main
-          git push origin HEAD:main

@@ -1,9 +1,0 @@
-{
-  "version": "0.8.1",
-  "buildNumber": 412,
-  "url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-412/firmware.bin",
-  "fs_url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-412/littlefs.bin",
-  "md5": "7c2dd7ac1722a073867ffb1ded9dd87e",
-  "fs_md5": "65d12cb4f4d1ba9ae33f0c0bd7453df7",
-  "notes": "Repository restructured (software/, hardware/). The update check follows redirects and the default manifest URL is now the release asset .../releases/latest/download/manifest.json; set it in the System config of existing gateways after updating."
-}

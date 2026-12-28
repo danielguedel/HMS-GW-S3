@@ -5,7 +5,6 @@ on:
   # only takes push and manual builds, never pull request builds).
   push:
     paths-ignore:
-      - 'release/manifest.json'
       - 'software/app/**'
       - 'software/deploy/**'
       - 'hardware/**'

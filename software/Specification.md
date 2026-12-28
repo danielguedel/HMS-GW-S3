@@ -791,7 +791,7 @@ In the web GUI under System → OTA:
 
 ### 10.3 Internet OTA Version Check (Manifest)
 
-- `appConfig.otaManifestUrl` points to a JSON manifest (default: `https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`, the manifest asset of the newest release; the check follows the redirect. Gateways up to v0.8.0 use `https://raw.githubusercontent.com/danielguedel/HMS-GW-S3/main/release/manifest.json`, which the release workflow keeps updated during the transition)
+- `appConfig.otaManifestUrl` points to a JSON manifest (default: `https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`, the manifest asset of the newest release; the check follows the redirect. Gateways up to v0.8.0 used `release/manifest.json` on `main`, which was removed after the switch on 2026-12-28; they cannot follow the redirect and are updated once by hand)
 - Automatic check after a WiFi connect; manual trigger via `POST /api/ota/check`
 - The result lands in `DataStore::OtaInfo` (`available`, `version`, `buildNumber`, `url`, `fsUrl`, `md5`, `fsMd5`, `notes`, `lastCheckMs`) and is served via `GET /api/ota/check`
 - The web GUI's "Internet Update" tile shows the result and offers "Install now" (triggers `POST /api/ota/url` with the manifest URLs)
