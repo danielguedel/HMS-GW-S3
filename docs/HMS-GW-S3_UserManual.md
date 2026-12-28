@@ -208,7 +208,7 @@ protection for the whole dashboard.
 ### 5.8 System
 
 The onboard status LED's brightness, the verbosity of the serial diagnostic log, and the URL used
-for automatic Internet update checks (§6.3).
+for automatic Internet update checks (§6.2).
 
 ## 6. The System Tab
 
@@ -231,12 +231,18 @@ your device, you can flash it directly:
 ### 6.2 Internet Update
 
 Checks a version manifest online and offers a one-click install if a newer release is available
-— no file download needed.
+— no file download needed. By default the manifest is that of the latest release of the project
+on GitHub (`https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`).
 
 1. Click **Check**.
 2. If an update is available, an **Install now** button appears — click it to download and flash
    both firmware and filesystem automatically.
 3. If you're already on the latest version, this is shown clearly instead.
+
+> [!WARNING]
+> **Gateways up to v0.8.0** They cannot read the manifest at this address and report "HTTP error
+> 302". Update them once by hand: download `firmware.bin` and `littlefs.bin` of the latest release
+> from GitHub, flash both as in §6.1, then enter the address above in Config → System (§5.8).
 
 ### 6.3 Backup Configuration
 
@@ -283,7 +289,7 @@ reopening the WiFi setup access point without erasing anything — only needs ab
 
 The web dashboard covered in this guide only works while your device is on the same local
 network as the gateway. For access from anywhere — e.g. checking your solar output while away from
-home — a companion Progressive Web App is available at `app/` in the project repository, or
+home — a companion Progressive Web App is available at `software/app/` in the project repository, or
 hosted at the project's GitHub Pages URL.
 
 It talks to the gateway indirectly through a cloud MQTT broker instead of connecting to it

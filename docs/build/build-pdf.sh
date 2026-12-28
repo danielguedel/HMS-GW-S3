@@ -100,5 +100,5 @@ fi
 if [ "$what" = all ] || [ "$what" = manual ]; then
 	build_pdf docs/HMS-GW-S3_UserManual.md docs/HMS-GW-S3_UserManual.pdf "User Manual" \
 		"Web dashboard of the gateway for the Hoymiles HMS-800W-2T solar inverter" \
-		"Firmware v0.7.2 and later"
+		"Firmware v0.8.1"
 fi
