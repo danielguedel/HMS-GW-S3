@@ -98,13 +98,22 @@ first design, schematic revision 0 of 2026-10-29: Phoenix ME housing, IRM, LDO, 
 CP2102N, relay HF118F, filtered IOs, 2-layer PCB), `hardware/kicad/KiCad.md`,
 `hardware/datasheets/`.
 
+Decided 2026-12-29 (details in `hardware/Specification.md`): power supply IRM-03-5 (the
+enclosure leaves 15.7 mm component height), fuse T 1 A UMT-H 3403.0274.11, LED level shifter
+SN74AHCT1G125, module WROOM-1U-N16R8, pin table (relay GPIO4, IO1–IO3 GPIO5–7; firmware defaults
+changed in b478259, not released yet), installation in a distribution box with the SMA socket at
+the front top, IO protection with a small capacitor and TVS diode, X2 rating checked. Data sheets
+in the private submodule `hardware/datasheets/`.
+
 Next steps:
-1. Settle the open points of the specification (section 11), done: IRM-03-5 and level shifter
-   fixed, fuse T 1 A fixed; pin table fixed (firmware defaults follow); SMA at the front top, IO protection with small capacitor and TVS, X2 rating checked;
-   open: capacitor/TVS values, I²C pull-ups, antenna type.
-2. Register the Konnect MCP server for this repo (so far only set up for ECL9370-S3), then
-   import the first design into the KiCad project `hardware/kicad/HMS-GW-S3` with its library.
-3. Schematic, review, layout, fabrication data for rev A.
+1. **Resume here (2026-12-30):** register the Konnect MCP server for this repo (so far only set
+   up for ECL9370-S3), then import the first design from `hardware/altium/` (untracked, local
+   only; Altium project in `HMS-GW-S3/Elektronik/001/40_Implementierung/Layout/`) into the KiCad
+   project `hardware/kicad/HMS-GW-S3` with its library. Delete `hardware/altium/` only after the
+   import has been checked.
+2. Remaining open points of the specification (section 11): capacitor and TVS values, I²C
+   pull-ups, cable length and antenna type, height check of the IRM-03-5 with the STEP models.
+3. Schematic changes from the decisions above, review, layout, fabrication data for rev A.
 
 ## Repository layout and manifest URL
 
