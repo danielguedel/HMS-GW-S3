@@ -390,6 +390,7 @@ HMS-GW-S3/
 │   └── pages.yml             # Auto-deploys app/ to GitHub Pages on push
 ├── CMakeLists.txt            # IDF project
 ├── sdkconfig.defaults        # Chip, flash, PSRAM, watchdog, log settings
+├── dependencies.lock         # Resolved component versions
 ├── custom_partitions.csv
 ├── testbench.yml             # Slot settings for the esp32-testbench
 └── version.txt               # Semver of the firmware

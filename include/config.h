@@ -2,7 +2,7 @@
 
 // --- Firmware Version ---------------------------------------------------------
 #ifndef FW_VERSION
-  #define FW_VERSION "0.7.2"
+  #define FW_VERSION "0.0.0"   // CMake sets the real one from version.txt
 #endif
 #ifndef FW_DATE
   #define FW_DATE __DATE__

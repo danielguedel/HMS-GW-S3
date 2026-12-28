@@ -983,6 +983,7 @@ A terminal window in the web dashboard that mirrors serial output via WebSocket 
 HMS-GW-S3/
 ├── CMakeLists.txt              (ESP-IDF project)
 ├── sdkconfig.defaults          (chip, flash, PSRAM, watchdog, log settings)
+├── dependencies.lock           (resolved component versions)
 ├── version.txt                 (semver)
 ├── custom_partitions.csv
 ├── main/

@@ -1,4 +1,4 @@
-# ESP-IDF build artifacts
+# ESP-IDF build artifacts (dependencies.lock is committed)
 build/
 dist/
 managed_components/
