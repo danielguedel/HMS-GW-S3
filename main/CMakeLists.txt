@@ -1,5 +1,4 @@
-# The sources stay in src/ and include/ (shared with the PlatformIO build until
-# that is removed); this component only points at them.
+# The sources live in src/ and include/; this component only points at them.
 idf_component_register(SRC_DIRS "../src"
                        INCLUDE_DIRS "../include"
                        PRIV_REQUIRES app_update esp_event esp_netif esp_wifi mqtt)

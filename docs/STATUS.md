@@ -1,6 +1,6 @@
 # Status
 
-## Migration from PlatformIO to ESP-IDF (branch `idf-migration`)
+## Migration from PlatformIO to ESP-IDF (done 2026-12-28)
 
 **Goal:** build the firmware only in GitHub Actions with Espressif's own tools (ESP-IDF,
 esptool), no PlatformIO, so that the
@@ -64,10 +64,10 @@ and the template for build setup and artifact layout (`merged.bin`, `flasher_arg
 6. `release.yml` publishes an existing build; first release v0.8.0. Done 2026-12-28: merged to `main`,
    released as v0.8.0 (Build 408). Test board and productive gateway updated over the Internet
    update from the GitHub manifest, configuration kept.
-7. Remove PlatformIO (`platformio.ini`, `version_inc.py`, `include/buildnumber.txt`), update
-   CLAUDE.md, README and the specification.
+7. Remove PlatformIO (`platformio.ini`, `version_inc.py`, `include/buildnumber.txt`, the IDF 4
+   code path in `taskMQTT.cpp`), update CLAUDE.md, README and the specification: done 2026-12-28.
 
-Since step 6 releases come only from the IDF build; PlatformIO files are still in the repo.
+The migration is complete; PlatformIO is no longer part of the repository.
 
 ### Findings on the way
 

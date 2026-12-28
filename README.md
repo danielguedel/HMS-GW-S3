@@ -2,7 +2,7 @@
 
 **ESP32-S3 Gateway for Hoymiles HMS-800W-2T Solar Inverter**
 
-[![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32--S3-orange)](https://platformio.org)
+[![ESP-IDF](https://img.shields.io/badge/ESP--IDF%205.5-Arduino%203.3-orange)](https://docs.espressif.com/projects/esp-idf)
 [![Framework](https://img.shields.io/badge/Framework-Arduino%20%2B%20FreeRTOS-blue)](https://docs.espressif.com/projects/esp-idf)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 
@@ -58,43 +58,34 @@ Based on [dtuGateway](https://github.com/ohAnd/dtuGateway) by ohAnd (Apache 2.0)
 
 ## Quick Start
 
-### 1. Prerequisites
+### 1. Get the firmware
 
-- [PlatformIO](https://platformio.org) (VSCode extension or CLI)
+The firmware is built with ESP-IDF 5.5 and the Arduino core 3.3 (as an IDF component) in GitHub Actions. Every [release](https://github.com/danielguedel/HMS-GW-S3/releases) carries:
 
-### 2. Clone and build
+| File | Content |
+|---|---|
+| `merged.bin` | Complete flash image (bootloader, partition table, firmware, filesystem) for the first flash |
+| `firmware.bin` | Application only, for the firmware OTA |
+| `littlefs.bin` | Filesystem with the dashboard, for the filesystem OTA |
+| `build-info.json` | Version, build number, commit, ESP-IDF version, image offsets |
 
-```bash
-git clone https://github.com/danielguedel/HMS-GW-S3.git
-cd HMS-GW-S3
+Builds of other commits are available as the `firmware-<build>` artifact of the [Build workflow](https://github.com/danielguedel/HMS-GW-S3/actions/workflows/build.yml). To build locally, use the same container as CI (`espressif/idf:v5.5.5`) and run `idf.py build` followed by `idf.py merge-bin -o merged.bin`.
 
-# Build firmware
-pio run -e esp32-s3-devkitc-1
-
-# Flash web assets (LittleFS) — required on first flash
-pio run -e esp32-s3-devkitc-1 -t uploadfs
-
-# Flash firmware
-pio run -e esp32-s3-devkitc-1 -t upload
-
-# Open serial monitor (COM14 pre-configured)
-pio device monitor
-```
-
-> ⚠️ **`uploadfs` over USB erases `/config.json`.** It writes the LittleFS partition directly via esptool, bypassing the app's own backup/restore logic that protects `config.json` during a Filesystem-OTA (`/updatefs` or the Internet Update flow) — those go through the running firmware and back the file up first. A local `uploadfs` does not. After flashing the filesystem locally on an already-configured device, you'll need to re-enter WiFi/DTU/MQTT settings via the captive portal.
-
-### 3. First-time factory flash
+### 2. First-time flash
 
 > ⚠️ **ESP32-S3: Bootloader is at address `0x0` — not `0x1000` like classic ESP32.**
 
 ```bash
-esptool.py --chip esp32s3 --baud 921600 \
-  --before default_reset --after hard_reset write_flash \
-  0x0      .pio/build/esp32-s3-devkitc-1/bootloader.bin \
-  0x8000   .pio/build/esp32-s3-devkitc-1/partitions.bin \
-  0xe000   ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
-  0x10000  .pio/build/esp32-s3-devkitc-1/firmware.bin
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 merged.bin
 ```
+
+Serial console: 115200 baud on UART0 (the USB-UART port of the DevKitC).
+
+> ⚠️ **Flashing over USB erases `/config.json`.** `merged.bin` contains a fresh filesystem image, and esptool bypasses the app's own backup/restore logic that protects `config.json` during a filesystem OTA (`/updatefs` or the Internet Update flow). After a USB flash of an already-configured device, re-enter WiFi/DTU/MQTT settings via the captive portal. Updates of a configured device go through the OTA paths instead.
+
+### 3. Updates
+
+Use the **Internet Update** tile in the web GUI (see [Internet Update Check](#internet-update-check-manifest-based-ota)), or upload `firmware.bin` to `/update` and `littlefs.bin` to `/updatefs`. Both keep the configuration.
 
 ### 4. Initial setup
 
@@ -256,7 +247,7 @@ release/manifest.json
 >
 > `md5`/`fs_md5` are optional but recommended: if present, the gateway calls `Update.setMD5()` before flashing, so a corrupted download (right byte count, wrong content) is rejected with a clear error instead of silently producing an unbootable image that the ESP32 bootloader rejects on its own — falling back to the previous firmware without any visible error.
 
-`.github/workflows/release.yml` (manually triggered, `version` + `notes` inputs) builds firmware and filesystem, publishes a GitHub Release, and updates `release/manifest.json` — so tagging a release is enough to make it discoverable by every deployed gateway.
+Releases do not rebuild anything. Every push runs `.github/workflows/build.yml`; the build number is the GitHub run number plus 400, and the semver comes from `version.txt`. `.github/workflows/release.yml` (manually triggered, optional `run_id` and `notes` inputs) takes an existing successful build of `main` — by default the newest — checks its MD5 sums, publishes it as GitHub Release `build-<N>`, and then updates `release/manifest.json`, which makes it discoverable by every deployed gateway.
 
 ---
 
@@ -320,7 +311,7 @@ taskSysMonitor ──►       ◄── taskLED
 | taskGPIO | 1 | 4 | 4096 | Relay, IO1–IO3, factory reset |
 | taskMQTT | 1 | 3 | 6144 | MQTT publish/subscribe, HA discovery |
 | taskWebServer | 1 | 3 | 8192 | HTTP server, REST API, OTA, captive portal |
-| taskLED | 1 | 2 | 3072 | NeoPixel state machine |
+| taskLED | 1 | 2 | 6144 | NeoPixel state machine |
 | taskSerial | 1 | 2 | 4096 | Serial console commands |
 | taskSysMonitor | 1 | 1 | 3072 | Heap monitor, uptime |
 
@@ -386,12 +377,22 @@ HMS-GW-S3/
 │   └── code_review.md        # Latest code review findings
 ├── release/
 │   └── manifest.json         # Version manifest polled by the Internet update check
+├── main/
+│   ├── CMakeLists.txt        # IDF component: sources from src/ + include/, LittleFS image from data/
+│   └── idf_component.yml     # Arduino core, libraries (component manager)
+├── test/
+│   └── test_boot.py          # Boot tests run by the esp32-testbench
+├── tools/
+│   └── collect_artifacts.py  # Packs the build output into the CI artifact
 ├── .github/workflows/
-│   ├── release.yml           # Manual release workflow: build, publish, update manifest
+│   ├── build.yml             # Builds every push with ESP-IDF, uploads the firmware-<build> artifact
+│   ├── release.yml           # Manual: publishes an existing build, updates the manifest
 │   └── pages.yml             # Auto-deploys app/ to GitHub Pages on push
-├── platformio.ini
+├── CMakeLists.txt            # IDF project
+├── sdkconfig.defaults        # Chip, flash, PSRAM, watchdog, log settings
 ├── custom_partitions.csv
-└── version_inc.py
+├── testbench.yml             # Slot settings for the esp32-testbench
+└── version.txt               # Semver of the firmware
 ```
 
 ---

@@ -2,10 +2,10 @@
 
 **Project:** ESP32-S3 Gateway for Hoymiles HMS-800W-2T
 **Hardware:** ESP32-S3-DevKitC-1-N8R8 (8MB Flash, 8MB PSRAM)
-**Framework:** Arduino / FreeRTOS (PlatformIO)
+**Framework:** Arduino / FreeRTOS (arduino-esp32 3.3 as a component of ESP-IDF 5.5, built in GitHub Actions)
 **Repository:** https://github.com/danielguedel/HMS-GW-S3
 **Date:** 2026-08-11 (PWA gained full control parity with the local dashboard — relay/IO toggles, power-limit set, optimistic UI; relay/IO state now always retained; new `system/fw`/`system/build`/`system/mac` MQTT topics; relay/IO cards gained an active-state border glow)
-**Status:** Implemented and in production (v0.5.2, build number is incremented automatically on every build — see `include/buildnumber.txt`)
+**Status:** Implemented and in production (v0.8.0; semver in `version.txt`, build number = GitHub run number + 400, set by the Build workflow)
 
 ---
 
@@ -169,7 +169,7 @@ bool dsPvValid();
 | taskMQTT | 1 | 3 | 6144 | MQTT connection, publish, subscribe |
 | taskWebServer | 1 | 3 | 8192 | HTTP API, OTA, static files |
 | taskGPIO | 1 | 4 | 4096 | Relay/IO input/output |
-| taskLED | 1 | 2 | 3072 | NeoPixel status indicator |
+| taskLED | 1 | 2 | 6144 | NeoPixel status indicator |
 | taskSerial | 1 | 2 | 4096 | Console commands |
 | taskSysMonitor | 1 | 1 | 3072 | Heap monitoring, uptime |
 
@@ -360,20 +360,18 @@ PubSubClient is synchronous and blocking. `connect()` blocks the thread for >1 s
 ### 5.2 Client: esp_mqtt
 
 ```cpp
-// Non-blocking MQTT client (native ESP-IDF, flat 4.x API)
-// Note: framework-arduinoespressif32 @ 3.x bundles ESP-IDF 4.x →
-//       flat struct fields, NOT the nested 5.x API (broker.address.uri)
+// Non-blocking MQTT client (native ESP-IDF 5.x, nested config struct)
 #include "mqtt_client.h"
 
 esp_mqtt_client_config_t cfg = {};
-cfg.uri         = "mqtt://10.1.1.41:1883";   // or "mqtts://..." when mqttTls=true
-cfg.client_id   = "hmsgws3_406194";           // last 3 bytes of the WiFi MAC, see esp_read_mac()
-cfg.keepalive   = 60;
-cfg.lwt_topic   = "hmsgws3_406194/system/status";  // "<mqttTopic>/system/status"
-cfg.lwt_msg     = "offline";
-cfg.lwt_msg_len = 7;
-cfg.lwt_retain  = 1;
-// TLS (optional): load CA cert from LittleFS and set cfg.cert_pem
+cfg.broker.address.uri        = "mqtt://10.1.1.41:1883";   // or "mqtts://..." when mqttTls=true
+cfg.credentials.client_id     = "hmsgws3_406194";           // last 3 bytes of the WiFi MAC, see esp_read_mac()
+cfg.session.keepalive         = 60;
+cfg.session.last_will.topic   = "hmsgws3_406194/system/status";  // "<mqttTopic>/system/status"
+cfg.session.last_will.msg     = "offline";
+cfg.session.last_will.msg_len = 7;
+cfg.session.last_will.retain  = 1;
+// TLS (optional): load CA cert from LittleFS and set cfg.broker.verification.certificate
 esp_mqtt_client_handle_t client = esp_mqtt_client_init(&cfg);
 esp_mqtt_client_register_event(client, ESP_EVENT_ANY_ID, mqttEventHandler, NULL);
 esp_mqtt_client_start(client);
@@ -392,7 +390,7 @@ if (appConfig.mqttTls) {
         size_t n = f.readBytes(_caCertPem, sizeof(_caCertPem) - 1);
         _caCertPem[n] = '\0';
         f.close();
-        cfg.cert_pem = _caCertPem;  // enables certificate verification
+        cfg.broker.verification.certificate = _caCertPem;  // enables certificate verification
     }
     // Without /mqtt_ca.pem: TLS is still active but broker cert is not verified
 }
@@ -797,7 +795,7 @@ In the web GUI under System → OTA:
 - Automatic check after a WiFi connect; manual trigger via `POST /api/ota/check`
 - The result lands in `DataStore::OtaInfo` (`available`, `version`, `buildNumber`, `url`, `fsUrl`, `md5`, `fsMd5`, `notes`, `lastCheckMs`) and is served via `GET /api/ota/check`
 - The web GUI's "Internet Update" tile shows the result and offers "Install now" (triggers `POST /api/ota/url` with the manifest URLs)
-- GitHub Actions release workflow (`workflow_dispatch` with `version` + `notes`) creates a release + updates `manifest.json`
+- GitHub Actions release workflow (`workflow_dispatch` with optional `run_id` + `notes`) publishes an existing successful build of `main` as release `build-<N>` and then updates `manifest.json`; it does not rebuild
 
 **Version comparison logic (`semverGt()` in `taskWebServer.cpp`):**
 
@@ -983,9 +981,13 @@ A terminal window in the web dashboard that mirrors serial output via WebSocket 
 
 ```
 HMS-GW-S3/
-├── platformio.ini
+├── CMakeLists.txt              (ESP-IDF project)
+├── sdkconfig.defaults          (chip, flash, PSRAM, watchdog, log settings)
+├── version.txt                 (semver)
 ├── custom_partitions.csv
-├── version_inc.py
+├── main/
+│   ├── CMakeLists.txt          (component: src/ + include/, LittleFS image from data/)
+│   └── idf_component.yml       (arduino-esp32, libraries)
 ├── data/
 │   └── www/
 │       └── index.html          (dashboard SPA — "Neon Flow" dark-glow design)
@@ -1014,7 +1016,7 @@ HMS-GW-S3/
     ├── logFile.cpp             (16KB two-file rotation on LittleFS)
     ├── taskWiFi.cpp            (WiFi + NTP as its own task)
     ├── taskDTU.cpp             (TCP + manual Protobuf, no Nanopb)
-    ├── taskMQTT.cpp            (esp-mqtt non-blocking, TLS, ESP-IDF 4.x flat API)
+    ├── taskMQTT.cpp            (esp-mqtt non-blocking, TLS, ESP-IDF 5.x config)
     ├── taskWebServer.cpp       (HTTP API, OTA file+URL, static files, semver check)
     ├── taskGPIO.cpp            (relay GPIO1, IO1-3)
     ├── taskNeoPixel.cpp        (WS2812B GPIO38, state auto-derivation)

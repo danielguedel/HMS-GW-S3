@@ -8,26 +8,25 @@ ESP32-S3 firmware (Arduino + FreeRTOS) that gateways a Hoymiles HMS-800W-2T sola
 
 ## Commands
 
+Builds run only in GitHub Actions with ESP-IDF 5.5 and arduino-esp32 3.3 as an IDF component (`.github/workflows/build.yml`, container `espressif/idf:v5.5.5`). Every push builds; the artifact `firmware-<build>` holds `merged.bin`, the single images at their offsets, `flasher_args.json`, `build-info.json`, the ELF and `dependencies.lock`.
+
 ```bash
-# Build firmware
-pio run -e esp32-s3-devkitc-1
+# Watch the build of the current commit, download its artifact
+gh run list --workflow build.yml --limit 3
+gh run download <run-id> --pattern 'firmware-*'
 
-# Flash web assets (data/www/) to LittleFS — required after any dashboard change,
-# and on first flash of a new device
-pio run -e esp32-s3-devkitc-1 -t uploadfs
+# Optional local build (same container as CI; reports build 0 without BUILD_NUMBER)
+idf.py build && idf.py merge-bin -o merged.bin
 
-# Flash firmware
-pio run -e esp32-s3-devkitc-1 -t upload
-
-# Serial monitor (COM14 / 115200 pre-configured in platformio.ini)
-pio device monitor
+# Flash the complete image on a test board (bootloader at 0x0 on the S3)
+esptool.py --chip esp32s3 write_flash 0x0 merged.bin
 ```
 
-There is no automated test suite (embedded firmware). Verify changes by building, flashing, and using the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `ledtest`, `loglevel debug`) or the REST API (`/api/data.json`, `/api/info.json`) against real or simulated hardware.
+The testbench ([esp32-testbench](https://github.com/danielguedel/esp32-testbench), slot `HMS-GW-S3`, see `testbench.yml`) flashes a CI artifact and runs the boot tests in `test/` over the serial console. Beyond that, verify changes with the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `otainfo`, `ledtest`, `loglevel debug`; 115200 baud) or the REST API (`/api/data.json`, `/api/info.json`) against real hardware. Never flash the productive gateway for tests.
 
-**`pio run` (any target, including a plain build) auto-increments `include/buildnumber.txt`** via `version_inc.py` — expect it to always show as modified in `git status` after building; it is committed as part of normal version tracking, not accidental churn.
+**Version and build number:** semver lives in `version.txt`; the build number is `GITHUB_RUN_NUMBER + 400` (continues the former PlatformIO series, last one Build 375) and is set only by CI. A release does not rebuild: `.github/workflows/release.yml` (manual) promotes an existing successful Build run on `main` to a GitHub Release `build-<N>` and then rewrites `release/manifest.json`.
 
-**`uploadfs` over USB erases `/config.json`** on an already-configured device — it writes LittleFS directly via esptool, bypassing the app's own backup logic that runs during a Filesystem-OTA. Only Filesystem-OTA (`/updatefs` endpoint or the Internet Update flow, both going through the running firmware) preserves config across a filesystem flash.
+**Flashing `merged.bin` (or `spiffs.bin`) over USB erases `/config.json`** on an already-configured device — esptool writes the LittleFS partition directly, bypassing the app's own backup logic. Only the filesystem OTA (`/updatefs` endpoint or the Internet Update flow, both going through the running firmware) preserves the config. Dashboard changes in `data/www/` therefore reach a configured device through the filesystem OTA with the `littlefs.bin` of a build.
 
 ## Conventions
 
@@ -45,7 +44,7 @@ The user works on this project from two different machines, each with its own Cl
 
 **DTU protocol** (`src/taskDTU.cpp`, `include/proto/`): raw TCP to port 10081, 10-byte header (magic `0x48 0x4D`, command, CRC16-MODBUS over payload, total length) + Protobuf payload. Poll sequence per cycle: `AppInfo (0xa3 0x01)` → `RealDataNew (0xa3 0x11)` → `GetConfig (0xa3 0x09)`. The DTU disconnects for ~30s every 5 minutes to sync with the Hoymiles cloud (connections get TCP RST during this window) — `taskDTU` pauses and retries after `dtuCloudPause` rather than treating this as an error.
 
-**Two separate front-ends that share a look but not code**: `data/www/index.html` is the local dashboard, served from the device's own LittleFS and talking to the gateway's REST API directly. `app/` is an independent standalone PWA (deployed separately via GitHub Pages, see `.github/workflows/pages.yml`) that never talks to the gateway directly — it connects to the MQTT broker over WebSocket (port 9001), so it needs the cloud MQTT broker setup (`deploy/getting-started.sh`, Mosquitto+TLS) to be reachable from outside the LAN. Changes to one do not affect the other, and dashboard changes to `data/www/` require an `uploadfs` to take effect on device.
+**Two separate front-ends that share a look but not code**: `data/www/index.html` is the local dashboard, served from the device's own LittleFS and talking to the gateway's REST API directly. `app/` is an independent standalone PWA (deployed separately via GitHub Pages, see `.github/workflows/pages.yml`) that never talks to the gateway directly — it connects to the MQTT broker over WebSocket (port 9001), so it needs the cloud MQTT broker setup (`deploy/getting-started.sh`, Mosquitto+TLS) to be reachable from outside the LAN. Changes to one do not affect the other, and dashboard changes to `data/www/` take effect on device only with a new filesystem image (filesystem OTA or a full flash).
 
 **Config persistence** (`src/appConfig.cpp`, `include/appConfig.h`): a single `AppConfig` struct serialized to `config.json` on LittleFS. Backup/restore via `/api/config/backup` and `/api/config/restore` strips WiFi/MQTT/web passwords on export; restore re-applies everything else and requires re-entering those passwords.
 

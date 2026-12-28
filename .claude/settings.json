@@ -1,10 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(pio run:*)",
-      "Bash(pio device monitor:*)",
-      "Bash(pio test:*)",
-      "Bash(pio check:*)",
+      "Bash(idf.py build:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run list:*)",
       "Bash(git status)",
       "Bash(git diff:*)",
       "Bash(git log:*)"

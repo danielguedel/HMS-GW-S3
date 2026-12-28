@@ -1,9 +1,4 @@
-# PlatformIO build artifacts
-.pio/
-.pioenvs/
-.piolibdeps/
-
-# ESP-IDF build artifacts (dependencies.lock IS committed)
+# ESP-IDF build artifacts
 build/
 dist/
 managed_components/
