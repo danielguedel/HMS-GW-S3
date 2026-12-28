@@ -1,9 +1,9 @@
 {
-  "version": "0.8.0",
-  "buildNumber": 408,
-  "url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-408/firmware.bin",
-  "fs_url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-408/littlefs.bin",
-  "md5": "06926f5e68e8e9e00fa64bde77a6cf7e",
-  "fs_md5": "de74df21438ee082180c949601044e65",
-  "notes": "Firmware now built with ESP-IDF 5.5 and Arduino core 3.3 in GitHub Actions (PlatformIO no longer used for releases). OTA from v0.7.2 keeps the configuration."
+  "version": "0.8.1",
+  "buildNumber": 412,
+  "url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-412/firmware.bin",
+  "fs_url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-412/littlefs.bin",
+  "md5": "7c2dd7ac1722a073867ffb1ded9dd87e",
+  "fs_md5": "65d12cb4f4d1ba9ae33f0c0bd7453df7",
+  "notes": "Repository restructured (software/, hardware/). The update check follows redirects and the default manifest URL is now the release asset .../releases/latest/download/manifest.json; set it in the System config of existing gateways after updating."
 }
