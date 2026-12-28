@@ -61,12 +61,13 @@ and the template for build setup and artifact layout (`merged.bin`, `flasher_arg
    values plausible, MQTT and dashboard checked by the user, 18.7 h uptime including a night
    with the DTU unreachable, 174 KB heap free.
    **Not yet tested:** MQTT over TLS.
-6. `release.yml` publishes an existing build; first release v0.8.0. Written; DTU test passed, merged
-   to `main` on 2026-12-28.
+6. `release.yml` publishes an existing build; first release v0.8.0. Done 2026-12-28: merged to `main`,
+   released as v0.8.0 (Build 408). Test board and productive gateway updated over the Internet
+   update from the GitHub manifest, configuration kept.
 7. Remove PlatformIO (`platformio.ini`, `version_inc.py`, `include/buildnumber.txt`), update
    CLAUDE.md, README and the specification.
 
-Until step 6 `main` keeps the old PlatformIO release path.
+Since step 6 releases come only from the IDF build; PlatformIO files are still in the repo.
 
 ### Findings on the way
 
