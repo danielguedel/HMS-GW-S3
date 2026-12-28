@@ -19,7 +19,7 @@ the documents of the parts.
 | [`hardware/kicad/KiCad.md`](../hardware/kicad/KiCad.md) | How to work in KiCad |
 | [`software/Specification.md`](../software/Specification.md) | Firmware: tasks, DataStore, DTU protocol, MQTT, web, OTA, configuration |
 | [`software/code_review.md`](../software/code_review.md) | Findings and fixes of the firmware, history |
-| [`manual-src/`](manual-src/) | User manual |
+| [`HMS-GW-S3_UserManual.md`](HMS-GW-S3_UserManual.md) | User manual of the web dashboard |
 
 **Terms:** **Gateway** or HMS-GW-S3 is the whole system. **Device** is the PCB with the firmware in
 its enclosure. **Dashboard** is the web page served by the device. **App** is the remote PWA,

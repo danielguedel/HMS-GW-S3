@@ -1,4 +1,6 @@
-// pandoc template (Typst) for the specification - docs/build/build-spec-pdf.sh.
+// pandoc template (Typst) for the specification and the user manual -
+// docs/build/build-pdf.sh. The metadata doc-kind (Specification, User Manual)
+// names the document on the cover and in the page head.
 //
 // Same build and layout as the specifications of pve-, netbird- and
 // paperless-provisioning (taken over from paperless-provisioning). Colours
@@ -8,6 +10,7 @@
 // Fonts: Montserrat (headings), Inter (text), in docs/build/fonts (OFL).
 // DejaVu Sans Mono (code) is built into Typst and works with --ignore-system-fonts.
 // Images are optional: without cover-image or header-logo the places stay empty.
+// GitHub alerts (> [!TIP], > [!WARNING]) become callout boxes (docs/build/alerts.lua).
 
 #let ink = rgb("#16161f")
 #let ink-soft = rgb("#333333")
@@ -25,6 +28,7 @@
 #let doc-title = [$title$]
 #let doc-subtitle = [$subtitle$]
 #let doc-short = "$short-title$"
+#let doc-kind = "$doc-kind$"
 #let doc-version = "$version$"
 #let doc-date = "$date$"
 #let doc-status = "$status$"
@@ -55,7 +59,7 @@
       align(right, text(font: head-font, weight: 700, size: 10pt, fill: rgb("#c8c8c8"), doc-author)),
     )
     #v(1fr)
-    #text(font: head-font, weight: 700, size: 10pt, fill: brand, tracking: 1.5pt)[SPECIFICATION]
+    #text(font: head-font, weight: 700, size: 10pt, fill: brand, tracking: 1.5pt)[#upper(doc-kind)]
     #v(-1pt)
     #text(font: head-font, weight: 700, size: 34pt, doc-short)
     #v(0pt)
@@ -74,7 +78,7 @@
     #set text(size: 9pt)
     #grid(columns: (1fr, 1fr), column-gutter: 14mm, row-gutter: 0pt,
       ..(
-        ([Document], [#doc-short — Specification]),
+        ([Document], [#doc-short — #doc-kind]),
         ([Date], [Version #doc-version of #doc-date]),
         ([Status], [#doc-status]),
         ([Author], [#doc-author]),
@@ -97,7 +101,7 @@
     let page = here().page()
     let chapters = query(heading.where(level: 1)).filter(h => h.location().page() <= page)
     grid(columns: (1fr, auto),
-      [#doc-short · Specification],
+      [#doc-short · #doc-kind],
       if chapters.len() > 0 { chapters.last().body } else { [] })
     v(-3pt)
     line(length: 100%, stroke: 0.5pt + hairline)
@@ -149,6 +153,18 @@
 #show raw.where(block: false): it => box(fill: surface-1, inset: (x: 2.5pt), outset: (y: 2pt), radius: 2pt, it)
 #show raw.where(block: true): it => block(width: 100%, fill: surface-1, inset: (x: 9pt, y: 7pt),
   radius: 3pt, stroke: (left: 2.5pt + brand), breakable: false, it)
+
+// ---------------------------------------------------------------- Callouts
+// note, tip, important: cyan; warning, caution: pink (as in the user manual)
+#let callout(kind, label, body) = {
+  let c = if kind in ("warning", "caution") { brand-2 } else { brand }
+  block(width: 100%, fill: c.lighten(90%), inset: (x: 10pt, y: 7pt), radius: 3pt,
+    stroke: (left: 3pt + c), breakable: false, above: 3mm, below: 4mm)[
+    #text(font: head-font, weight: 700, size: 7.5pt, fill: c, tracking: 0.6pt, upper(label))
+    #v(-1mm)
+    #body
+  ]
+}
 
 // ---------------------------------------------------------------- Lists, images
 #set list(indent: 2pt, body-indent: 6pt, marker: text(fill: ink-muted)[•])
