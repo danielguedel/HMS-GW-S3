@@ -35,10 +35,10 @@ hardware/kicad/fabrication/*
 
 # Secrets / local config — never commit these
 secrets.h
-include/secrets.h
+software/include/secrets.h
 
 # Runtime config written by device — not part of source
-data/config.json
+software/data/config.json
 
 
 # macOS

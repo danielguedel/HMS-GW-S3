@@ -786,16 +786,16 @@ In the web GUI under System → OTA:
 - Firmware and filesystem updates run sequentially — both flags are set before each `LOG_I` to avoid a race condition with the reboot (fix in commit `07ffd0d`)
 - No WebSocket/live progress in the browser — status is polled via `GET /api/ota/check`
 - MD5 hash check is optional (see below) — no cryptographic signature verification
-- **Config preservation on filesystem update:** A filesystem OTA (`U_SPIFFS`) overwrites the entire LittleFS partition with the CI build image (only `data/www/*`, no `/config.json`). Since the fix on 2026-06-17 (production incident, see `docs/code_review.md` §0), `/config.json` is backed up to RAM before writing and written back afterward (`backupConfigBeforeFsOta()`/`restoreConfigAfterFsOta()` in `taskWebServer.cpp`) — both for local upload (`/updatefs`) and Internet URL OTA.
+- **Config preservation on filesystem update:** A filesystem OTA (`U_SPIFFS`) overwrites the entire LittleFS partition with the CI build image (only `data/www/*`, no `/config.json`). Since the fix on 2026-06-17 (production incident, see `code_review.md` §0), `/config.json` is backed up to RAM before writing and written back afterward (`backupConfigBeforeFsOta()`/`restoreConfigAfterFsOta()` in `taskWebServer.cpp`) — both for local upload (`/updatefs`) and Internet URL OTA.
 - **MD5 verification:** `POST /api/ota/url` optionally accepts `md5`/`fsMd5` (32-character hex). If provided, `doUrlOtaPartition()` calls `Update.setMD5()` before writing — `Update.end()` then checks the hash and fails with a clear error message, instead of a corrupted download merely satisfying the byte count, appearing to succeed, but then being silently discarded by the bootloader on the next boot for lacking a valid checksum (exactly this case occurred in production on 2026-06-17: build 208 was "successfully" written, but the device silently rebooted back to the old build). The hashes come from the manifest (`md5`/`fs_md5`, computed by the release workflow via `md5sum`) and are passed through to the web GUI via `GET /api/ota/check` (`md5`/`fsMd5`).
 
 ### 10.3 Internet OTA Version Check (Manifest)
 
-- `appConfig.otaManifestUrl` points to a JSON manifest (default: `https://raw.githubusercontent.com/danielguedel/HMS-GW-S3/main/release/manifest.json`)
+- `appConfig.otaManifestUrl` points to a JSON manifest (default: `https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`, the manifest asset of the newest release; the check follows the redirect. Gateways up to v0.8.0 use `https://raw.githubusercontent.com/danielguedel/HMS-GW-S3/main/release/manifest.json`, which the release workflow keeps updated during the transition)
 - Automatic check after a WiFi connect; manual trigger via `POST /api/ota/check`
 - The result lands in `DataStore::OtaInfo` (`available`, `version`, `buildNumber`, `url`, `fsUrl`, `md5`, `fsMd5`, `notes`, `lastCheckMs`) and is served via `GET /api/ota/check`
 - The web GUI's "Internet Update" tile shows the result and offers "Install now" (triggers `POST /api/ota/url` with the manifest URLs)
-- GitHub Actions release workflow (`workflow_dispatch` with optional `run_id` + `notes`) publishes an existing successful build of `main` as release `build-<N>` and then updates `manifest.json`; it does not rebuild
+- GitHub Actions release workflow (`workflow_dispatch` with optional `run_id` + `notes`) publishes an existing successful build of `main` as release `build-<N>` with `manifest.json` as an asset; it does not rebuild
 
 **Version comparison logic (`semverGt()` in `taskWebServer.cpp`):**
 
@@ -979,8 +979,10 @@ A terminal window in the web dashboard that mirrors serial output via WebSocket 
 
 ## 12. File Structure
 
+The firmware lives in `software/` of the repository; the paths below are relative to it.
+
 ```
-HMS-GW-S3/
+software/
 ├── CMakeLists.txt              (ESP-IDF project)
 ├── sdkconfig.defaults          (chip, flash, PSRAM, watchdog, log settings)
 ├── dependencies.lock           (resolved component versions)

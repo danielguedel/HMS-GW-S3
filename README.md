@@ -27,8 +27,8 @@ Based on [dtuGateway](https://github.com/ohAnd/dtuGateway) by ohAnd (Apache 2.0)
 | 💾 Config backup/restore | Download `config.json` from the System tab (WiFi/MQTT/web passwords stripped), restore it later in one upload — restoring re-applies everything except those passwords, which must be re-entered |
 | 🔄 OTA updates | Firmware/filesystem via web file upload, or by URL (downloads + flashes directly from the gateway) |
 | 🆕 Internet update check | Polls a JSON manifest for newer versions (semver comparison wins over build number) — one-click install from the web GUI, plus a GitHub Actions workflow to publish releases |
-| 📱 PWA remote app | Progressive Web App (`app/`) — view + control (power limit, relay, IO) over MQTT/WebSocket (port 9001), works from outside the local network via a cloud MQTT broker |
-| ☁️ Cloud MQTT setup | `deploy/getting-started.sh` — one-command setup of Eclipse Mosquitto on Docker (TLS + Let's Encrypt) for remote access; `deploy/uninstall.sh` to remove it |
+| 📱 PWA remote app | Progressive Web App (`software/app/`) — view + control (power limit, relay, IO) over MQTT/WebSocket (port 9001), works from outside the local network via a cloud MQTT broker |
+| ☁️ Cloud MQTT setup | `software/deploy/getting-started.sh` — one-command setup of Eclipse Mosquitto on Docker (TLS + Let's Encrypt) for remote access; `software/deploy/uninstall.sh` to remove it |
 | 🖥️ Serial console | Structured log output `[HH:MM:SS.mmm] [LVL] [MODULE]` + 21 commands at 115200 baud |
 | 📜 Persistent log file | INFO-and-above events retained on LittleFS across reboots, independent of the Serial log level, rotating at 16 KB (32 KB total) — download via the System tab, `GET /api/log`, or the serial `log` command |
 | 🧵 FreeRTOS | 8 independent tasks on Core 1 — Core 0 reserved for WiFi stack |
@@ -223,7 +223,7 @@ If `powerLimitTimeout > 0` (seconds), any power limit set via MQTT or web GUI wi
 
 ## Internet Update Check (Manifest-Based OTA)
 
-Configure a manifest URL (`otaManifestUrl` in System config — defaults to this repo's `release/manifest.json` on GitHub) and the gateway will:
+Configure a manifest URL (`otaManifestUrl` in System config — defaults to `https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`, the manifest of the newest release; the check follows GitHub's redirect) and the gateway will:
 
 - Check it automatically once after each WiFi connect, and on demand via `POST /api/ota/check`
 - Compare the manifest's `version` field (semver `X.Y.Z`) against the running firmware version — a higher semver always means "update available", regardless of build number. Build number is used as a tiebreaker only when both semver strings are identical (e.g. a local debug flash with the same version label)
@@ -231,7 +231,7 @@ Configure a manifest URL (`otaManifestUrl` in System config — defaults to this
 - Download and flash firmware and/or filesystem directly from the URLs in the manifest (`POST /api/ota/url`) — no local file needed
 
 ```
-release/manifest.json
+manifest.json (release asset)
 {
   "version": "0.2.0",
   "buildNumber": 281,
@@ -247,19 +247,19 @@ release/manifest.json
 >
 > `md5`/`fs_md5` are optional but recommended: if present, the gateway calls `Update.setMD5()` before flashing, so a corrupted download (right byte count, wrong content) is rejected with a clear error instead of silently producing an unbootable image that the ESP32 bootloader rejects on its own — falling back to the previous firmware without any visible error.
 
-Releases do not rebuild anything. Every push runs `.github/workflows/build.yml`; the build number is the GitHub run number plus 400, and the semver comes from `version.txt`. `.github/workflows/release.yml` (manually triggered, optional `run_id` and `notes` inputs) takes an existing successful build of `main` — by default the newest — checks its MD5 sums, publishes it as GitHub Release `build-<N>`, and then updates `release/manifest.json`, which makes it discoverable by every deployed gateway.
+Releases do not rebuild anything. Every push runs `.github/workflows/build.yml`; the build number is the GitHub run number plus 400, and the semver comes from `software/version.txt`. `.github/workflows/release.yml` (manually triggered, optional `run_id` and `notes` inputs) takes an existing successful build of `main` — by default the newest — checks its MD5 sums, and publishes it as GitHub Release `build-<N>` with `manifest.json` as an asset, which makes it discoverable by every deployed gateway. Gateways up to v0.8.0 poll `release/manifest.json` on `main` and do not follow redirects; until no gateway uses that URL, the workflow also updates this file. Switch an existing gateway to the new URL in the System config after updating it to v0.8.1 or later.
 
 ---
 
 ## PWA Remote Access App
 
-A standalone Progressive Web App lives in the `app/` directory. It connects to the MQTT broker over **WebSocket (port 9001)** — not to the gateway directly — so it works from any network as long as the broker is reachable.
+A standalone Progressive Web App lives in the `software/app/` directory. It connects to the MQTT broker over **WebSocket (port 9001)** — not to the gateway directly — so it works from any network as long as the broker is reachable.
 
 **Features:**
 - Live dashboard (grid power, PV1/PV2 power, daily/total energy, inverter temperature, power limit, relay/IO state) with the same "Neon Flow" look as the local dashboard
 - Full control: set power limit, toggle relay/IO — same optimistic-update behavior as the local dashboard (updates on send, re-confirmed once the device echoes the new state back)
 - Installable as a home screen app on Android and iOS (PWA, `manifest.json` + service worker)
-- No server required — open the `app/index.html` locally or host it statically anywhere
+- No server required — open `software/app/index.html` locally or host it statically anywhere
 
 **Setup:** configure the broker host, port (9001), username and password in the app settings. For remote access from outside the local network, deploy a cloud MQTT broker first (see below).
 
@@ -267,7 +267,7 @@ A standalone Progressive Web App lives in the `app/` directory. It connects to t
 
 ## Cloud MQTT Broker Setup
 
-`deploy/getting-started.sh` automates the setup of **Eclipse Mosquitto on Docker** (TLS + password auth via Let's Encrypt) on a Debian/Ubuntu VPS. This makes the MQTT broker reachable from the internet, which the PWA and any remote MQTT client need.
+`software/deploy/getting-started.sh` automates the setup of **Eclipse Mosquitto on Docker** (TLS + password auth via Let's Encrypt) on a Debian/Ubuntu VPS. This makes the MQTT broker reachable from the internet, which the PWA and any remote MQTT client need.
 
 ```bash
 # Interactive (prompts for domain)
@@ -340,60 +340,61 @@ The DTU syncs with Hoymiles cloud every 5 minutes (~30 s window). During this ti
 
 ```
 HMS-GW-S3/
-├── src/
-│   ├── main.cpp              # FreeRTOS setup, task launch, DataStore init
-│   ├── appConfig.cpp         # JSON config (LittleFS load/save)
-│   ├── dataStore.cpp         # Central in-memory DataStore
-│   ├── logger.cpp            # Structured serial logger [HH:MM:SS.mmm]
-│   ├── taskWiFi.cpp          # WiFi + NTP
-│   ├── taskDTU.cpp           # Hoymiles TCP/Protobuf communication
-│   ├── taskMQTT.cpp          # MQTT (esp-mqtt, non-blocking, TLS)
-│   ├── taskWebServer.cpp     # Async HTTP server, REST API, OTA, captive portal
-│   ├── taskNeoPixel.cpp      # WS2812B LED state machine
-│   ├── taskGPIO.cpp          # Relay & GPIO, debounce, factory reset
-│   ├── taskSerial.cpp        # Serial console commands
-│   └── taskSysMonitor.cpp    # Heap monitor, uptime
-├── include/
-│   ├── config.h              # Pin defaults, stack sizes, task priorities
-│   ├── appConfig.h           # AppConfig struct
-│   ├── dataStore.h           # DataStore struct + API
-│   ├── systemState.h         # EventGroup bits, LED state enum
-│   ├── logger.h              # LOG_I/W/E/D macros
-│   └── proto/                # Hoymiles Protobuf definitions
-├── data/www/
-│   └── index.html            # Web dashboard SPA (LittleFS)
-├── app/
-│   ├── index.html            # PWA remote access app (MQTT/WebSocket)
-│   ├── app.js                # App logic
-│   ├── style.css             # App styles
-│   ├── manifest.json         # PWA manifest
-│   ├── service-worker.js     # Offline support
-│   └── icon.svg               # App icon
-├── deploy/
-│   ├── getting-started.sh    # Cloud MQTT broker setup (Mosquitto on Docker + Let's Encrypt)
-│   └── uninstall.sh          # Remove the broker installation
 ├── docs/
-│   ├── HMS-GW-S3_Specification_v2.md  # Full architecture specification
-│   └── code_review.md        # Latest code review findings
-├── release/
-│   └── manifest.json         # Version manifest polled by the Internet update check
-├── main/
-│   ├── CMakeLists.txt        # IDF component: sources from src/ + include/, LittleFS image from data/
-│   └── idf_component.yml     # Arduino core, libraries (component manager)
+│   ├── STATUS.md                 # Current state and next steps
+│   └── manual-src/               # User manual
+├── hardware/
+│   ├── Specification.md          # Hardware specification (own PCB)
+│   ├── datasheets/
+│   └── kicad/                    # KiCad.md (working rules), KiCad project, lib/
+├── software/
+│   ├── Specification.md          # Firmware architecture specification
+│   ├── code_review.md            # Code review findings history
+│   ├── CMakeLists.txt            # ESP-IDF project
+│   ├── sdkconfig.defaults        # Chip, flash, PSRAM, watchdog, log settings
+│   ├── dependencies.lock         # Resolved component versions
+│   ├── version.txt               # Semver of the firmware
+│   ├── custom_partitions.csv
+│   ├── main/
+│   │   ├── CMakeLists.txt        # IDF component: sources from src/ + include/, LittleFS image from data/
+│   │   └── idf_component.yml     # Arduino core, libraries (component manager)
+│   ├── src/
+│   │   ├── main.cpp              # FreeRTOS setup, task launch, DataStore init
+│   │   ├── appConfig.cpp         # JSON config (LittleFS load/save)
+│   │   ├── dataStore.cpp         # Central in-memory DataStore
+│   │   ├── logger.cpp            # Structured serial logger [HH:MM:SS.mmm]
+│   │   ├── taskWiFi.cpp          # WiFi + NTP
+│   │   ├── taskDTU.cpp           # Hoymiles TCP/Protobuf communication
+│   │   ├── taskMQTT.cpp          # MQTT (esp-mqtt, non-blocking, TLS)
+│   │   ├── taskWebServer.cpp     # Async HTTP server, REST API, OTA, captive portal
+│   │   ├── taskNeoPixel.cpp      # WS2812B LED state machine
+│   │   ├── taskGPIO.cpp          # Relay & GPIO, debounce, factory reset
+│   │   ├── taskSerial.cpp        # Serial console commands
+│   │   └── taskSysMonitor.cpp    # Heap monitor, uptime
+│   ├── include/
+│   │   ├── config.h              # Pin defaults, stack sizes, task priorities
+│   │   ├── appConfig.h           # AppConfig struct
+│   │   ├── dataStore.h           # DataStore struct + API
+│   │   ├── systemState.h         # EventGroup bits, LED state enum
+│   │   ├── logger.h              # LOG_I/W/E/D macros
+│   │   └── proto/                # Hoymiles Protobuf definitions
+│   ├── data/www/
+│   │   └── index.html            # Web dashboard SPA (LittleFS)
+│   ├── tools/
+│   │   └── collect_artifacts.py  # Packs the build output into the CI artifact
+│   ├── app/                      # PWA remote access app (MQTT/WebSocket)
+│   └── deploy/
+│       ├── getting-started.sh    # Cloud MQTT broker setup (Mosquitto on Docker + Let's Encrypt)
+│       └── uninstall.sh          # Remove the broker installation
 ├── test/
-│   └── test_boot.py          # Boot tests run by the esp32-testbench
-├── tools/
-│   └── collect_artifacts.py  # Packs the build output into the CI artifact
+│   └── test_boot.py              # Boot tests run by the esp32-testbench
+├── release/
+│   └── manifest.json             # Legacy manifest for gateways up to v0.8.0 (transition)
 ├── .github/workflows/
-│   ├── build.yml             # Builds every push with ESP-IDF, uploads the firmware-<build> artifact
-│   ├── release.yml           # Manual: publishes an existing build, updates the manifest
-│   └── pages.yml             # Auto-deploys app/ to GitHub Pages on push
-├── CMakeLists.txt            # IDF project
-├── sdkconfig.defaults        # Chip, flash, PSRAM, watchdog, log settings
-├── dependencies.lock         # Resolved component versions
-├── custom_partitions.csv
-├── testbench.yml             # Slot settings for the esp32-testbench
-└── version.txt               # Semver of the firmware
+│   ├── build.yml                 # Builds every push with ESP-IDF, uploads the firmware-<build> artifact
+│   ├── release.yml               # Manual: publishes an existing build with its manifest
+│   └── pages.yml                 # Auto-deploys software/app/ to GitHub Pages on push
+└── testbench.yml                 # Slot settings for the esp32-testbench
 ```
 
 ---

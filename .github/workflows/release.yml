@@ -100,8 +100,9 @@ jobs:
           fi
 
       # Written with json.dump, so quotes or newlines in the notes cannot break
-      # the manifest the gateways parse.
-      - name: Update manifest.json
+      # the manifest the gateways parse. The manifest is a release asset, so
+      # .../releases/latest/download/manifest.json always names the newest release.
+      - name: Write manifest.json
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           BUILD: ${{ steps.meta.outputs.build }}
@@ -121,11 +122,11 @@ jobs:
               "fs_md5": os.environ["FS_MD5"],
               "notes": os.environ.get("NOTES", ""),
           }
-          with open("release/manifest.json", "w") as f:
+          with open("out/manifest.json", "w") as f:
               json.dump(manifest, f, indent=2)
               f.write("\n")
           EOF
-          cat release/manifest.json
+          cat out/manifest.json
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -139,14 +140,18 @@ jobs:
             out/littlefs.bin
             out/merged.bin
             out/build-info.json
-            deploy/getting-started.sh
-            deploy/uninstall.sh
+            out/manifest.json
+            software/deploy/getting-started.sh
+            software/deploy/uninstall.sh
           make_latest: true
 
-      # Last, after the release assets exist: deployed gateways poll this file
-      # and would otherwise find URLs that do not resolve yet.
-      - name: Commit manifest
+      # Transition, until every gateway polls the release asset: gateways up to
+      # v0.8.0 poll release/manifest.json on main and do not follow redirects.
+      # Last, after the release assets exist, so its URLs resolve. Remove this
+      # step together with release/ once no gateway uses the old URL.
+      - name: Commit legacy manifest
         run: |
+          cp out/manifest.json release/manifest.json
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add release/manifest.json

@@ -6,7 +6,9 @@ on:
   push:
     paths-ignore:
       - 'release/manifest.json'
-      - 'app/**'
+      - 'software/app/**'
+      - 'software/deploy/**'
+      - 'hardware/**'
       - 'docs/**'
       - '**.md'
   pull_request:
@@ -19,6 +21,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: espressif/idf:v5.5.5
+    defaults:
+      run:
+        # The ESP-IDF project lives in software/.
+        working-directory: software
 
     steps:
       # The .claude/skills submodule is private tooling and not needed for the build.
@@ -59,5 +65,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: firmware-${{ env.BUILD_NUMBER }}
-          path: dist/
+          path: software/dist/
           if-no-files-found: error

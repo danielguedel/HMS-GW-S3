@@ -104,3 +104,18 @@ Next steps:
 2. Register the Konnect MCP server for this repo (so far only set up for ECL9370-S3), then
    import the first design into the KiCad project `hardware/kicad/HMS-GW-S3` with its library.
 3. Schematic, review, layout, fabrication data for rev A.
+
+## Repository layout and manifest URL
+
+Restructured 2026-12-28 after ECL9370-S3: firmware, dashboard, PWA and broker scripts in
+`software/` (firmware specification now `software/Specification.md`), hardware in `hardware/`,
+`docs/` only for project-wide documents, boot tests stay in `test/`, `testbench.yml` in the root.
+
+The OTA manifest moves from `release/manifest.json` on `main` to a release asset
+(`https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`). Gateways
+up to v0.8.0 poll the old URL and do not follow redirects; v0.8.1 follows them and has the new
+default. The URL is stored in each gateway's `config.json`. Transition:
+1. Release v0.8.1 (the workflow also updates `release/manifest.json` once more).
+2. Update the test board and the productive gateway to v0.8.1.
+3. Set the manifest URL on both to the new one (System config).
+4. Remove `release/` and the step "Commit legacy manifest" from `release.yml`.

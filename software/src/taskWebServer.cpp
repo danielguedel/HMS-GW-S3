@@ -548,6 +548,8 @@ static void doOtaCheck() {
 
     HTTPClient http;
     http.setTimeout(10000);
+    // GitHub answers .../releases/latest/download/manifest.json with a redirect.
+    http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
     if (!http.begin(appConfig.otaManifestUrl)) {
         LOG_E(MOD_OTA, "OTA check: http.begin failed");
         info.checking = false; info.lastCheckMs = millis();

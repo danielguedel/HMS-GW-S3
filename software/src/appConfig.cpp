@@ -95,7 +95,7 @@ void configSetDefaults() {
     strlcpy(appConfig.ntpServer, "pool.ntp.org", sizeof(appConfig.ntpServer));
     appConfig.logLevel  = LOG_LEVEL_INFO;
     strlcpy(appConfig.otaManifestUrl,
-            "https://raw.githubusercontent.com/danielguedel/HMS-GW-S3/main/release/manifest.json",
+            "https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json",
             sizeof(appConfig.otaManifestUrl));
 
     // Web-Server
