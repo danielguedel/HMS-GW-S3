@@ -1,10 +1,9 @@
 # HMS-GW-S3
 
-Status: 2026-12-28. Main document: describes the complete gateway for the Hoymiles HMS-800W-2T
-inverter, made of the gateway device (PCB with firmware), the remote app and the optional cloud
-MQTT broker.
-
 ## 1. Purpose and Documents
+
+This main document describes the complete gateway for the Hoymiles HMS-800W-2T inverter, made of
+the gateway device (PCB with firmware), the remote app and the optional cloud MQTT broker.
 
 The HMS-GW-S3 reads the live data of a Hoymiles HMS-xxxW-2T inverter with built-in WiFi DTU over
 the local network, shows it on its own web dashboard and forwards it via MQTT, for example to
