@@ -2,7 +2,7 @@
 
 Boot tests that the [esp32-testbench](https://github.com/danielguedel/esp32-testbench) runs on
 the test board. What counts as proven for each function, and what is checked by hand, is in the
-main document, [`docs/HMS-GW-S3.md`](../docs/HMS-GW-S3.md) section 8.
+main document, [`docs/HMS-GW-S3_Specification_v1.md`](../docs/HMS-GW-S3_Specification_v1.md) section 8.
 
 | File | Content |
 |---|---|

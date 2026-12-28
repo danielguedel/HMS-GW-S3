@@ -13,13 +13,13 @@ the documents of the parts.
 
 | Document | Content |
 |---|---|
-| [`HMS-GW-S3.md`](HMS-GW-S3.md) | This document: functions, operation, error behaviour of the gateway |
+| [`HMS-GW-S3_Specification_v1.md`](HMS-GW-S3_Specification_v1.md) | This document: functions, operation, error behaviour of the gateway |
 | [`STATUS.md`](STATUS.md) | Current state, next steps |
 | [`hardware/Specification.md`](../hardware/Specification.md) | Hardware: PCB, power supply, enclosure, terminals |
 | [`hardware/kicad/KiCad.md`](../hardware/kicad/KiCad.md) | How to work in KiCad |
 | [`software/Specification.md`](../software/Specification.md) | Firmware: tasks, DataStore, DTU protocol, MQTT, web, OTA, configuration |
 | [`software/code_review.md`](../software/code_review.md) | Findings and fixes of the firmware, history |
-| [`HMS-GW-S3_UserManual.md`](HMS-GW-S3_UserManual.md) | User manual of the web dashboard |
+| [`HMS-GW-S3_UserManual_v1.md`](HMS-GW-S3_UserManual_v1.md) | User manual of the web dashboard |
 
 **Terms:** **Gateway** or HMS-GW-S3 is the whole system. **Device** is the PCB with the firmware in
 its enclosure. **Dashboard** is the web page served by the device. **App** is the remote PWA,

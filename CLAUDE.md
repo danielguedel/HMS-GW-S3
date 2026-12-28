@@ -11,10 +11,10 @@ ESP32-S3 gateway (firmware on Arduino + FreeRTOS, own PCB) that gateways a Hoymi
 Same structure as [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3): a few files in the root, the work in subject folders. Empty folders hold a `.gitkeep`.
 
 ```
-docs/            HMS-GW-S3.md (main document: what the whole gateway can do), HMS-GW-S3_UserManual.md
-                 (user manual of the dashboard), a PDF of each built from it, STATUS.md (current state,
-                 next steps), build/ (PDF build: script, Typst template, filters, fonts), img/ (logo,
-                 optional cover image)
+docs/            HMS-GW-S3_Specification_v1.md (main document: what the whole gateway can do),
+                 HMS-GW-S3_UserManual_v1.md (user manual of the dashboard), a PDF of each built from
+                 it, STATUS.md (current state, next steps), build/ (PDF build: script, Typst template,
+                 filters, fonts), img/ (logo, optional cover image)
 hardware/        Specification.md (governing for the hardware), datasheets/, kicad/ (KiCad.md, KiCad project, lib/)
 software/        Specification.md (governing for the firmware), code_review.md (findings history),
                  ESP-IDF project: CMakeLists.txt, sdkconfig.defaults, dependencies.lock, version.txt,
@@ -23,7 +23,7 @@ software/        Specification.md (governing for the firmware), code_review.md (
 test/            boot tests run by the esp32-testbench, testbench.yml (its settings), README.md
 ```
 
-`docs/HMS-GW-S3.md` governs what the gateway can do (functions, operation, error behaviour); the specifications in `hardware/` and `software/` govern how. In case of a contradiction in the implementation: hardware specification before `KiCad.md` before software specification. Markers [FIXED]/[PROPOSED]/[OPEN] in all three; nothing is [FIXED] without the user's confirmation.
+`docs/HMS-GW-S3_Specification_v1.md` governs what the gateway can do (functions, operation, error behaviour); the specifications in `hardware/` and `software/` govern how. In case of a contradiction in the implementation: hardware specification before `KiCad.md` before software specification. Markers [FIXED]/[PROPOSED]/[OPEN] in all three; nothing is [FIXED] without the user's confirmation.
 
 ## Commands
 
@@ -37,6 +37,9 @@ gh run download <run-id> --pattern 'firmware-*'
 # Optional local build (same container as CI; reports build 0 without BUILD_NUMBER)
 cd software && idf.py build && idf.py merge-bin -o merged.bin
 
+# Documents in docs/ are named <Project>_<DocumentType>_v<Edition>.md/.pdf (same scheme as
+# pve-/netbird-/paperless-provisioning); the edition rises only with a fundamental rework, the
+# date on the cover comes from the git log.
 # Rebuild the PDFs in docs/ after every change of a document there (pandoc, typst, Chrome;
 # same pipeline and layout as the specification PDFs of pve-/netbird-/paperless-provisioning);
 # optional argument spec or manual builds only one of them
@@ -46,7 +49,7 @@ bash docs/build/build-pdf.sh
 esptool.py --chip esp32s3 write_flash 0x0 merged.bin
 ```
 
-The testbench ([esp32-testbench](https://github.com/danielguedel/esp32-testbench), slot `HMS-GW-S3`, see `test/testbench.yml`) flashes a CI artifact and runs the boot tests in `test/` over the serial console. Beyond that, verify changes with the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `otainfo`, `ledtest`, `loglevel debug`; 115200 baud) or the REST API (`/api/data.json`, `/api/info.json`) against real hardware. Never flash the productive gateway for tests. What counts as proven per function is in `docs/HMS-GW-S3.md` section 8 (Verification); record manual test results with date and version in `docs/STATUS.md`.
+The testbench ([esp32-testbench](https://github.com/danielguedel/esp32-testbench), slot `HMS-GW-S3`, see `test/testbench.yml`) flashes a CI artifact and runs the boot tests in `test/` over the serial console. Beyond that, verify changes with the serial console commands (`status`, `dtu`, `mqtt`, `gpio`, `tasks`, `heap`, `otainfo`, `ledtest`, `loglevel debug`; 115200 baud) or the REST API (`/api/data.json`, `/api/info.json`) against real hardware. Never flash the productive gateway for tests. What counts as proven per function is in `docs/HMS-GW-S3_Specification_v1.md` section 8 (Verification); record manual test results with date and version in `docs/STATUS.md`.
 
 **Version and build number:** semver lives in `software/version.txt`; the build number is `GITHUB_RUN_NUMBER + 400` (continues the former PlatformIO series, last one Build 375) and is set only by CI. A release does not rebuild: `.github/workflows/release.yml` (manual) promotes an existing successful Build run on `main` to a GitHub Release `build-<N>` with `manifest.json` as an asset.
 

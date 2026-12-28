@@ -1,7 +1,9 @@
 #!/bin/bash
 # Builds the PDFs of the documents in docs/ from their Markdown sources:
-#   docs/HMS-GW-S3.md             -> docs/HMS-GW-S3.pdf             (specification)
-#   docs/HMS-GW-S3_UserManual.md  -> docs/HMS-GW-S3_UserManual.pdf  (user manual)
+#   docs/HMS-GW-S3_Specification_v1.md -> docs/HMS-GW-S3_Specification_v1.pdf (specification)
+#   docs/HMS-GW-S3_UserManual_v1.md    -> docs/HMS-GW-S3_UserManual_v1.pdf    (user manual)
+# Names: <Project>_<DocumentType>_v<Edition>; the cover shows the edition
+# taken from the file name and the date of the last commit of the source.
 # Steps per document:
 #   pandoc (template docs/build/template.typ) -> Typst source
 #   Chrome (headless) renders the Mermaid diagrams -> SVG
@@ -41,6 +43,7 @@ build_pdf() {
 	local tmp="$WORK/$(basename "$out" .pdf)"
 	mkdir -p "$tmp"
 
+	local edition=${src##*_v}; edition=${edition%.md}
 	local date
 	date=$(git log -1 --format=%cs -- "$src" 2>/dev/null || true)
 	[ -n "$date" ] || date=$(date +%F)
@@ -64,7 +67,7 @@ build_pdf() {
 		--metadata short-title="HMS-GW-S3" \
 		--metadata doc-kind="$kind" \
 		--metadata subtitle="$subtitle" \
-		--metadata version="1" \
+		--metadata version="$edition" \
 		--metadata date="$date" \
 		--metadata status="$status" \
 		--metadata author="Daniel Güdel" \
@@ -93,12 +96,12 @@ build_pdf() {
 
 what=${1:-all}
 if [ "$what" = all ] || [ "$what" = spec ]; then
-	build_pdf docs/HMS-GW-S3.md docs/HMS-GW-S3.pdf "Specification" \
+	build_pdf docs/HMS-GW-S3_Specification_v1.md docs/HMS-GW-S3_Specification_v1.pdf "Specification" \
 		"Gateway for Hoymiles HMS-xxxW-2T inverters: local dashboard, MQTT and remote app, on its own ESP32-S3 board" \
 		"Firmware in operation, PCB in design"
 fi
 if [ "$what" = all ] || [ "$what" = manual ]; then
-	build_pdf docs/HMS-GW-S3_UserManual.md docs/HMS-GW-S3_UserManual.pdf "User Manual" \
+	build_pdf docs/HMS-GW-S3_UserManual_v1.md docs/HMS-GW-S3_UserManual_v1.pdf "User Manual" \
 		"Web dashboard of the gateway for the Hoymiles HMS-800W-2T solar inverter" \
 		"Firmware v0.8.1"
 fi

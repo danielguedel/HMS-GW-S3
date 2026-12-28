@@ -1,7 +1,7 @@
 # HMS-GW-S3 – Hardware Specification
 
 Status: 2026-12-28. Hardware of the HMS-GW-S3 gateway: its own PCB with the ESP32-S3 module,
-an on-board mains power supply and a Phoenix Contact enclosure. What the gateway can do: [`docs/HMS-GW-S3.md`](../docs/HMS-GW-S3.md). How to work in KiCad:
+an on-board mains power supply and a Phoenix Contact enclosure. What the gateway can do: [`docs/HMS-GW-S3_Specification_v1.md`](../docs/HMS-GW-S3_Specification_v1.md). How to work in KiCad:
 [`kicad/KiCad.md`](kicad/KiCad.md). Firmware: [`software/Specification.md`](../software/Specification.md).
 
 Markers: **[FIXED]** decided by the user, **[PROPOSED]** proposed by Claude, not yet confirmed,
