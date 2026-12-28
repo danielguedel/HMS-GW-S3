@@ -13,8 +13,8 @@ Same structure as [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3): a fe
 ```
 docs/            HMS-GW-S3_Specification_v1.md (main document: what the whole gateway can do),
                  HMS-GW-S3_UserManual_v1.md (user manual of the dashboard), a PDF of each built from
-                 it, STATUS.md (current state, next steps), build/ (PDF build: script, Typst template,
-                 filters, fonts), img/ (logo, optional cover image)
+                 it, STATUS.md (current state, next steps), build/ (PDF build from the skill docs-pdf;
+                 own settings only in config.sh and brand.typ), img/ (logo, optional cover image)
 hardware/        Specification.md (governing for the hardware), datasheets/, kicad/ (KiCad.md, KiCad project, lib/)
 software/        Specification.md (governing for the firmware), code_review.md (findings history),
                  ESP-IDF project: CMakeLists.txt, sdkconfig.defaults, dependencies.lock, version.txt,

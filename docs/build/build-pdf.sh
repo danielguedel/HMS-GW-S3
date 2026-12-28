@@ -1,15 +1,18 @@
 #!/bin/bash
-# Builds the PDFs of the documents in docs/ from their Markdown sources:
-#   docs/HMS-GW-S3_Specification_v1.md -> docs/HMS-GW-S3_Specification_v1.pdf (specification)
-#   docs/HMS-GW-S3_UserManual_v1.md    -> docs/HMS-GW-S3_UserManual_v1.pdf    (user manual)
-# Names: <Project>_<DocumentType>_v<Edition>; the cover shows the edition
-# taken from the file name and the date of the last commit of the source.
-# Steps per document:
+# Builds the PDFs of the documents in docs/ from their Markdown sources.
+# From the skill docs-pdf (github.com/danielguedel/claude-skills): the same in
+# every repo; the project-specific settings are in docs/build/config.sh
+# (documents, language, images) and docs/build/brand.typ (colours, fonts).
+#
+# Per document:
 #   pandoc (template docs/build/template.typ) -> Typst source
 #   Chrome (headless) renders the Mermaid diagrams -> SVG
-#   Typst -> PDF
+#   Typst -> PDF next to the source (.md -> .pdf)
+# Names: docs/<Project>_<DocumentType>_v<Edition>.md; the cover shows the
+# edition from the file name and the date of the last commit of the source.
+#
 # Run after every change of a document:  bash docs/build/build-pdf.sh
-# Only one of them:                      bash docs/build/build-pdf.sh spec|manual
+# Only some documents:                   bash docs/build/build-pdf.sh <part of the file name>
 # The PDFs must not be open meanwhile (Windows locks them).
 #
 # Requirements (Windows, Git Bash):
@@ -17,17 +20,14 @@
 #   typst    winget install Typst.Typst
 #   Chrome   only for Mermaid; internet for mermaid.js (CDN, fixed version)
 # Fonts are in the repo (docs/build/fonts, OFL), no system fonts.
-#
-# Images (optional): docs/img/cover.png (cover, made for a light background)
-# and docs/img/header-logo-on-dark.svg (head of the cover, the logo of the
-# dashboard). Without them the places stay empty. The repo is public: only
-# own images or ones with a licence that allows it.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 BUILD=docs/build
-COVER_SRC=docs/img/cover.png
-HEADER_LOGO_SRC=docs/img/header-logo-on-dark.svg
+COVER_CAPTION=""
+# shellcheck source=/dev/null
+. "$BUILD/config.sh"
+
 PANDOC=${PANDOC:-$(command -v pandoc || echo "$LOCALAPPDATA/Pandoc/pandoc.exe")}
 TYPST=${TYPST:-$(command -v typst || ls "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Typst.Typst_*/typst-*/typst.exe 2>/dev/null | head -n1)}
 CHROME=${CHROME:-"/c/Program Files/Google/Chrome/Application/chrome.exe"}
@@ -37,10 +37,14 @@ trap 'rm -rf "$WORK"' EXIT
 win() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
 url() { echo "file:///$(win "$1" | tr '\\' '/')"; }
 
-# build_pdf SOURCE OUTPUT KIND SUBTITLE STATUS
-build_pdf() {
-	local src=$1 out=$2 kind=$3 subtitle=$4 status=$5
-	local tmp="$WORK/$(basename "$out" .pdf)"
+FILTER=${1:-}
+
+# doc SOURCE KIND SUBTITLE STATUS (called from documents() in config.sh)
+doc() {
+	local src=$1 kind=$2 subtitle=$3 status=$4
+	case "$src" in *"$FILTER"*) ;; *) return 0 ;; esac
+	local out=${src%.md}.pdf
+	local tmp="$WORK/$(basename "$src" .md)"
 	mkdir -p "$tmp"
 
 	local edition=${src##*_v}; edition=${edition%.md}
@@ -48,14 +52,17 @@ build_pdf() {
 	date=$(git log -1 --format=%cs -- "$src" 2>/dev/null || true)
 	[ -n "$date" ] || date=$(date +%F)
 
+	cp "$BUILD/brand.typ" "$tmp/"
 	local img_meta=()
-	if [ -f "$COVER_SRC" ]; then
-		cp "$COVER_SRC" "$tmp/cover.png"
-		img_meta+=(--metadata cover-image="cover.png")
+	if [ -n "${COVER_SRC:-}" ] && [ -f "$COVER_SRC" ]; then
+		local cover="cover.${COVER_SRC##*.}"
+		cp "$COVER_SRC" "$tmp/$cover"
+		img_meta+=(--metadata cover-image="$cover" --metadata cover-caption="$COVER_CAPTION")
 	fi
-	if [ -f "$HEADER_LOGO_SRC" ]; then
-		cp "$HEADER_LOGO_SRC" "$tmp/header-logo.svg"
-		img_meta+=(--metadata header-logo="header-logo.svg")
+	if [ -n "${HEADER_LOGO_SRC:-}" ] && [ -f "$HEADER_LOGO_SRC" ]; then
+		local logo="header-logo.${HEADER_LOGO_SRC##*.}"
+		cp "$HEADER_LOGO_SRC" "$tmp/$logo"
+		img_meta+=(--metadata header-logo="$logo")
 	fi
 
 	# 1. Markdown -> Typst (the first # heading becomes the title, ## the chapters)
@@ -64,19 +71,20 @@ build_pdf() {
 		--template "$BUILD/template.typ" \
 		--lua-filter "$BUILD/mermaid.lua" \
 		--lua-filter "$BUILD/alerts.lua" \
-		--metadata short-title="HMS-GW-S3" \
+		--metadata short-title="$SHORT_TITLE" \
 		--metadata doc-kind="$kind" \
+		--metadata doc-lang="$DOC_LANG" \
 		--metadata subtitle="$subtitle" \
 		--metadata version="$edition" \
 		--metadata date="$date" \
 		--metadata status="$status" \
-		--metadata author="Daniel Güdel" \
-		--metadata repo="github.com/danielguedel/HMS-GW-S3" \
+		--metadata author="$AUTHOR" \
+		--metadata repo="$REPO" \
 		"${img_meta[@]}" \
 		--output "$tmp/doc.typ"
 
 	# 2. Mermaid -> SVG (Chrome renders, --dump-dom returns the <svg>)
-	cp "$BUILD/mermaid.html" "$tmp/"
+	sed -e "s|__FONT__|$MERMAID_FONT|" -e "s|__ACCENT__|$MERMAID_ACCENT|" "$BUILD/mermaid.html" > "$tmp/mermaid.html"
 	for mmd in "$tmp"/mermaid-*.mmd; do
 		[ -e "$mmd" ] || continue
 		"$CHROME" --headless=new --disable-gpu --allow-file-access-from-files \
@@ -94,14 +102,4 @@ build_pdf() {
 	ls -la "$out"
 }
 
-what=${1:-all}
-if [ "$what" = all ] || [ "$what" = spec ]; then
-	build_pdf docs/HMS-GW-S3_Specification_v1.md docs/HMS-GW-S3_Specification_v1.pdf "Specification" \
-		"Gateway for Hoymiles HMS-xxxW-2T inverters: local dashboard, MQTT and remote app, on its own ESP32-S3 board" \
-		"Firmware in operation, PCB in design"
-fi
-if [ "$what" = all ] || [ "$what" = manual ]; then
-	build_pdf docs/HMS-GW-S3_UserManual_v1.md docs/HMS-GW-S3_UserManual_v1.pdf "User Manual" \
-		"Web dashboard of the gateway for the Hoymiles HMS-800W-2T solar inverter" \
-		"Firmware v0.8.1"
-fi
+documents

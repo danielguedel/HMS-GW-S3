@@ -1,34 +1,23 @@
-// pandoc template (Typst) for the specification and the user manual -
-// docs/build/build-pdf.sh. The metadata doc-kind (Specification, User Manual)
-// names the document on the cover and in the page head.
+// pandoc template (Typst) for the documents in docs/ - docs/build/build-pdf.sh.
+// From the skill docs-pdf (github.com/danielguedel/claude-skills): the same in
+// every repo. Project-specific: colours and fonts in docs/build/brand.typ,
+// documents, language and images in docs/build/config.sh.
 //
-// Same build and layout as the specifications of pve-, netbird- and
-// paperless-provisioning (taken over from paperless-provisioning). Colours
-// from the HMS-GW-S3 user manual and dashboard: dark ink (#16161f) for
-// headings, table heads and rules, cyan (#0a89a6) as the accent, pink
-// (#b3186f) only in the bar at the bottom of the cover.
-// Fonts: Montserrat (headings), Inter (text), in docs/build/fonts (OFL).
-// DejaVu Sans Mono (code) is built into Typst and works with --ignore-system-fonts.
-// Images are optional: without cover-image or header-logo the places stay empty.
-// GitHub alerts (> [!TIP], > [!WARNING]) become callout boxes (docs/build/alerts.lua).
+// Layout: dark ink for the cover head, headings, table heads and rules, the
+// brand colour sparingly as the accent, brand-2 only at the end of the bar at
+// the bottom of the cover. The metadata doc-kind (Specification, User Manual,
+// ...) names the document on the cover and in the page head; doc-lang (de,
+// en) chooses the language of the fixed texts. Images are optional: without
+// cover-image or header-logo the places stay empty. GitHub alerts
+// (> [!TIP], > [!WARNING]) become callout boxes (docs/build/alerts.lua).
 
-#let ink = rgb("#16161f")
-#let ink-soft = rgb("#333333")
-#let ink-muted = rgb("#5b5b70")
-#let surface-1 = rgb("#f4f5fa")
-#let surface-2 = rgb("#e5e9f0")
-#let hairline = rgb("#dcdce6")
-#let brand = rgb("#0a89a6")
-#let brand-2 = rgb("#b3186f")
-
-#let head-font = ("Montserrat", "Inter")
-#let body-font = ("Inter",)
-#let mono-font = ("DejaVu Sans Mono",)
+#import "brand.typ": *
 
 #let doc-title = [$title$]
 #let doc-subtitle = [$subtitle$]
 #let doc-short = "$short-title$"
 #let doc-kind = "$doc-kind$"
+#let doc-lang = "$doc-lang$"
 #let doc-version = "$version$"
 #let doc-date = "$date$"
 #let doc-status = "$status$"
@@ -38,12 +27,21 @@
 #let cover-caption = "$cover-caption$"
 #let header-logo = "$header-logo$"
 
+// fixed texts
+#let t = if doc-lang == "de" {
+  (document: "Dokument", date: "Stand", status: "Status", author: "Autor", contents: "Inhalt",
+   version: (v, d) => [Version #v vom #d])
+} else {
+  (document: "Document", date: "Date", status: "Status", author: "Author", contents: "Contents",
+   version: (v, d) => [Version #v of #d])
+}
+
 // Polyfill as in pandoc's default template.
 #let horizontalRule = line(length: 100%, stroke: 0.5pt + hairline)
 #let divider = if "divider" in std { divider } else { horizontalRule }
 
 #set document(title: doc-title, author: doc-author)
-#set text(font: body-font, size: 9.5pt, fill: ink, lang: "en")
+#set text(font: body-font, size: 9.5pt, fill: ink, lang: doc-lang)
 #set par(justify: false, leading: 0.62em, spacing: 0.95em)
 #show raw: set text(font: mono-font, size: 8.2pt)
 #show link: it => underline(stroke: 0.5pt + ink-muted, offset: 2pt, it)
@@ -78,10 +76,10 @@
     #set text(size: 9pt)
     #grid(columns: (1fr, 1fr), column-gutter: 14mm, row-gutter: 0pt,
       ..(
-        ([Document], [#doc-short — #doc-kind]),
-        ([Date], [Version #doc-version of #doc-date]),
-        ([Status], [#doc-status]),
-        ([Author], [#doc-author]),
+        (t.document, [#doc-short — #doc-kind]),
+        (t.date, (t.version)(doc-version, doc-date)),
+        (t.status, [#doc-status]),
+        (t.author, [#doc-author]),
       ).map(((k, v)) => block(width: 100%, inset: (y: 5pt), stroke: (bottom: 0.5pt + hairline),
         grid(columns: (24mm, 1fr), text(fill: ink-muted, k), text(weight: 600, v))))
     )
@@ -173,7 +171,7 @@
 
 // ---------------------------------------------------------------- Contents
 #page(header: none)[
-  #text(font: head-font, weight: 700, size: 20pt)[Contents]
+  #text(font: head-font, weight: 700, size: 20pt)[#t.contents]
   #v(-2mm)
   #line(length: 100%, stroke: 2pt + brand)
   #v(4mm)

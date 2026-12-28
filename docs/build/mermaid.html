@@ -2,7 +2,8 @@
 <html><head><meta charset="utf-8">
 <!-- Renders exactly one Mermaid diagram (?src=<file.mmd>) to SVG. The result
      ends up as XML-serialised SVG in <script id="svg">, which the build script
-     reads with chrome --dump-dom. Mermaid pinned to a fixed version. -->
+     reads with chrome --dump-dom. Mermaid pinned to a fixed version. From the skill docs-pdf; build-pdf.sh
+     fills in __FONT__ and __ACCENT__ from docs/build/config.sh. -->
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
   mermaid.initialize({
@@ -12,11 +13,11 @@
     // the diagram.
     htmlLabels: false, markdownAutoWrap: false,
     flowchart: { htmlLabels: false, padding: 12, wrappingWidth: 600 },
-    // Colours as in the template: dark/grey, cyan as the accent.
+    // Colours as in the template: dark/grey, the brand colour as the accent.
     themeVariables: {
-      fontFamily: "Inter, Segoe UI, Arial, sans-serif", fontSize: "14px",
+      fontFamily: "__FONT__, Segoe UI, Arial, sans-serif", fontSize: "14px",
       primaryColor: "#f4f5fa", primaryBorderColor: "#333333", primaryTextColor: "#16161f",
-      clusterBkg: "#ffffff", clusterBorder: "#0a89a6", lineColor: "#333333",
+      clusterBkg: "#ffffff", clusterBorder: "__ACCENT__", lineColor: "#333333",
       edgeLabelBackground: "#ffffff", tertiaryColor: "#ffffff",
     },
   });
