@@ -341,6 +341,7 @@ The DTU syncs with Hoymiles cloud every 5 minutes (~30 s window). During this ti
 ```
 HMS-GW-S3/
 ├── docs/
+│   ├── HMS-GW-S3.md              # Main document: functions, operation, error behaviour
 │   ├── STATUS.md                 # Current state and next steps
 │   └── manual-src/               # User manual
 ├── hardware/

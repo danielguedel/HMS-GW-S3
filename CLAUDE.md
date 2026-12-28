@@ -11,7 +11,8 @@ ESP32-S3 gateway (firmware on Arduino + FreeRTOS, own PCB) that gateways a Hoymi
 Same structure as [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3): a few files in the root, the work in subject folders. Empty folders hold a `.gitkeep`.
 
 ```
-docs/            STATUS.md (current state, next steps), manual-src/ (user manual)
+docs/            HMS-GW-S3.md (main document: what the whole gateway can do), STATUS.md (current state,
+                 next steps), manual-src/ (user manual)
 hardware/        Specification.md (governing for the hardware), datasheets/, kicad/ (KiCad.md, KiCad project, lib/)
 software/        Specification.md (governing for the firmware), code_review.md (findings history),
                  ESP-IDF project: CMakeLists.txt, sdkconfig.defaults, dependencies.lock, version.txt,
@@ -19,6 +20,8 @@ software/        Specification.md (governing for the firmware), code_review.md (
                  app/ (remote PWA), deploy/ (cloud MQTT broker scripts)
 test/            boot tests run by the esp32-testbench, testbench.yml (its settings)
 ```
+
+`docs/HMS-GW-S3.md` governs what the gateway can do (functions, operation, error behaviour); the specifications in `hardware/` and `software/` govern how. In case of a contradiction in the implementation: hardware specification before `KiCad.md` before software specification. Markers [FIXED]/[PROPOSED]/[OPEN] in all three; nothing is [FIXED] without the user's confirmation.
 
 ## Commands
 

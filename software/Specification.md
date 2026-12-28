@@ -4,8 +4,9 @@
 **Hardware:** ESP32-S3-DevKitC-1-N8R8 (8MB Flash, 8MB PSRAM)
 **Framework:** Arduino / FreeRTOS (arduino-esp32 3.3 as a component of ESP-IDF 5.5, built in GitHub Actions)
 **Repository:** https://github.com/danielguedel/HMS-GW-S3
+**Main document:** [`docs/HMS-GW-S3.md`](../docs/HMS-GW-S3.md) (what the gateway can do); hardware: [`hardware/Specification.md`](../hardware/Specification.md)
 **Date:** 2026-08-11 (PWA gained full control parity with the local dashboard — relay/IO toggles, power-limit set, optimistic UI; relay/IO state now always retained; new `system/fw`/`system/build`/`system/mac` MQTT topics; relay/IO cards gained an active-state border glow)
-**Status:** Implemented and in production (v0.8.0; semver in `version.txt`, build number = GitHub run number + 400, set by the Build workflow)
+**Status:** Implemented and in production (v0.8.1; semver in `version.txt`, build number = GitHub run number + 400, set by the Build workflow)
 
 ---
 
