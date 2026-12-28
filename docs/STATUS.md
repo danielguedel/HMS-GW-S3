@@ -88,3 +88,19 @@ The migration is complete; PlatformIO is no longer part of the repository.
   IDF build 194 KB free (largest block 139 KB). Enough, but less headroom.
 - Harmless: `ssl_client ... (-76)` errors when an HTTPS server closes without TLS close_notify
   (seen with both versions against the test server).
+
+## PCB (KiCad)
+
+Started 2026-12-28. Own PCB instead of the DevKitC-1: ESP32-S3 module, Mean Well IRM mains
+supply on the board, Phoenix Contact enclosure (all three decided by the user). Structure and
+working rules after ECL9370-S3: `hardware/Specification.md` (governing; takes over the user's
+first design, schematic revision 0 of 2026-10-29: Phoenix ME housing, IRM, LDO, WROOM-1U,
+CP2102N, relay HF118F, filtered IOs, 2-layer PCB), `hardware/kicad/KiCad.md`,
+`hardware/datasheets/`.
+
+Next steps:
+1. Settle the open points of the specification (section 11), first the IRM size (IRM-02-5 too
+   small), the pin table (relay on GPIO1) and the LED data level.
+2. Register the Konnect MCP server for this repo (so far only set up for ECL9370-S3), then
+   import the first design into the KiCad project `hardware/kicad/HMS-GW-S3` with its library.
+3. Schematic, review, layout, fabrication data for rev A.

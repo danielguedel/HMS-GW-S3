@@ -52,4 +52,6 @@ The user works on this project from two different machines, each with its own Cl
 
 **ESP32-S3 quirk**: bootloader lives at flash address `0x0`, not `0x1000` as on classic ESP32 — relevant for any manual `esptool.py write_flash` invocation.
 
+**Hardware** (`hardware/`): own PCB for the gateway (ESP32-S3 module, Mean Well IRM mains supply, Phoenix Contact enclosure), designed in KiCad 10, structured after [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3). `hardware/Specification.md` governs the hardware (markers [FIXED]/[PROPOSED]/[OPEN]; nothing is [FIXED] without the user's confirmation), `hardware/kicad/KiCad.md` holds the working rules, the KiCad project and its library (`lib/`) live in `hardware/kicad/`, data sheets in `hardware/datasheets/` as `<Part>_<DocumentType>.pdf`. KiCad files (`*.kicad_sch`, `*.kicad_pcb`, `*.kicad_pro`, `*.kicad_sym`, `*.kicad_mod`, lib tables) are changed only through the Konnect MCP tools, never as text. Firmware pin defaults in `include/config.h` follow the PCB's pin table once it is fixed.
+
 Full protocol/config field-level detail lives in `docs/HMS-GW-S3_Specification_v2.md`; recent findings/fixes history is in `docs/code_review.md`.

@@ -1,0 +1,258 @@
+# HMS-GW-S3 – Hardware Specification
+
+Status: 2026-12-28. Hardware of the HMS-GW-S3 gateway: its own PCB with the ESP32-S3 module,
+an on-board mains power supply and a Phoenix Contact enclosure. How to work in KiCad:
+[`kicad/KiCad.md`](kicad/KiCad.md). Firmware: [`docs/HMS-GW-S3_Specification_v2.md`](../docs/HMS-GW-S3_Specification_v2.md).
+
+Markers: **[FIXED]** decided by the user, **[PROPOSED]** proposed by Claude, not yet confirmed,
+**[OPEN]** to be clarified. Nothing is marked fixed that the user has not confirmed.
+Values marked [FIXED] without a date come from the user's first design (schematic revision 0,
+2026-10-29), which this specification takes over. Working rules and safety values follow the
+controller of [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3).
+
+## 1. Purpose and Scope
+
+This document holds all hardware decisions of the gateway: functions, components, values,
+mechanics, safety and the PCB parameters for KiCad (section 8). It is the governing source for
+the hardware. The firmware is described only as far as it puts requirements on the hardware.
+
+## 2. System Overview
+
+The gateway reads the Hoymiles HMS-800W-2T over WiFi (DTU protocol), serves the web dashboard
+and publishes to MQTT. The hardware adds a relay output with a changeover contact, three
+external IOs and a status LED. The PCB replaces the ESP32-S3-DevKitC-1 used so far.
+
+```
+X1 230 V ── EMI filter ── fuse ── IRM ── +5V ──┬── LDO ── +3V3 ── ESP32-S3-WROOM-1U ── WiFi
+                                               ├── relay K1 ── X2 (COM, NC, NO)    │
+                                               └── WS2812-type LED                 ├── X4 (3V3, GND, 3 IOs)
+                         USB-C ──── CP2102N ── UART0, auto-download ──────────────┘
+```
+
+## 3. Fixed Constraints
+
+- **[FIXED]** Own PCB with the ESP32-S3 module, not a carrier for the DevKit (user 2026-12-28).
+- **[FIXED]** Own mains power supply on the PCB with a Mean Well IRM module (user 2026-12-28).
+- **[FIXED]** Phoenix Contact enclosure (user 2026-12-28), series ME (7).
+- **[FIXED]** The existing firmware (ESP-IDF build, GitHub Actions) runs on the PCB. Pin defaults
+  may change; they are configurable in the web GUI and stored in `config.json`, the defaults in
+  `include/config.h` follow the pin table (5.2).
+
+## 4. Interfaces
+
+All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wire).
+
+| Terminal | Pins | Function | PCB header / plug | Status |
+|---|---|---|---|---|
+| X1 | 1 L, 2 L, 3 N, 4 PE | mains input 230 V AC; L doubled | 2200325 / 2200332 | [FIXED] |
+| X2 | 1 COM, 2 COM, 3 NC, 4 NO | potential-free changeover contact of K1; COM doubled | 2200325 / 2202344 | [FIXED] |
+| X4 | 1 +3V3, 2 GND, 3 IO1, 4 IO2, 5 IO3 | external IOs with supply | 2278351 / 1773604 | [FIXED] |
+| USB-C | – | console and flashing (5.3); designator X1 on the USB sheet collides with X1A/X1B, renumbering **[OPEN]** | Würth 629722000214 | [FIXED] |
+
+- **[OPEN]** Load on the relay contact (SELV or 230 V, current); it decides whether X2 belongs
+  to the mains area (6).
+- **[OPEN]** Rated voltage and current of the Phoenix headers and plugs, from their data sheets.
+- **[OPEN]** Labels on the X4 plug say `GPIO0`, `GPIO2`, `GPIO3`; the nets are IO1–IO3 on
+  GPIO4, GPIO2, GPIO3. Labels to be aligned with the pin table (5.2).
+
+## 5. Function Groups
+
+### 5.1 Power Supply
+
+- **[FIXED]** Mains input with EMI filter: Y capacitors 2 × 2.2 nF / 2 kV from L and N to PE,
+  ferrites 110 Ω / 5.4 A in L and N, X capacitor 330 nF / 305 V behind the ferrites, fuse F1 in L
+  before the IRM. A third ferrite connects the shield net `SHLD` to PE. Fuse type and rating
+  **[OPEN]**.
+- **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
+- **[OPEN] → [PROPOSED]** Module size. The design uses the **IRM-02-5** (2 W, 5 V, 0.4 A). The
+  power budget below exceeds 0.4 A, which would cause brownout resets during WiFi transmission.
+  Proposal: **IRM-05-5** (5 W, 1 A) or IRM-10-5 (10 W, 2 A, as in ECL9370-S3), chosen by the
+  height in the ME enclosure.
+- **[FIXED]** 3.3 V from a linear regulator **SPX1117M3-L-3.3** (SOT-223) on +5V, 10 µF and
+  100 nF at input and output. At 0.5 A it dissipates about 0.85 W; check the copper area for
+  cooling **[OPEN]**.
+- **[FIXED]** USB VBUS can supply +5V via diode D2 for flashing without mains.
+- Power budget (estimate, data sheets to be checked):
+
+| Consumer | Rail | Current from 5 V |
+|---|---|---|
+| ESP32-S3 module with WiFi, through the LDO | 3.3 V | peaks about 0.35–0.5 A (Espressif recommends ≥ 500 mA) |
+| CP2102N, power LED | 3.3 V | about 20 mA |
+| Relay K1 (5 V coil) | 5 V | about 70–80 mA (data sheet) |
+| WS2812-type LED | 5 V | up to about 60 mA |
+| **Total** | | **about 0.6–0.65 A peak** |
+
+- **[PROPOSED]** Voltage supervisor on CHIP_PU (TLV803, threshold about 2.9 V) in addition to the
+  RC, as in ECL9370-S3; Espressif recommends it for slow or unstable supplies.
+
+### 5.2 Processor
+
+- **[FIXED]** Module **ESP32-S3-WROOM-1U** (external antenna via u.FL). Memory variant **[OPEN]**;
+  **[PROPOSED]** N8R8 (8 MB flash, 8 MB octal PSRAM) as the DevKitC-1-N8R8 today, so that
+  `custom_partitions.csv` and `sdkconfig.defaults` stay unchanged. Antenna type and position in
+  or on the ME enclosure **[OPEN]**.
+- **[FIXED]** CHIP_PU with 10 kΩ to +3V3 and 1 µF to GND; decoupling 10 µF and 100 nF at 3V3.
+- Rules for the GPIO assignment (Espressif hardware design guidelines, ECL9370-S3):
+  - strapping pins (GPIO0, 3, 45, 46) not for drivers and not to external terminals;
+  - GPIO35–37 are taken by the octal PSRAM on R8 modules;
+  - relay drivers only on pins without a power-up glitch; **GPIO1/2 are not suitable**.
+- Pin table: design state and proposal.
+
+| Signal | Design | Firmware default today | Proposal |
+|---|---|---|---|
+| RELAY | GPIO1 | GPIO1 | **[PROPOSED]** a pin without power-up glitch and without strapping function, e.g. GPIO5 |
+| IO1 (X4.3) | GPIO4 | GPIO2 | **[PROPOSED]** board and firmware in the same order IO1–IO3 |
+| IO2 (X4.4) | GPIO2 | GPIO3 | |
+| IO3 (X4.5) | GPIO3 | GPIO4 | **[PROPOSED]** off GPIO3 (strapping) |
+| LED_DATA | GPIO38 | GPIO38 | unchanged |
+| BOOT | GPIO0 | GPIO0 | unchanged |
+| UART0 TX / RX | GPIO43 / 44 | GPIO43 / 44 | unchanged |
+
+- **[OPEN]** Final pin table; then `include/config.h` and the README pinout follow.
+
+### 5.3 USB and Programming
+
+- **[FIXED]** USB-C (Würth 629722000214), CC1/CC2 with 5.1 kΩ to GND, shield to `SHLD`.
+- **[FIXED]** USB-UART bridge **CP2102N-A02-GQFN28** on UART0, supplied from +3V3 (10 µF,
+  100 nF), RST via 1 kΩ to +3V3; VBUS sense through
+  22 kΩ / 47.5 kΩ with 1 µF.
+- **[FIXED]** Auto-download circuit with two NPN transistors and 22 kΩ base resistors on DTR/RTS
+  to CHIP_PU and GPIO0, as on the DevKitC-1.
+- **[FIXED]** Three bidirectional TVS diodes on VBUS, D+ and D−; ferrite 600 Ω / 1 A in VBUS.
+
+### 5.4 Relay
+
+- **[FIXED]** Relay **HF118F/005-1ZS1** (5 V coil, one changeover contact), N-channel MOSFET low
+  side, 10 kΩ gate pull-down (relay off without firmware), freewheeling diode 1N4148 at the coil.
+- **[OPEN]** Contact rating from the data sheet against the load (4).
+
+### 5.5 External IOs (X4)
+
+- **[FIXED]** Each IO with a filter: 100 nF to GND on the MCU side, ferrite 600 Ω / 1 A, 100 nF to
+  `SHLD` on the terminal side. +3V3 and GND to X4 filtered the same way.
+- **[OPEN]** Overvoltage and ESD protection of the IOs (TVS) and a series resistor, since the IOs
+  leave the enclosure; current limit for +3V3 on X4.
+
+### 5.6 Status LED, Buttons
+
+- **[FIXED]** Addressable RGB LED **FZ2812-1204** on +5V with 100 nF, data from GPIO38.
+- **[OPEN] → [PROPOSED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V. With
+  V_IH = 0.7 · VDD the input needs 3.5 V. Proposal: level shifter SN74AHCT1G125 on +5V with
+  33 Ω, as in ECL9370-S3, or supply the LED from 3.3 V if its data sheet allows it.
+- **[FIXED]** Power LED (Würth 155124RV73200, red/green) switched by an N-MOSFET from CHIP_PU,
+  1 kΩ per colour.
+- **[FIXED]** RESET button on CHIP_PU and BOOT button on GPIO0, each with 100 nF.
+- **[OPEN]** Designators of the LED and button sheet are not annotated yet.
+
+## 6. Safety
+
+- **[PROPOSED]** Mains and low voltage spatially separated with a continuous isolation zone
+  (reinforced insulation), values as in ECL9370-S3: pollution degree 2, overvoltage category III,
+  6.0 mm clearance and creepage between mains and SELV, 3.0 mm between different mains
+  potentials, 6.0 mm from mains copper to the enclosure. Values from IEC 60664-1 **[unverified]**.
+- **[OPEN]** The design requires a minimum track gap of 0.4 mm; the isolation distances above
+  are to be checked against the existing layout.
+- **[PROPOSED]** Implementation in KiCad with net classes and a rule file `HMS-GW-S3.kicad_dru`,
+  slots on `Edge.Cuts` where the distance is tight.
+- Y capacitors to PE: PE must be connected (X1.4); leakage current of 2 × 2.2 nF to be checked
+  **[OPEN]**.
+
+## 7. Mechanics
+
+- **[FIXED]** Enclosure **Phoenix Contact ME** (modular electronics housing): lower part 2908838,
+  upper part 2907761.
+- **[OPEN]** PCB outline and component-free areas from the Phoenix drawing for this housing;
+  component height (IRM, relay, USB-C) against the upper part; access to USB-C and buttons;
+  position of the external antenna.
+
+## 8. PCB (Parameters for KiCad)
+
+| Parameter | Value | Status |
+|---|---|---|
+| Layers | 2 | [FIXED] |
+| Thickness | 1.5 mm ± 0.14 mm | [FIXED] |
+| Copper | 35 µm | [FIXED] |
+| Material | FR4, Tg ≥ 130 °C, CTI ≥ 175, UL94-V0, RoHS | [FIXED] |
+| Surface | ENIG | [FIXED] |
+| Solder mask | white, vias tented and filled | [FIXED] |
+| Silkscreen | black, both sides | [FIXED] |
+| Minimum track / gap | 0.6 mm / 0.4 mm | [FIXED] |
+| Quality | IPC-A-600 class 2, UL 796, electrically tested | [FIXED] |
+| Outline | milled, from the ME housing drawing | [FIXED], drawing [OPEN] |
+| Fiducials | 4 | [FIXED] |
+| Manufacturer and assembly | [OPEN]; **[PROPOSED]** JLCPCB as in ECL9370-S3 | [OPEN] |
+| Passives | 0805 where possible | [PROPOSED] |
+
+Schematic structure **[FIXED]** (sheets of the design):
+
+| Sheet | Content |
+|---|---|
+| HMS-GW-S3 | top level: terminals X1, X2, X4, enclosure, fiducials, labels, revision notes |
+| System | block connections |
+| Power | EMI filter, fuse, IRM, LDO 3.3 V |
+| Relay | K1 with driver |
+| USB | USB-C, CP2102N, auto-download, ESD |
+| ESP32-S3 | module, decoupling, CHIP_PU |
+| LED | status LED, power LED, RESET and BOOT buttons |
+| GPIO | filters for IO1–IO3, +3V3 and GND to X4 |
+
+- **[PROPOSED]** Title block in KiCad with project name, revision and date only, no personal
+  address and no copyright notice that conflicts with the repository licence (Apache 2.0).
+
+Output **[PROPOSED]**: Gerber, drill files, BOM and CPL, schematic PDF, assembly drawing, STEP;
+per ordered revision in `kicad/fabrication/rev-A/`, ….
+
+## 9. Components
+
+| Function | Component | Status |
+|---|---|---|
+| Enclosure | Phoenix ME, lower part 2908838, upper part 2907761 | [FIXED] |
+| Terminals | Phoenix headers 2200325 (2 ×), 2278351; plugs 2200332, 2202344, 1773604 | [FIXED] |
+| Power supply | Mean Well IRM-02-5 → proposed IRM-05-5 (5.1) | [OPEN] |
+| X capacitor | 330 nF / 305 V | [FIXED] |
+| Y capacitors | 2.2 nF / 2 kV (2 ×) | [FIXED] |
+| Ferrites mains | 110 Ω / 5.4 A (3 ×) | [FIXED] |
+| Fuse | type and rating [OPEN] | [OPEN] |
+| 3.3 V | SPX1117M3-L-3.3 | [FIXED] |
+| MCU | ESP32-S3-WROOM-1U, variant [OPEN] (proposed N8R8) | [FIXED] (module) |
+| USB-C | Würth 629722000214 | [FIXED] |
+| USB-UART | Silicon Labs CP2102N-A02-GQFN28 | [FIXED] |
+| Relay | Hongfa HF118F/005-1ZS1 | [FIXED] |
+| Status LED | FZ2812-1204 | [FIXED] |
+| Power LED | Würth 155124RV73200 | [FIXED] |
+| Ferrites signals | 600 Ω / 1 A | [FIXED] |
+
+Manufacturer part numbers of the passives, transistors, TVS diodes and buttons are taken from the
+design during the KiCad import and checked against the data sheets.
+
+## 10. Verification [PROPOSED]
+
+| Area | Test |
+|---|---|
+| Power supply | voltages and ripple, mains dip, full load with relay, LED and WiFi transmitting |
+| Firmware | merged.bin from CI flashed via USB-C, boot tests of the esp32-testbench (`test/`) |
+| Relay and IO | switching via web GUI and MQTT, relay off during power-up, reset and OTA |
+| Safety | clearance and creepage in the layout and on the assembled board, PE connection |
+| Mechanics | STEP against the ME housing drawing, trial fit |
+| WiFi | RSSI at the installation site with the chosen external antenna |
+
+## 11. Open Points
+
+1. IRM size: IRM-02-5 too small for the power budget, proposed IRM-05-5 (5.1)
+2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
+3. LED data level 3.3 V on a 5 V LED (5.6)
+4. Relay load and contact rating; X2 in the mains area or not (4, 5.4)
+5. Fuse type and rating (5.1)
+6. Module memory variant, external antenna (5.2)
+7. Protection of the external IOs (5.5)
+8. ME housing drawing: outline, keep-outs, heights (7)
+9. Creepage and clearance in the layout (6)
+10. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
+11. Manufacturer and assembly (8)
+
+## 12. Sources
+
+- User's first design, schematic revision 0 (2026-10-29) and PCB fabrication specification
+- ECL9370-S3, `controller/hardware/Specification.md` and `controller/hardware/kicad/KiCad.md`
+- Data sheets in [`datasheets/`](datasheets/): to be added; file names `<Part>_<DocumentType>.pdf`,
+  subfolder `<Part>/` from two documents per part

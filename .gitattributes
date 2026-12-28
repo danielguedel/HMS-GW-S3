@@ -1,1 +1,24 @@
 *.sh text eol=lf
+
+# KiCad files always with LF, so diffs between Windows and Linux stay clean
+*.kicad_pro     text eol=lf
+*.kicad_sch     text eol=lf
+*.kicad_pcb     text eol=lf
+*.kicad_sym     text eol=lf
+*.kicad_mod     text eol=lf
+*.kicad_dru     text eol=lf
+*-lib-table     text eol=lf
+
+# Fabrication data unchanged
+*.gbr           -text
+*.gbrjob        -text
+*.drl           -text
+
+# Binary files
+*.pdf           binary
+*.step          binary
+*.stp           binary
+*.wrl           binary
+*.png           binary
+*.jpg           binary
+*.zip           binary
