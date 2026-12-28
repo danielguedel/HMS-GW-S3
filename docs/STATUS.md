@@ -48,8 +48,8 @@ and the template for build setup and artifact layout (`merged.bin`, `flasher_arg
    console and the web UI: done on the testbench. Boots, AP and captive portal without config,
    WiFi, MQTT, web UI and the manifest check with config.
 4. HMS-GW-S3 slot on the testbench and boot tests (`testbench.yml`, `test/`): done, 3 tests. The
-   slot is still only in `~/bench/bench.yml` on the Pi and shares the board's udev name
-   `/dev/dut-esp32s3-idf-test`; to be committed to esp32-testbench.
+   slot is committed to esp32-testbench and shares the board
+   `/dev/dut-hms-gw-s3-8c5fdbb089a2f0119e2623b5d9065118` with the `esp32s3-idf-test` slot.
 5. OTA test on the test board, done 2026-12-27: flashed v0.7.2 (Build 375: release
    `firmware.bin` and `littlefs.bin`, bootloader and partition table from the PlatformIO build),
    configured it through the web UI, then ran the Internet update from the dashboard against a
@@ -57,9 +57,12 @@ and the template for build setup and artifact layout (`merged.bin`, `flasher_arg
    with MD5 check, `/config.json` was backed up, the new LittleFS image (disk v2.1) mounted by the
    old firmware and the config restored; the old bootloader started `app1` and the IDF firmware
    marked it valid. Configuration identical before and after (serial `config`).
-   **Not yet tested:** DTU polling (the DTU was offline after dark) and MQTT over TLS.
-6. `release.yml` publishes an existing build; first release v0.8.0. Written; waits for the DTU
-   test and the merge to `main`.
+   DTU test on 2026-12-28 with the same board on v0.8.0 (Build 407): PV, grid and inverter
+   values plausible, MQTT and dashboard checked by the user, 18.7 h uptime including a night
+   with the DTU unreachable, 174 KB heap free.
+   **Not yet tested:** MQTT over TLS.
+6. `release.yml` publishes an existing build; first release v0.8.0. Written; DTU test passed, merged
+   to `main` on 2026-12-28.
 7. Remove PlatformIO (`platformio.ini`, `version_inc.py`, `include/buildnumber.txt`), update
    CLAUDE.md, README and the specification.
 
