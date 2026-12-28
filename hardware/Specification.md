@@ -133,8 +133,9 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   until a partition change (which OTA cannot deliver; only a USB flash).
 - **[FIXED]** Antenna: the gateway sits in a distribution box, the antenna outside the box (user,
   2026-12-29). From the u.FL socket a pigtail to an SMA socket on the ME enclosure, from there an
-  antenna cable to the antenna outside. **[OPEN]** Position of the SMA socket on the enclosure
-  (7), cable length and antenna type (2.4 GHz, gain) depending on the box.
+  antenna cable to the antenna outside. **[FIXED]** SMA socket on the front of the enclosure, at the
+  top (user, 2026-12-29). **[OPEN]** Cable length and antenna type (2.4 GHz, gain) depending on
+  the box; candidates in the data sheets: TE 2487805-1 (antenna), TE CSI-SGFB-100-UFFR (pigtail).
 - **[FIXED]** CHIP_PU with 10 kΩ to +3V3 and 1 µF to GND; decoupling 10 µF and 100 nF at 3V3.
 - Rules for the GPIO assignment (Espressif hardware design guidelines, ECL9370-S3):
   - strapping pins (GPIO0, 3, 45, 46) not for drivers and not to external terminals;
@@ -180,20 +181,26 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   8 A load (4); electrical endurance 10⁵ operations at 8 A 250 V AC (given for the make type).
   Coil–contact 5000 V AC, creepage above 8 mm, reinforced insulation to VDE 0700/0631. Coil 5 V,
   113 Ω ± 10 %: about 44 mA (220 mW), pick-up max. 3.5 V. Size 28.5 × 10.1 × 12.5 mm.
-- **[OPEN]** Rated current of the X2 header and plug (4).
+- Rated current of X2 checked: header MSTBO 2,5/4-G1PL (2200325) 16 A / 320 V (Phoenix data),
+  plug PSPT 2,5/4-ST (2202344) 16 A / 300 V (distributor data, Phoenix data sheet to be added to
+  the data sheets); COM is doubled. Enough for the 8 A load (4) (user, 2026-12-29: as in the data
+  sheet).
 
 ### 5.5 External IOs (X4)
 
-- **[FIXED]** Each IO with a filter: 100 nF to GND on the MCU side, ferrite 600 Ω / 1 A, 100 nF to
-  `SHLD` on the terminal side. +3V3 and GND to X4 filtered the same way.
-- **[OPEN]** Overvoltage and ESD protection of the IOs (TVS) and a series resistor, since the IOs
-  leave the enclosure; current limit for +3V3 on X4.
-- **[OPEN]** Conflict with I²C on IO1/IO2: the filter (2 × 100 nF per line) is about 500 times the
-  400 pF allowed per I²C line, so I²C does not work even at 100 kHz, and there are no pull-ups.
-  Options: small filter capacitors (tens of pF) with a TVS diode and series resistor on IO1/IO2;
-  pull-ups 4.7 kΩ to +3V3 that can be connected by a solder jumper, so that IO1/IO2 stay usable
-  as plain IOs; I²C only over short cables (below about 1 m), longer ones need a bus buffer
-  (e.g. P82B715).
+- **[FIXED]** Each IO with a ferrite 600 Ω / 1 A; +3V3 and GND to X4 filtered with ferrite and
+  capacitors. The first design has 100 nF to GND on the MCU side and 100 nF to `SHLD` on the
+  terminal side of each IO; on the IOs these are replaced by the protection below.
+- **[FIXED]** Protection of the IOs, since they leave the enclosure: a small filter capacitor with
+  a TVS diode (user, 2026-12-29); this replaces the 2 × 100 nF on IO1/IO2, so that I²C works.
+  **[OPEN]** Capacitor value (tens of pF, within the 400 pF budget of an I²C line together with
+  the cable), TVS type (3.3 V working voltage, low capacitance), whether IO3 gets the same
+  circuit, series resistor, current limit for +3V3 on X4.
+- Background: the filter of the first design (2 × 100 nF per line) is about 500 times the 400 pF
+  allowed per I²C line, so I²C would not work even at 100 kHz.
+- **[OPEN]** Pull-ups 4.7 kΩ to +3V3 that can be connected by a solder jumper, so that IO1/IO2
+  stay usable as plain IOs; I²C only over short cables (below about 1 m), longer ones need a bus
+  buffer (e.g. P82B715).
 
 ### 5.6 Status LED, Buttons
 
@@ -303,13 +310,12 @@ design during the KiCad import and checked against the data sheets.
 ## 11. Open Points
 
 1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, own footprint, bulk capacitor (5.1)
-2. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
-3. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
-4. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
-5. ME housing drawing: outline, keep-outs, heights (7)
-6. Creepage and clearance in the layout (6)
-7. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
-8. Manufacturer and assembly (8)
+2. Cable length and antenna type for the antenna outside the distribution box (5.2)
+3. IO protection: capacitor value, TVS type, IO3, series resistor; I²C pull-ups (5.5)
+4. ME housing drawing: outline, keep-outs, heights (7)
+5. Creepage and clearance in the layout (6)
+6. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
+7. Manufacturer and assembly (8)
 
 ## 12. Sources
 
