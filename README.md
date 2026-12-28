@@ -359,7 +359,7 @@ HMS-GW-S3/
 │   └── STATUS.md                 # Current state and next steps
 ├── hardware/
 │   ├── Specification.md          # Hardware specification (own PCB)
-│   ├── datasheets/
+│   ├── datasheets/               # Private submodule (third-party data sheets), empty for others
 │   └── kicad/                    # KiCad.md (working rules), KiCad project, lib/
 ├── software/
 │   ├── Specification.md          # Firmware architecture specification

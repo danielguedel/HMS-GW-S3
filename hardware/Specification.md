@@ -68,7 +68,9 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   (Schurter UMT-H series), soldered in, no holder (user, 2026-12-29). It only blows when the
   power supply module fails, which is a repair anyway; the high breaking capacity is needed on
   the house mains. **[OPEN]** Rating (expected T 0.5 A to T 1 A) once the module is chosen, from
-  its input and inrush current (I²t check as in ECL9370-S3).
+  its input and inrush current (I²t check as in ECL9370-S3). The first design uses a Schurter OMT
+  3403.0116.11 (T 1 A, 250 V AC, breaking capacity only 50–100 A, data sheet in
+  [`datasheets/OMT/`](datasheets/OMT/)); it is replaced by the UMT-H type above.
 - **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
 - **[OPEN]** Module size. The design uses the **IRM-02-5** (2 W, 5 V, 0.4 A). The power budget
   below exceeds 0.4 A, which would cause brownout resets during WiFi transmission. IRM-05-5 and
@@ -78,7 +80,7 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Module | Output | Size (L × W × H) | Note |
 |---|---|---|---|
 | Mean Well IRM-02-5 (design) | 2 W, 0.4 A | 33.7 × 22.2 × 15 mm | too weak |
-| Mean Well IRM-03-5 | 3 W, 0.6 A | same housing as IRM-02 (height 15 mm confirmed, length/width to be checked in the drawing) | drop-in; no reserve at about 0.6–0.65 A peak, would need a bulk capacitor for the WiFi peaks and a limited LED brightness |
+| Mean Well IRM-03-5 | 3 W, 0.6 A | same housing as IRM-02 (height 15 mm confirmed, length/width to be checked in the drawing) | drop-in; no reserve at about 0.55–0.6 A peak, would need a bulk capacitor for the WiFi peaks and a limited LED brightness |
 | RECOM RAC05-05SK | 5 W, 1 A | 25.4 × 25.4 × 16.5 mm | less board area than the IRM-02, 1.5 mm higher, other footprint; EMC without external parts and pinout to be checked in the data sheet |
 - **[FIXED]** 3.3 V from a linear regulator **SPX1117M3-L-3.3** (SOT-223) on +5V, 10 µF and
   100 nF at input and output. At 0.5 A it dissipates about 0.85 W; check the copper area for
@@ -90,9 +92,9 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 |---|---|---|
 | ESP32-S3 module with WiFi, through the LDO | 3.3 V | peaks about 0.35–0.5 A (Espressif recommends ≥ 500 mA) |
 | CP2102N, power LED | 3.3 V | about 20 mA |
-| Relay K1 (5 V coil) | 5 V | about 70–80 mA (data sheet) |
+| Relay K1 (5 V coil, 113 Ω) | 5 V | about 44 mA (data sheet) |
 | WS2812-type LED | 5 V | up to about 60 mA |
-| **Total** | | **about 0.6–0.65 A peak** |
+| **Total** | | **about 0.55–0.6 A peak** |
 
 - **[PROPOSED]** Voltage supervisor on CHIP_PU (TLV803, threshold about 2.9 V) in addition to the
   RC, as in ECL9370-S3; Espressif recommends it for slow or unstable supplies.
@@ -147,11 +149,13 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 - **[FIXED]** Relay **HF118F/005-1ZS1** (5 V coil, one changeover contact), N-channel MOSFET low
   side, 10 kΩ gate pull-down (relay off without firmware), freewheeling diode 1N4148 at the coil.
-- **[OPEN]** Contact rating of the HF118F/005-1ZS1 from the data sheet against 8 A at 250 V AC
-  (NO and NC contact), and the insulation coil–contact for reinforced insulation; if it falls
-  short, a relay as in ECL9370-S3 (Hongfa HF32FV-16, 16 A / 250 V AC, coil–contact 4000 V AC,
-  but only a make contact) or a changeover type with 16 A. Rated current of the X2 header and plug
-  (4).
+- Checked against the data sheet (HF118F, 2023 Rev. 2.00, [`datasheets/HF118F/`](datasheets/HF118F/)):
+  type code 005 = 5 V coil, 1Z = changeover contact, S = plastic sealed, version 1 = 3.2 mm
+  pinning, contact AgNi. VDE rating of the 1Z type **10 A 250 V AC at 85 °C**, enough for the
+  8 A load (4); electrical endurance 10⁵ operations at 8 A 250 V AC (given for the make type).
+  Coil–contact 5000 V AC, creepage above 8 mm, reinforced insulation to VDE 0700/0631. Coil 5 V,
+  113 Ω ± 10 %: about 44 mA (220 mW), pick-up max. 3.5 V. Size 28.5 × 10.1 × 12.5 mm.
+- **[OPEN]** Rated current of the X2 header and plug (4).
 
 ### 5.5 External IOs (X4)
 
@@ -288,5 +292,7 @@ design during the KiCad import and checked against the data sheets.
 
 - User's first design, schematic revision 0 (2026-10-29) and PCB fabrication specification
 - ECL9370-S3, `controller/hardware/Specification.md` and `controller/hardware/kicad/KiCad.md`
-- Data sheets in [`datasheets/`](datasheets/): to be added; file names `<Part>_<DocumentType>.pdf`,
+- Data sheets, drawings and 3D models in [`datasheets/`](datasheets/), a private submodule
+  (`HMS-GW-S3-datasheets`; third-party documents are not published), index in
+  [`datasheets/README.md`](datasheets/README.md); file names `<Part>_<DocumentType>.<ext>`,
   subfolder `<Part>/` from two documents per part
