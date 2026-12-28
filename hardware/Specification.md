@@ -67,8 +67,15 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 - **[FIXED]** Fuse F1 as in ECL9370-S3: SMD fuse, time-lag, 277 V AC, breaking capacity 1500 A
   (Schurter UMT-H series), soldered in, no holder (user, 2026-12-29). It only blows when the
   power supply module fails, which is a repair anyway; the high breaking capacity is needed on
-  the house mains. **[OPEN]** Rating (expected T 0.5 A to T 1 A) once the module is chosen, from
-  its input and inrush current (I²t check as in ECL9370-S3). The first design uses a Schurter OMT
+  the house mains. **[PROPOSED]** Rating **T 1 A, Schurter UMT-H 3403.0274.11**, the same part as
+  in ECL9370-S3 (melting integral 3.6 A²s at 10 × I_N). Sizing for the IRM-03-5 (data sheet in
+  [`datasheets/IRM-03/`](datasheets/IRM-03/)): input current 40 mA typ. at 230 V, inrush 20 A typ.
+  cold at 230 V. Limiting resistance ≈ 325 V / 20 A ≈ 16 Ω; input capacitor back-calculated from
+  the hold-up time (40 ms, 3 W / 0.68, drop 325 → 100–150 V) ≈ 4 µF, calculated with 6.8 µF;
+  τ ≈ 110 µs; I²t = I_p² · τ / 2 ≈ 0.022 A²s typ., 0.026 A²s worst case (253 V, switched on at
+  the peak, I_p ≈ 22 A). That is below 1 % of the melting integral; the guide value for time-lag
+  fuses at about 100 000 pulses is ≤ 22 %. Same uncertainties as in ECL9370-S3 (capacitance only
+  back-calculated, warm start); measure on the prototype (Verification). The first design uses a Schurter OMT
   3403.0116.11 (T 1 A, 250 V AC, breaking capacity only 50–100 A, data sheet in
   [`datasheets/OMT/`](datasheets/OMT/)); it is replaced by the UMT-H type above.
 - **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
@@ -76,8 +83,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   the PCB stands in a 2 mm guide slot; component side 15.7 ±0.32 mm to the housing wall (worst
   case 15.38 mm), solder side 1.9 mm (solder joints and flat SMD parts only). The component height
   limits the module, not the board area.
-- **[PROPOSED]** Module **Mean Well IRM-03-5** (3 W, 5 V, 0.6 A, 37 × 24 × 15 mm): the strongest
-  candidate that fits the height. Not a drop-in for the IRM-02: larger footprint and other pin
+- **[FIXED]** Module **Mean Well IRM-03-5** (3 W, 5 V, 0.6 A, 37 × 24 × 15 mm; user, 2026-12-29):
+  the strongest candidate that fits the height. Not a drop-in for the IRM-02: larger footprint and other pin
   positions, needs its own footprint. The design uses the IRM-02-5 (0.4 A), which is below the
   power budget below.
 
@@ -192,10 +199,11 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 ### 5.6 Status LED, Buttons
 
 - **[FIXED]** Addressable RGB LED **FZ2812-1204** on +5V with 100 nF, data from GPIO38.
-- **[PROPOSED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V; with V_IH = 0.7 · VDD
+- **[FIXED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V; with V_IH = 0.7 · VDD
   the input needs 3.5 V. Level shifter **SN74AHCT1G125** (SOT-23-5) on +5V with 100 nF and 33 Ω
-  in the data line, as in ECL9370-S3 (user, 2026-12-29). Not chosen: the LED on 3.3 V, since its
-  operation there is not assured and its up to 60 mA would load the 3.3 V regulator (5.1).
+  in the data line, as in ECL9370-S3 (user, 2026-12-29). Not chosen: the LED on
+  3.3 V, since its operation there is not assured and its up to 37 mA would load the 3.3 V
+  regulator (5.1).
 - **[FIXED]** Power LED (Würth 155124RV73200, red/green) switched by an N-MOSFET from CHIP_PU,
   1 kΩ per colour.
 - **[FIXED]** RESET button on CHIP_PU and BOOT button on GPIO0, each with 100 nF.
@@ -295,17 +303,16 @@ design during the KiCad import and checked against the data sheets.
 
 ## 11. Open Points
 
-1. Power supply module: IRM-03-5 proposed (only 0.6 A class fits the 15.7 mm height); confirm, check the height with the STEP models in KiCad, bulk capacitor (5.1)
+1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, own footprint, bulk capacitor (5.1)
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
-3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
-4. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
-5. Fuse rating, after the choice of the power supply module (5.1)
-6. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
-7. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
-8. ME housing drawing: outline, keep-outs, heights (7)
-9. Creepage and clearance in the layout (6)
-10. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
-11. Manufacturer and assembly (8)
+3. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
+4. Fuse rating T 1 A proposed, to be confirmed; inrush measurement on the prototype (5.1)
+5. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
+6. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
+7. ME housing drawing: outline, keep-outs, heights (7)
+8. Creepage and clearance in the layout (6)
+9. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
+10. Manufacturer and assembly (8)
 
 ## 12. Sources
 

@@ -99,8 +99,8 @@ CP2102N, relay HF118F, filtered IOs, 2-layer PCB), `hardware/kicad/KiCad.md`,
 `hardware/datasheets/`.
 
 Next steps:
-1. Settle the open points of the specification (section 11), first the IRM size (IRM-02-5 too
-   small), the pin table (relay on GPIO1) and the LED data level.
+1. Settle the open points of the specification (section 11), done: IRM-03-5 and level shifter
+   fixed, fuse T 1 A proposed; next the pin table (relay on GPIO1) and the antenna.
 2. Register the Konnect MCP server for this repo (so far only set up for ECL9370-S3), then
    import the first design into the KiCad project `hardware/kicad/HMS-GW-S3` with its library.
 3. Schematic, review, layout, fabrication data for rev A.
