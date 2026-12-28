@@ -101,8 +101,11 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 - **[FIXED]** Module **ESP32-S3-WROOM-1U** (external antenna via u.FL). Memory variant **[OPEN]**;
   **[PROPOSED]** N8R8 (8 MB flash, 8 MB octal PSRAM) as the DevKitC-1-N8R8 today, so that
-  `custom_partitions.csv` and `sdkconfig.defaults` stay unchanged. Antenna type and position in
-  or on the ME enclosure **[OPEN]**.
+  `custom_partitions.csv` and `sdkconfig.defaults` stay unchanged.
+- **[FIXED]** Antenna: the gateway sits in a distribution box, the antenna outside the box (user,
+  2026-12-29). From the u.FL socket a pigtail to an SMA socket on the ME enclosure, from there an
+  antenna cable to the antenna outside. **[OPEN]** Position of the SMA socket on the enclosure
+  (7), cable length and antenna type (2.4 GHz, gain) depending on the box.
 - **[FIXED]** CHIP_PU with 10 kΩ to +3V3 and 1 µF to GND; decoupling 10 µF and 100 nF at 3V3.
 - Rules for the GPIO assignment (Espressif hardware design guidelines, ECL9370-S3):
   - strapping pins (GPIO0, 3, 45, 46) not for drivers and not to external terminals;
@@ -193,7 +196,7 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   upper part 2907761.
 - **[OPEN]** PCB outline and component-free areas from the Phoenix drawing for this housing;
   component height (IRM, relay, USB-C) against the upper part; access to USB-C and buttons;
-  position of the external antenna.
+  position of the SMA socket for the external antenna (5.2).
 
 ## 8. PCB (Parameters for KiCad)
 
@@ -273,7 +276,7 @@ design during the KiCad import and checked against the data sheets.
 3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
 4. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
 5. Fuse rating, after the choice of the power supply module (5.1)
-6. Module memory variant, external antenna (5.2)
+6. Module memory variant; SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
 7. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
 8. ME housing drawing: outline, keep-outs, heights (7)
 9. Creepage and clearance in the layout (6)
