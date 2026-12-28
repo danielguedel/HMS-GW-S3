@@ -98,7 +98,6 @@ Use the **Internet Update** tile in the web GUI (see [Internet Update Check](#in
 | URL | Description |
 |---|---|
 | `http://<device-ip>` | Dashboard ("Neon Flow" dark-glow design) |
-| `http://hmsgws3.local` | mDNS (if supported by your OS) |
 | `http://<ip>/api/data.json` | Live inverter data (JSON) |
 | `http://<ip>/api/info.json` | System info (JSON) |
 | `http://<ip>/api/gpio` | GPIO state (GET/POST JSON) |
