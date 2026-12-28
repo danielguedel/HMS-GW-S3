@@ -63,8 +63,12 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 - **[FIXED]** Mains input with EMI filter: Y capacitors 2 × 2.2 nF / 2 kV from L and N to PE,
   ferrites 110 Ω / 5.4 A in L and N, X capacitor 330 nF / 305 V behind the ferrites, fuse F1 in L
-  before the IRM. A third ferrite connects the shield net `SHLD` to PE. Fuse type and rating
-  **[OPEN]**.
+  before the IRM. A third ferrite connects the shield net `SHLD` to PE.
+- **[FIXED]** Fuse F1 as in ECL9370-S3: SMD fuse, time-lag, 277 V AC, breaking capacity 1500 A
+  (Schurter UMT-H series), soldered in, no holder (user, 2026-12-29). It only blows when the
+  power supply module fails, which is a repair anyway; the high breaking capacity is needed on
+  the house mains. **[OPEN]** Rating (expected T 0.5 A to T 1 A) once the module is chosen, from
+  its input and inrush current (I²t check as in ECL9370-S3).
 - **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
 - **[OPEN]** Module size. The design uses the **IRM-02-5** (2 W, 5 V, 0.4 A). The power budget
   below exceeds 0.4 A, which would cause brownout resets during WiFi transmission. IRM-05-5 and
@@ -268,7 +272,7 @@ design during the KiCad import and checked against the data sheets.
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
 3. LED data level: level shifter SN74AHCT1G125 proposed, to be confirmed as fixed (5.6)
 4. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
-5. Fuse type and rating (5.1)
+5. Fuse rating, after the choice of the power supply module (5.1)
 6. Module memory variant, external antenna (5.2)
 7. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
 8. ME housing drawing: outline, keep-outs, heights (7)
