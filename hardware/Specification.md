@@ -67,8 +67,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 - **[FIXED]** Fuse F1 as in ECL9370-S3: SMD fuse, time-lag, 277 V AC, breaking capacity 1500 A
   (Schurter UMT-H series), soldered in, no holder (user, 2026-12-29). It only blows when the
   power supply module fails, which is a repair anyway; the high breaking capacity is needed on
-  the house mains. **[PROPOSED]** Rating **T 1 A, Schurter UMT-H 3403.0274.11**, the same part as
-  in ECL9370-S3 (melting integral 3.6 A²s at 10 × I_N). Sizing for the IRM-03-5 (data sheet in
+  the house mains. **[FIXED]** Rating **T 1 A, Schurter UMT-H 3403.0274.11** (user, 2026-12-29), the
+  same part as in ECL9370-S3 (melting integral 3.6 A²s at 10 × I_N). Sizing for the IRM-03-5 (data sheet in
   [`datasheets/IRM-03/`](datasheets/IRM-03/)): input current 40 mA typ. at 230 V, inrush 20 A typ.
   cold at 230 V. Limiting resistance ≈ 325 V / 20 A ≈ 16 Ω; input capacitor back-calculated from
   the hold-up time (40 ms, 3 W / 0.68, drop 325 → 100–150 V) ≈ 4 µF, calculated with 6.8 µF;
@@ -155,8 +155,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | BOOT | GPIO0 | GPIO0 | unchanged |
 | UART0 TX / RX | GPIO43 / 44 | GPIO43 / 44 | unchanged |
 
-- GPIO4–7 are ADC1 channels (analogue inputs work with WiFi running) and, according to the
-  WROOM-1 pinout, side by side on one edge of the module; to be checked in the data sheet.
+- GPIO4–7 are ADC1 channels (analogue inputs work with WiFi running) and, side by side on
+  one edge of the module: module pins 4–7, right after EN (WROOM-1 data sheet, figure 3-1).
 - **[OPEN]** Final pin table; then the defaults in `software/include/config.h` (including its
   misleading I²C comments) and the README pinout follow. Existing devices keep their pins, which
   are stored in `config.json`.
@@ -294,7 +294,7 @@ design during the KiCad import and checked against the data sheets.
 
 | Area | Test |
 |---|---|
-| Power supply | voltages and ripple, mains dip, full load with relay, LED and WiFi transmitting |
+| Power supply | voltages and ripple, mains dip, full load with relay, LED and WiFi transmitting; inrush current with shunt or current clamp (cold and warm, switched on at the peak several times), target I²t ≤ 0.79 A²s for F1 |
 | Firmware | merged.bin from CI flashed via USB-C, boot tests of the esp32-testbench (`test/`) |
 | Relay and IO | switching via web GUI and MQTT, relay off during power-up, reset and OTA |
 | Safety | clearance and creepage in the layout and on the assembled board, PE connection |
@@ -306,13 +306,12 @@ design during the KiCad import and checked against the data sheets.
 1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, own footprint, bulk capacitor (5.1)
 2. Pin table: relay off GPIO1, IO order, IO3 off GPIO3; then firmware defaults (5.2)
 3. Relay contact rating against 8 A / 250 V AC and coil–contact insulation; X2 in the mains area (4, 5.4)
-4. Fuse rating T 1 A proposed, to be confirmed; inrush measurement on the prototype (5.1)
-5. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
-6. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
-7. ME housing drawing: outline, keep-outs, heights (7)
-8. Creepage and clearance in the layout (6)
-9. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
-10. Manufacturer and assembly (8)
+4. SMA socket, cable and antenna type for the antenna outside the distribution box (5.2)
+5. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
+6. ME housing drawing: outline, keep-outs, heights (7)
+7. Creepage and clearance in the layout (6)
+8. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
+9. Manufacturer and assembly (8)
 
 ## 12. Sources
 

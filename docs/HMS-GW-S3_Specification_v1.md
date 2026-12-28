@@ -182,7 +182,7 @@ Status [FIXED] marks functions that are implemented and in use (v0.8.1).
 | Power limit not confirmed | Stays shown as pending; the optional timeout falls back to the default | [FIXED] |
 | Faulty firmware update | Rollback to the previous firmware | [FIXED] |
 | Firmware hangs | Watchdog restart; the reset reason is not logged yet | [FIXED], logging [OPEN] |
-| Supply too weak at WiFi peaks | Brownout reset; to be avoided by the IRM size | [OPEN] (hardware 5.1) |
+| Supply too weak at WiFi peaks | Brownout reset; avoided by the IRM-03-5 (0.6 A against about 0.5 A peak); to be measured on the prototype | [FIXED], measurement [OPEN] (hardware 5.1, 10) |
 
 ## 8. Verification
 

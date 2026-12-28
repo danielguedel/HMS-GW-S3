@@ -43,7 +43,7 @@ cd software && idf.py build && idf.py merge-bin -o merged.bin
 # date on the cover comes from the git log.
 # Rebuild the PDFs in docs/ after every change of a document there (pandoc, typst, Chrome;
 # same pipeline and layout as the specification PDFs of pve-/netbird-/paperless-provisioning);
-# optional argument spec or manual builds only one of them
+# an optional argument (part of the file name, e.g. Specification or UserManual) builds only that one
 bash docs/build/build-pdf.sh
 
 # Flash the complete image on a test board (bootloader at 0x0 on the S3)
