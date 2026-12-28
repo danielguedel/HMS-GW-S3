@@ -115,7 +115,8 @@ The OTA manifest moves from `release/manifest.json` on `main` to a release asset
 (`https://github.com/danielguedel/HMS-GW-S3/releases/latest/download/manifest.json`). Gateways
 up to v0.8.0 poll the old URL and do not follow redirects; v0.8.1 follows them and has the new
 default. The URL is stored in each gateway's `config.json`. Transition:
-1. Release v0.8.1 (the workflow also updates `release/manifest.json` once more).
+1. Release v0.8.1 (the workflow also updates `release/manifest.json` once more): done 2026-12-28, Build 412.
 2. Update the test board and the productive gateway to v0.8.1.
-3. Set the manifest URL on both to the new one (System config).
+3. Only then set the manifest URL on both to the new one (System config); v0.8.0 answers the new
+   URL with "HTTP error 302".
 4. Remove `release/` and the step "Commit legacy manifest" from `release.yml`.
