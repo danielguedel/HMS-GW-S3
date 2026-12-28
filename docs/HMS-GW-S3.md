@@ -180,7 +180,29 @@ Status [FIXED] marks functions that are implemented and in use (v0.8.1).
 | Firmware hangs | Watchdog restart; the reset reason is not logged yet | [FIXED], logging [OPEN] |
 | Supply too weak at WiFi peaks | Brownout reset; to be avoided by the IRM size | [OPEN] (hardware 5.1) |
 
-## 8. Open Points
+## 8. Verification
+
+How a function counts as proven. Tests run only on the test board, a DevKitC-1 on the
+[esp32-testbench](https://github.com/danielguedel/esp32-testbench); the productive gateway is
+never flashed for tests, it only receives released builds through the Internet update.
+
+| Area | Proof | Kind | Result |
+|---|---|---|---|
+| Boot, access point and captive portal with factory defaults | Boot tests in [`test/`](../test/) | Automatic, testbench flashes a CI artifact | Passed on v0.8.x |
+| Version and build number | Boot test: console `version` matches `build-info.json` | Automatic | Passed on v0.8.x |
+| Firmware runs from the first OTA slot and is marked valid | Boot test: console `otainfo` | Automatic | Passed on v0.8.x |
+| Live data, DTU cloud sync, night (5.1) | Test board on the real inverter, values compared with the inverter, run over a night | Manual | Done 2026-12-28 (v0.8.0), 18.7 h |
+| Dashboard, MQTT publish (5.3, 5.4) | Test board, dashboard and broker checked | Manual | Done 2026-12-28 (v0.8.0) |
+| Internet update with configuration kept (5.5) | Old firmware updates itself from a manifest, configuration compared before and after | Manual | Done 2026-12-27 (v0.7.2 → v0.8.0); release manifest 2026-12-28 (v0.8.0 → v0.8.1, both gateways) |
+| Power limit, relay, IO, Home Assistant, OpenDTU mode, app, backup, factory reset | In use on the productive gateway since earlier versions | — | [OPEN] no test of its own on the ESP-IDF build |
+| MQTT over TLS (5.4) | Test board against the cloud broker | Manual | [OPEN] |
+| Rollback (5.5) | Faulty image flashed on purpose | Manual | [OPEN] |
+| PCB: first power-up, supply under WiFi load, relay, IO filters, insulation, temperature of the IRM | Test plan, still to be written in the hardware specification | Manual, per board revision | [OPEN] (rev A) |
+
+New boot-level checks go into [`test/`](../test/); a function that needs the inverter, a broker or
+the hardware is checked by hand and recorded with date and version in [`STATUS.md`](STATUS.md).
+
+## 9. Open Points
 
 1. Load on the relay and installation site (3)
 2. MQTT over TLS on the device (5.4)
@@ -190,7 +212,7 @@ Status [FIXED] marks functions that are implemented and in use (v0.8.1).
 Open points of the implementation: [hardware](../hardware/Specification.md) section 11,
 [software](../software/Specification.md).
 
-## 9. Sources
+## 10. Sources
 
 - [dtuGateway](https://github.com/ohAnd/dtuGateway) by ohAnd (Apache 2.0), on which the firmware
   is based

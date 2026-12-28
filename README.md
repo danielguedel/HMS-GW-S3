@@ -390,6 +390,7 @@ HMS-GW-S3/
 │       ├── getting-started.sh    # Cloud MQTT broker setup (Mosquitto on Docker + Let's Encrypt)
 │       └── uninstall.sh          # Remove the broker installation
 ├── test/
+│   ├── README.md                 # What the tests check and how they run
 │   ├── test_boot.py              # Boot tests run by the esp32-testbench
 │   └── testbench.yml             # Slot settings for the esp32-testbench
 └── .github/workflows/
