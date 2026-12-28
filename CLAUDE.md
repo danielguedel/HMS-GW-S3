@@ -48,7 +48,7 @@ The user works on this project from two different machines, each with its own Cl
 
 **Config persistence** (`src/appConfig.cpp`, `include/appConfig.h`): a single `AppConfig` struct serialized to `config.json` on LittleFS. Backup/restore via `/api/config/backup` and `/api/config/restore` strips WiFi/MQTT/web passwords on export; restore re-applies everything else and requires re-entering those passwords.
 
-**OTA / release flow**: `release/manifest.json` (semver `version` + `buildNumber`, firmware/filesystem URLs + MD5) is polled by deployed gateways for update checks; `.github/workflows/release.yml` (manual trigger) builds firmware, publishes a GitHub Release, and updates that manifest in one step. Semver comparison always wins over build number; build number is only a tiebreaker for identical semver strings.
+**OTA / release flow**: `release/manifest.json` (semver `version` + `buildNumber`, firmware/filesystem URLs + MD5) is polled by deployed gateways for update checks; `.github/workflows/release.yml` (manual trigger) publishes an existing build of `main` as a GitHub Release and then updates that manifest; it does not rebuild. Semver comparison always wins over build number; build number is only a tiebreaker for identical semver strings.
 
 **ESP32-S3 quirk**: bootloader lives at flash address `0x0`, not `0x1000` as on classic ESP32 — relevant for any manual `esptool.py write_flash` invocation.
 
