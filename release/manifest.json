@@ -1,9 +1,9 @@
 {
-  "version": "0.7.2",
-  "buildNumber": 375,
-  "url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-375/firmware.bin",
-  "fs_url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-375/littlefs.bin",
-  "md5": "6e62b13bf413e5fe614f09c3f00aa816",
-  "fs_md5": "48801743c138527d7694e358119f9b82",
-  "notes": "Cleaned up the German web UI: unified hyphenation of compound terms (e.g. Firmware-OTA, Dateisystem-OTA, Internet-Update, NTP-Server) and standardized on 'Dateisystem' throughout. Removed the unmaintained design/ mockup folder. No functional changes."
+  "version": "0.8.0",
+  "buildNumber": 408,
+  "url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-408/firmware.bin",
+  "fs_url": "https://github.com/danielguedel/HMS-GW-S3/releases/download/build-408/littlefs.bin",
+  "md5": "06926f5e68e8e9e00fa64bde77a6cf7e",
+  "fs_md5": "de74df21438ee082180c949601044e65",
+  "notes": "Firmware now built with ESP-IDF 5.5 and Arduino core 3.3 in GitHub Actions (PlatformIO no longer used for releases). OTA from v0.7.2 keeps the configuration."
 }
