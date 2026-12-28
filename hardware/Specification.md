@@ -102,19 +102,26 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   - strapping pins (GPIO0, 3, 45, 46) not for drivers and not to external terminals;
   - GPIO35–37 are taken by the octal PSRAM on R8 modules;
   - relay drivers only on pins without a power-up glitch; **GPIO1/2 are not suitable**.
+  - Main criterion for the IOs: IO1/IO2 as I²C (SDA/SCL) for sensor extensions. The ESP32-S3
+    has no fixed I²C pins; the GPIO matrix routes SDA and SCL to any free GPIO, so the choice of
+    pins does not restrict I²C.
 - Pin table: design state and proposal.
 
 | Signal | Design | Firmware default today | Proposal |
 |---|---|---|---|
-| RELAY | GPIO1 | GPIO1 | **[PROPOSED]** a pin without power-up glitch and without strapping function, e.g. GPIO5 |
-| IO1 (X4.3) | GPIO4 | GPIO2 | **[PROPOSED]** board and firmware in the same order IO1–IO3 |
-| IO2 (X4.4) | GPIO2 | GPIO3 | |
-| IO3 (X4.5) | GPIO3 | GPIO4 | **[PROPOSED]** off GPIO3 (strapping) |
+| RELAY | GPIO1 | GPIO1 | **[PROPOSED]** GPIO4: no power-up glitch, no strapping function |
+| IO1 (X4.3), I²C SDA | GPIO4 | GPIO2 | **[PROPOSED]** GPIO5 |
+| IO2 (X4.4), I²C SCL | GPIO2 | GPIO3 | **[PROPOSED]** GPIO6 |
+| IO3 (X4.5) | GPIO3 | GPIO4 | **[PROPOSED]** GPIO7 (off the strapping pin GPIO3) |
 | LED_DATA | GPIO38 | GPIO38 | unchanged |
 | BOOT | GPIO0 | GPIO0 | unchanged |
 | UART0 TX / RX | GPIO43 / 44 | GPIO43 / 44 | unchanged |
 
-- **[OPEN]** Final pin table; then `include/config.h` and the README pinout follow.
+- GPIO4–7 are ADC1 channels (analogue inputs work with WiFi running) and, according to the
+  WROOM-1 pinout, side by side on one edge of the module; to be checked in the data sheet.
+- **[OPEN]** Final pin table; then the defaults in `software/include/config.h` (including its
+  misleading I²C comments) and the README pinout follow. Existing devices keep their pins, which
+  are stored in `config.json`.
 
 ### 5.3 USB and Programming
 
@@ -138,6 +145,12 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   `SHLD` on the terminal side. +3V3 and GND to X4 filtered the same way.
 - **[OPEN]** Overvoltage and ESD protection of the IOs (TVS) and a series resistor, since the IOs
   leave the enclosure; current limit for +3V3 on X4.
+- **[OPEN]** Conflict with I²C on IO1/IO2: the filter (2 × 100 nF per line) is about 500 times the
+  400 pF allowed per I²C line, so I²C does not work even at 100 kHz, and there are no pull-ups.
+  Options: small filter capacitors (tens of pF) with a TVS diode and series resistor on IO1/IO2;
+  pull-ups 4.7 kΩ to +3V3 that can be connected by a solder jumper, so that IO1/IO2 stay usable
+  as plain IOs; I²C only over short cables (below about 1 m), longer ones need a bus buffer
+  (e.g. P82B715).
 
 ### 5.6 Status LED, Buttons
 
@@ -250,7 +263,7 @@ design during the KiCad import and checked against the data sheets.
 4. Relay load and contact rating; X2 in the mains area or not (4, 5.4)
 5. Fuse type and rating (5.1)
 6. Module memory variant, external antenna (5.2)
-7. Protection of the external IOs (5.5)
+7. Protection of the external IOs, filter against I²C on IO1/IO2 (5.5)
 8. ME housing drawing: outline, keep-outs, heights (7)
 9. Creepage and clearance in the layout (6)
 10. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
