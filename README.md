@@ -181,6 +181,7 @@ All topics under `<mqttTopic>/` (default: `hmsgws3_XXXXXX`).
 
 | Topic | Value | Trigger |
 |---|---|---|
+| `timestamp` | int (Unix time of the measurement) | Every DTU update |
 | `grid/P`, `grid/U`, `grid/I` | float | Every DTU update |
 | `grid/dailyEnergy`, `grid/totalEnergy` | float kWh | Every DTU update — **always retained**, regardless of the `mqttRetain` setting |
 | `pv0/P`, `pv0/U`, `pv0/I` | float | Every DTU update |
@@ -193,7 +194,17 @@ All topics under `<mqttTopic>/` (default: `hmsgws3_XXXXXX`).
 | `inverter/warningsActive` | int | Every DTU update |
 | `relay/state`, `io1/state` … `io3/state` | 0 or 1 | On change |
 | `system/uptime`, `system/rssi`, `system/heap` | int | Every 60 s |
-| `system/status` | `online` / `offline` | Connect / LWT |
+| `system/status` | `online` / `offline` | Connect / LWT — retained |
+| `system/fw`, `system/build`, `system/mac` | string / int / string | Once per connect — retained |
+
+With **OpenDTU mode** (`mqttOpenDtu`) the inverter data use the OpenDTU layout instead of the topics above (`timestamp`, `grid/*`, `pv0/*`, `pv1/*` and `inverter/*` are then not sent); relay/IO, `system/*` and the control topics stay the same:
+
+| Topic | Content |
+|---|---|
+| `0/power`, `0/voltage`, `0/current`, `0/yieldday`, `0/yieldtotal`, `0/temperatur` | Grid (AC) and inverter temperature; yield always retained |
+| `1/…`, `2/…` (`power`, `voltage`, `current`, `yieldday`, `yieldtotal`) | PV1, PV2; yield always retained |
+| `status/limit_relative` | Confirmed power limit [%] |
+| `dtu/rssi` | WiFi RSSI of the DTU |
 
 ### Subscribe (control)
 

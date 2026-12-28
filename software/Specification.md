@@ -5,7 +5,7 @@
 **Framework:** Arduino / FreeRTOS (arduino-esp32 3.3 as a component of ESP-IDF 5.5, built in GitHub Actions)
 **Repository:** https://github.com/danielguedel/HMS-GW-S3
 **Main document:** [`docs/HMS-GW-S3_Specification_v1.md`](../docs/HMS-GW-S3_Specification_v1.md) (what the gateway can do); hardware: [`hardware/Specification.md`](../hardware/Specification.md)
-**Date:** 2026-08-11 (PWA gained full control parity with the local dashboard — relay/IO toggles, power-limit set, optimistic UI; relay/IO state now always retained; new `system/fw`/`system/build`/`system/mac` MQTT topics; relay/IO cards gained an active-state border glow)
+**Date:** 2026-12-29 (MQTT topic list completed: `timestamp`, `inverter/warningsActive`, OpenDTU mode; build with ESP-IDF in GitHub Actions, repository layout with `software/`, OTA manifest as a release asset)
 **Status:** Implemented and in production (v0.8.1; semver in `version.txt`, build number = GitHub run number + 400, set by the Build workflow)
 
 ---
@@ -415,6 +415,7 @@ The web UI's port field auto-populates with the appropriate default when the TLS
 ### 5.3 Topics
 
 ```
+{mqttTopic}/timestamp              Unix time of the measurement (not retained)
 {mqttTopic}/grid/U                 Grid voltage [V]
 {mqttTopic}/grid/I                 Grid current [A]
 {mqttTopic}/grid/P                 Grid power [W]
@@ -426,6 +427,7 @@ The web UI's port field auto-populates with the appropriate default when the TLS
 {mqttTopic}/inverter/Temp          Temperature [°C]
 {mqttTopic}/inverter/PowerLimit    Power limit [%] (confirmed by the DTU)
 {mqttTopic}/inverter/PowerLimitTarget  Target power limit [%] — last requested value, may briefly differ from PowerLimit until the DTU confirms it
+{mqttTopic}/inverter/warningsActive    Number of active inverter warnings (not retained)
 {mqttTopic}/relay/state            Relay state (0/1) (always retained, independent of mqttRetain)
 {mqttTopic}/io{1-3}/state          GPIO state (0/1) (always retained, independent of mqttRetain)
 {mqttTopic}/system/uptime          Uptime [s]
@@ -443,6 +445,19 @@ The web UI's port field auto-populates with the appropriate default when the TLS
 {mqttTopic}/inverter/On/set        Inverter on/off (0/1)
 {mqttTopic}/inverter/RebootDtu/set Reboot DTU (1)
 {mqttTopic}/inverter/RebootGw/set  Reboot gateway (1)
+```
+
+**OpenDTU mode** (`mqttOpenDtu = true`): `publishPvData()` sends the inverter data in the OpenDTU
+layout instead of `timestamp`, `grid/*`, `pv0/*`, `pv1/*` and `inverter/*`. Relay/IO state,
+`system/*` and the control topics are the same in both modes.
+
+```
+{mqttTopic}/0/power, /0/voltage, /0/current   Grid (AC)
+{mqttTopic}/0/yieldday, /0/yieldtotal         Grid yield [kWh] (always retained)
+{mqttTopic}/0/temperatur                      Inverter temperature [°C] (OpenDTU spelling)
+{mqttTopic}/1/..., /2/...                     PV1, PV2: power, voltage, current, yieldday, yieldtotal (yield always retained)
+{mqttTopic}/status/limit_relative             Confirmed power limit [%]
+{mqttTopic}/dtu/rssi                          WiFi RSSI of the DTU [dBm] (not retained)
 ```
 
 ### 5.4 HA Auto-Discovery
