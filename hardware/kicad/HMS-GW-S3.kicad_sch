@@ -467,29 +467,13 @@
 			(embedded_fonts no)
 		)
 	)
-	(junction
-		(at 88.9 60.96)
-		(diameter 0)
-		(uuid "2cfbb4f3-db46-4071-b342-5ec1342c70e7")
+	(no_connect
+		(at 81.28 66.04)
+		(uuid "e685d476-5913-4b76-94c5-4d923251b7a4")
 	)
-	(junction
-		(at 88.9 86.36)
-		(diameter 0)
-		(uuid "06f586e8-a310-4374-ab0b-754b8e109194")
-	)
-	(wire
-		(pts
-			(xy 81.28 60.96)
-			(xy 88.9 60.96)
-		)
-		(uuid "ec138d78-27f9-407f-b54f-324a2e895dc9")
-	)
-	(wire
-		(pts
-			(xy 88.9 60.96)
-			(xy 114.3 60.96)
-		)
-		(uuid "4a3a7211-facf-4ca6-bc01-e062daefd3ff")
+	(no_connect
+		(at 81.28 86.36)
+		(uuid "8f7509ac-8fd1-4443-b672-c9370804367b")
 	)
 	(wire
 		(pts
@@ -500,59 +484,10 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 63.5)
-			(xy 88.9 60.96)
-		)
-		(uuid "8e8a17ac-9ec1-4cd8-becf-312a73b0c584")
-	)
-	(wire
-		(pts
-			(xy 81.28 66.04)
-			(xy 114.3 66.04)
-		)
-		(uuid "4735dfba-30ef-43f0-9a4e-aa5d8e0d0cae")
-	)
-	(wire
-		(pts
 			(xy 81.28 68.58)
 			(xy 114.3 68.58)
 		)
 		(uuid "2e3644de-5178-4d01-aeea-7477b87eca34")
-	)
-	(wire
-		(pts
-			(xy 81.28 86.36)
-			(xy 88.9 86.36)
-		)
-		(uuid "98cca74f-df68-49ad-8542-43b2bf56ed77")
-	)
-	(wire
-		(pts
-			(xy 88.9 86.36)
-			(xy 114.3 86.36)
-		)
-		(uuid "0bfa66a8-308c-495a-a859-f8dc3a1bb37c")
-	)
-	(wire
-		(pts
-			(xy 81.28 88.9)
-			(xy 88.9 88.9)
-		)
-		(uuid "99fc259c-2c2f-4c63-94c1-b955b0e03b03")
-	)
-	(wire
-		(pts
-			(xy 88.9 88.9)
-			(xy 88.9 86.36)
-		)
-		(uuid "87d0e751-1865-47b6-8cc5-f4bcb207812d")
-	)
-	(wire
-		(pts
-			(xy 81.28 91.44)
-			(xy 114.3 91.44)
-		)
-		(uuid "2e906640-64a8-4ee8-b1ce-d10c32258533")
 	)
 	(wire
 		(pts
@@ -595,6 +530,69 @@
 			(xy 210.82 93.98)
 		)
 		(uuid "6e851fc9-0f8d-4732-8d1d-cccb2c024121")
+	)
+	(wire
+		(pts
+			(xy 88.9 63.5)
+			(xy 88.9 66.04)
+		)
+		(uuid "58151780-5f91-44c3-86b4-d202e79fbf66")
+	)
+	(wire
+		(pts
+			(xy 88.9 66.04)
+			(xy 114.3 66.04)
+		)
+		(uuid "8e78c9aa-1856-4a44-afbf-2add37d945f2")
+	)
+	(wire
+		(pts
+			(xy 81.28 60.96)
+			(xy 114.3 60.96)
+		)
+		(uuid "96a2de0c-bff4-40a6-8645-1ea267106826")
+	)
+	(wire
+		(pts
+			(xy 81.28 88.9)
+			(xy 96.52 88.9)
+		)
+		(uuid "51aed93e-3396-4b88-b242-d8121fe01aef")
+	)
+	(wire
+		(pts
+			(xy 96.52 88.9)
+			(xy 96.52 91.44)
+		)
+		(uuid "187f0178-ed07-4695-966e-900b3aee9a75")
+	)
+	(wire
+		(pts
+			(xy 96.52 91.44)
+			(xy 114.3 91.44)
+		)
+		(uuid "3f05abad-539d-4f58-86fb-23fd865f362d")
+	)
+	(wire
+		(pts
+			(xy 81.28 91.44)
+			(xy 88.9 91.44)
+		)
+		(uuid "55fb6ca3-7959-4445-9159-402e0997a050")
+	)
+	(wire
+		(pts
+			(xy 88.9 91.44)
+			(xy 88.9 86.36)
+		)
+		(uuid "ea7c061d-6af6-42be-bcd9-01e51391d9a2")
+	)
+	(wire
+		(pts
+			(xy 88.9 86.36)
+			(xy 114.3 86.36)
+		)
+		(uuid "1d436f5e-0267-4660-b2f9-1943cb67603e")
 	)
 	(sheet
 		(at 114.3 50.8)
@@ -686,10 +684,10 @@
 			)
 		)
 	)
-  (text "HMS-GW-S3: top level with the terminals\nPurpose: X1 mains input (plug 2200332), X2 potential-free changeover contact (plug 2202344), X4 external IOs (plug 1773604).\nAssumptions: X1 and X2 belong to the mains area, X4 to SELV. X2 may carry another phase than X1. The header 2200325 has its solder pins in the order 3-1-2-4.\nOpen: rated voltage and current of the Phoenix headers and plugs."
+  (text "HMS-GW-S3: top level with the terminals\nPurpose: X1 mains input (plug 2200332), X2 potential-free changeover contact (plug 2202344), X4 external IOs (plug 1773604).\nAssumptions: X1 and X2 belong to the mains area, X4 to SELV. X2 may carry another phase than X1. The header 2200325 has its solder pins in the order 3-1-2-4.\nX1.3 stays unconnected: its solder pin is next to the front, where RESET needs 6 mm to the mains.\nX1 and X2 use the same header. Swapped plugs must not short L, N or PE: COM is at X2.3 (free in the X1 plug), X2.1 (L in the X1 plug) stays unconnected.\nOpen: rated voltage and current of the Phoenix headers and plugs, COM has one terminal for 8 A."
     (at 20.32 33.02 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "e44e492c-0248-4332-a370-90305f7a508f")
+    (uuid "835d1eba-153e-485a-85c3-c7c4f06f84d0")
   )
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")

@@ -18,6 +18,7 @@ fp-info-cache
 *.kicad_pcb-bak
 *-rescue.kicad_sym
 .konnect/
+hardware/kicad/.history/
 # Fabrication data only in named revision folders (hardware/kicad/fabrication/rev-A/, ...)
 hardware/kicad/fabrication/*
 !hardware/kicad/fabrication/rev-*/

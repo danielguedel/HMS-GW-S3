@@ -44,8 +44,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 | Terminal | Pins | Function | PCB header / plug | Status |
 |---|---|---|---|---|
-| X1 | 1 L, 2 L, 3 N, 4 PE | mains input 230 V AC; L doubled | 2200325 / 2200332 | [FIXED] |
-| X2 | 1 COM, 2 COM, 3 NC, 4 NO | potential-free changeover contact of K1; COM doubled | 2200325 / 2202344 | [FIXED] |
+| X1 | 1 L, 2 N, 3 free, 4 PE | mains input 230 V AC | 2200325 / 2200332 | [FIXED] |
+| X2 | 1 free, 2 NC, 3 COM, 4 NO | potential-free changeover contact of K1 | 2200325 / 2202344 | [FIXED] |
 | X4 | 1 +3V3, 2 GND, 3 IO1, 4 IO2, 5 IO3 | external IOs with supply | 2278351 / 1773604 | [FIXED] |
 | USB-C | – | console and flashing (5.3); designator X1 on the USB sheet collides with X1A/X1B, renumbering **[OPEN]** | HRO TYPE-C-31-M-12 (5.3) | [FIXED] |
 
@@ -53,12 +53,19 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   8 A, protected by the installation's line protection (user, 2026-12-29). X2 therefore belongs to
   the mains area: reinforced insulation between X2/contact side and SELV, and X2 treated as a
   separate mains potential (it may carry another phase) towards L/N of X1 (6).
+- **[FIXED]** Swapped plugs (user, 2026-12-29): X1 and X2 use the same header, so a plug in the wrong
+  header must not short L, N or PE. With the mains plug in X2, L meets the free pin 1, COM (pin 3)
+  the free pin of the mains plug, N and PE lie on NC and NO, which the relay never joins. With the
+  relay plug in X1 nothing is joined, since the PCB does not connect the pins of X1.
+  Keep this when changing either assignment. **[PROPOSED]** Coding profiles on both plugs as well.
+- **[FIXED]** X1.3 stays free, so that RESET at the front keeps 6 mm to the mains (5.6).
 - Footprints of the headers after the drilling plans of the Phoenix drawings (project library),
   **unverified** until released by the user. The solder pins of the 2200325 are in the order
-  **3-1-2-4**, not 1-2-3-4, so N lies next to L on X1. Its pads are 2.0 mm wide along the row, which
+  **3-1-2-4**, not 1-2-3-4. Its pads are 2.0 mm wide along the row, which
   leaves exactly the 3.0 mm required between mains nets (6). The board edge has a cut-out under both
   header types; its contour is in the footprints on `Dwgs.User`.
-- **[OPEN]** Rated voltage and current of the Phoenix headers and plugs, from their data sheets.
+- **[OPEN]** Rated voltage and current of the Phoenix headers and plugs, from their data sheets;
+  COM of X2 has a single terminal for the 8 A.
 - **[OPEN]** Labels on the X4 plug say `GPIO0`, `GPIO2`, `GPIO3`; the nets are IO1–IO3 on
   GPIO4, GPIO2, GPIO3. Labels to be aligned with the pin table (5.2).
 
@@ -258,7 +265,16 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 - **[FIXED]** RESET button on CHIP_PU, without its own capacitor as in ECL9370-S3 (the 1 µF of
   the RC is on the same line), and BOOT button on GPIO0 with 100 nF.
 - **[FIXED]** Both buttons are HRO **K2-1114SA-A4SW-06** (right angle, SMD; user, 2026-12-29).
-- **[OPEN]** Reach of the buttons to the enclosure front.
+- **[FIXED]** Front from top to bottom (user, 2026-12-29): SMA socket, POWER, STATUS, BOOT, RESET.
+  Heights from the middle of the enclosure: SMA +22.0 mm (centred in the width), POWER +15.5,
+  STATUS +8.95, BOOT +2.35, RESET -5.4 mm. The four openings are 2 mm in diameter on one line,
+  6.1 mm from the enclosure wall on the solder side.
+- Limits of this layout: RESET has 6.07 mm to X1.1 (L); the front edge of the board ends at +18.1 mm;
+  two buttons side by side need 7.75 mm.
+- The buttons sit 2.8 mm behind the front edge, so their actuators end 0.2 mm (calculated) before the inside of
+  the cover; they are pressed with a pin through the opening.
+- **[OPEN]** Milling of the cover: rib and seat of the SMA nut, openings. A USB plug fits only with
+  the front cover removed, since the SMA socket is in its way.
 
 ## 6. Safety
 

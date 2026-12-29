@@ -121,8 +121,14 @@ Next steps:
    Mooretronics on the top level sheet (`hardware/kicad/KiCad.md` section 2).
    Decided 2026-12-29: 4 layers instead of 2; no protective earth: mains side diverts to PE (X1.4),
    SELV side to FE through the FE contact to the DIN rail, GND coupled to FE by a capacitor (drawn on
-   the Power sheet). The board outline is prepared as DXF, import into the PCB still to be done;
-   compare it with the Phoenix PCB drawing (web code 0512).
+   the Power sheet). The board outline is in the PCB; compare it with the Phoenix PCB drawing
+   (web code 0512).
+   Placement 2026-12-29 (not routed): terminals, mains input with filter and supply, relay, front
+   (POWER, STATUS, BOOT, RESET), USB block, ESP32, 3.3 V regulator. X1 and X2 reassigned (specification
+   section 4). Spacing between courtyards as in ECL9370-S3: SMD 0.25 mm, QFN, ESP32 module and THT
+   1.0 mm; pads of connected parts on one line where possible. Still parked beside the board: GPIO,
+   LED parts, relay driver, capacitors of the supplies and of the ESP32.
+   Wanted by the user: a short press of BOOT switches the relay (firmware, not started).
 2. USB sheet: circuit after ECL9370-S3 sheet `04_USB` (user, 2026-12-29), but with the horizontal
    socket HRO TYPE-C-31-M-12 (C165948), which ECL9370-S3 had before 2026-11-03. All parts come
    from JLCPCB (user, 2026-12-29); numbers and gaps in `hardware/Specification.md` section 9.
