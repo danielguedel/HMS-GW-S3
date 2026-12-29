@@ -105,15 +105,25 @@ changed in b478259, not released yet), installation in a distribution box with t
 the front top, IO protection with a small capacitor and TVS diode, X2 rating checked. Data sheets
 in the private submodule `hardware/datasheets/`.
 
+Decided 2026-12-29: the schematic is redrawn in KiCad from `hardware/Specification.md`, no Altium
+import. The first design in `hardware/altium/` (untracked, local only) stays as a reference, for
+example for the part numbers of the passives.
+
+Done 2026-12-29: Konnect MCP server registered for this repo (local Claude configuration), KiCad
+project `hardware/kicad/HMS-GW-S3` with the sheets of the specification, project
+footprint library with the fuse UMT-H and the CP2102N taken over from ECL9370-S3.
+
 Next steps:
-1. **Resume here (2026-12-30):** register the Konnect MCP server for this repo (so far only set
-   up for ECL9370-S3), then import the first design from `hardware/altium/` (untracked, local
-   only; Altium project in `HMS-GW-S3/Elektronik/001/40_Implementierung/Layout/`) into the KiCad
-   project `hardware/kicad/HMS-GW-S3` with its library. Delete `hardware/altium/` only after the
-   import has been checked.
-2. Remaining open points of the specification (section 11): capacitor and TVS values, I²C
-   pull-ups, cable length and antenna type, height check of the IRM-03-5 with the STEP models.
-3. Schematic changes from the decisions above, review, layout, fabrication data for rev A.
+1. **Resume here:** review of the complete schematic by the user. All sheets are drawn (Power,
+   ESP32-S3, USB, Relay, LED and GPIO confirmed; System and the top sheet with X1, X2, X4,
+   review pending). ERC without findings on 2026-12-29. The circuit follows the Altium schematic;
+   later decisions in the specification take precedence.
+2. USB sheet: circuit after ECL9370-S3 sheet `04_USB` (user, 2026-12-29), but with the horizontal
+   socket HRO TYPE-C-31-M-12 (C165948), which ECL9370-S3 had before 2026-11-03. All parts come
+   from JLCPCB (user, 2026-12-29); numbers and gaps in `hardware/Specification.md` section 9.
+3. Remaining open points of the specification (section 11): bulk capacitor on +5V, pads of the status LED,
+   reach of the buttons, cable length and antenna type, height check of the IRM-03-5 with the STEP models.
+4. Review, layout, fabrication data for rev A.
 
 ## Repository layout and manifest URL
 

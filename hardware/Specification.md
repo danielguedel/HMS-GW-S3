@@ -23,7 +23,7 @@ and publishes to MQTT. The hardware adds a relay output with a changeover contac
 external IOs and a status LED. The PCB replaces the ESP32-S3-DevKitC-1 used so far.
 
 ```
-X1 230 V ── EMI filter ── fuse ── IRM ── +5V ──┬── LDO ── +3V3 ── ESP32-S3-WROOM-1U ── WiFi
+X1 230 V ── fuse ── EMI filter ── IRM ── +5V ──┬── LDO ── +3V3 ── ESP32-S3-WROOM-1U ── WiFi
                                                ├── relay K1 ── X2 (COM, NC, NO)    │
                                                └── WS2812-type LED                 ├── X4 (3V3, GND, 3 IOs)
                          USB-C ──── CP2102N ── UART0, auto-download ──────────────┘
@@ -47,12 +47,17 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | X1 | 1 L, 2 L, 3 N, 4 PE | mains input 230 V AC; L doubled | 2200325 / 2200332 | [FIXED] |
 | X2 | 1 COM, 2 COM, 3 NC, 4 NO | potential-free changeover contact of K1; COM doubled | 2200325 / 2202344 | [FIXED] |
 | X4 | 1 +3V3, 2 GND, 3 IO1, 4 IO2, 5 IO3 | external IOs with supply | 2278351 / 1773604 | [FIXED] |
-| USB-C | – | console and flashing (5.3); designator X1 on the USB sheet collides with X1A/X1B, renumbering **[OPEN]** | Würth 629722000214 | [FIXED] |
+| USB-C | – | console and flashing (5.3); designator X1 on the USB sheet collides with X1A/X1B, renumbering **[OPEN]** | HRO TYPE-C-31-M-12 (5.3) | [FIXED] |
 
 - **[FIXED]** Load on the relay contact as in ECL9370-S3: 230 V AC loads (pumps, actuators) up to
   8 A, protected by the installation's line protection (user, 2026-12-29). X2 therefore belongs to
   the mains area: reinforced insulation between X2/contact side and SELV, and X2 treated as a
   separate mains potential (it may carry another phase) towards L/N of X1 (6).
+- Footprints of the headers after the drilling plans of the Phoenix drawings (project library),
+  **unverified** until released by the user. The solder pins of the 2200325 are in the order
+  **3-1-2-4**, not 1-2-3-4, so N lies next to L on X1. Its pads are 2.0 mm wide along the row, which
+  leaves exactly the 3.0 mm required between mains nets (6). The board edge has a cut-out under both
+  header types; its contour is in the footprints on `Dwgs.User`.
 - **[OPEN]** Rated voltage and current of the Phoenix headers and plugs, from their data sheets.
 - **[OPEN]** Labels on the X4 plug say `GPIO0`, `GPIO2`, `GPIO3`; the nets are IO1–IO3 on
   GPIO4, GPIO2, GPIO3. Labels to be aligned with the pin table (5.2).
@@ -61,9 +66,18 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 ### 5.1 Power Supply
 
-- **[FIXED]** Mains input with EMI filter: Y capacitors 2 × 2.2 nF / 2 kV from L and N to PE,
+- **[FIXED]** Mains input with EMI filter: Y capacitors 2 × 2.2 nF from L and N to PE,
   ferrites 110 Ω / 5.4 A in L and N, X capacitor 330 nF / 305 V behind the ferrites, fuse F1 in L
-  before the IRM. A third ferrite connects the shield net `SHLD` to PE.
+  directly behind X1, in front of the filter, so that it also protects the capacitors (user,
+  2026-12-29; in the first design it sat behind the X capacitor). A third ferrite connects the shield net `SHLD` to PE. Otherwise the circuit is as in
+  the first design (user, 2026-12-29).
+- **[FIXED]** The Y capacitors stay, they divert burst (EN 61000-4-4) to PE; only approved types in a
+  robust package (user, 2026-12-29). Selected: PSA FK20X222K502EFQ, 2.2 nF, X1/Y2 to IEC 60384-14
+  (TUV, UL, CQC), 5 kV impulse, SMD 2220, 3.3 mm between the pads (3.0 mm required, 6). It replaces
+  the 1206GC222KAT1A of the first design (no Y approval).
+- **[OPEN]** There is no discharge resistor across the 330 nF, so the contacts of X1 can stay
+  charged after unplugging (X1 is pluggable). F1 now also carries the charging pulse of the 330 nF,
+  which the inrush calculation below does not include; covered by the measurement (10).
 - **[FIXED]** Fuse F1 as in ECL9370-S3: SMD fuse, time-lag, 277 V AC, breaking capacity 1500 A
   (Schurter UMT-H series), soldered in, no holder (user, 2026-12-29). It only blows when the
   power supply module fails, which is a repair anyway; the high breaking capacity is needed on
@@ -85,7 +99,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   limits the module, not the board area.
 - **[FIXED]** Module **Mean Well IRM-03-5** (3 W, 5 V, 0.6 A, 37 × 24 × 15 mm; user, 2026-12-29):
   the strongest candidate that fits the height. Not a drop-in for the IRM-02: larger footprint and other pin
-  positions, needs its own footprint. The design uses the IRM-02-5 (0.4 A), which is below the
+  positions; footprint from the KiCad library (`Converter_ACDC_MeanWell_IRM-03-xx_THT`), pin
+  positions and body compared with the data sheet drawing, **unverified** until released by the user. The design uses the IRM-02-5 (0.4 A), which is below the
   power budget below.
 
 | Module | Output | Size (L × W × H) | Result |
@@ -104,7 +119,9 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 - **[FIXED]** 3.3 V from a linear regulator **SPX1117M3-L-3.3** (SOT-223) on +5V, 10 µF and
   100 nF at input and output. At 0.5 A it dissipates about 0.85 W (1.7 V × 0.5 A); check the copper area for
   cooling **[OPEN]**.
-- **[FIXED]** USB VBUS can supply +5V via diode D2 for flashing without mains.
+- **[FIXED]** USB VBUS can supply +5V via a diode (D1 on the USB sheet, D2 in the first design)
+  for flashing without mains. **[FIXED]** Schottky SS14 (user, 2026-12-29) instead of the first design's diode: the low drop
+  leaves more headroom for the 3.3 V regulator.
 - Power budget from the data sheets (worst case: everything at its peak at the same time; the
   LDO passes the 3.3 V current through, so it counts 1:1 at 5 V):
 
@@ -115,15 +132,17 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | CP2102N (only with USB connected) | 3.3 V | about 10 mA | CP2102N data sheet, table 3.2 |
 | SPX1117 ground current, power LED | 3.3 V | about 10 mA | estimate |
 | Relay K1 (5 V coil, 113 Ω) | 5 V | 44 mA | HF118F data sheet |
-| Status LED FZ2812-1204 (3 × 12 mA at full white) | 5 V | up to 37 mA (firmware default brightness 80/255: about 12 mA) | FZ2812 data sheet |
+| Status LED WS2812B-4020-V6 (3 × 12 mA at full white) | 5 V | about 36 mA (firmware default brightness 80/255: about 12 mA) | WS2812B-4020-V6 data sheet |
 | **Total** | | **about 0.46–0.51 A peak** | |
 
 - The WiFi peaks last only milliseconds; the average is far lower. The IRM-03-5 covers the worst
   case with about 20–30 % reserve; the IRM-02-5 does not. Espressif recommends a supply of at least
   500 mA for the module.
 
-- **[PROPOSED]** Voltage supervisor on CHIP_PU (TLV803, threshold about 2.9 V) in addition to the
-  RC, as in ECL9370-S3; Espressif recommends it for slow or unstable supplies.
+- **[FIXED]** Reset circuit as in ECL9370-S3 (user, 2026-12-29): voltage supervisor
+  **TLV803SDBZR** (2.93 V, open drain, 100 nF) on CHIP_PU in addition to the RC of 10 kΩ and
+  1 µF; Espressif recommends it for slow or unstable supplies. RESET button (5.6) and
+  auto-download (5.3) act on the same line.
 
 ### 5.2 Processor
 
@@ -163,18 +182,28 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 ### 5.3 USB and Programming
 
-- **[FIXED]** USB-C (Würth 629722000214), CC1/CC2 with 5.1 kΩ to GND, shield to `SHLD`.
+- **[FIXED]** USB-C socket **HRO TYPE-C-31-M-12** (horizontal, SMD, LCSC C165948), CC1/CC2 with
+  5.1 kΩ to GND, shield to `SHLD` (user, 2026-12-29: from JLCPCB, the horizontal socket ECL9370-S3
+  had before 2026-11-03; replaces the Würth 629722000214 of the first design).
+- **[FIXED]** Circuit behind the socket after ECL9370-S3, sheet `04_USB` (user, 2026-12-29); the
+  values below follow it.
 - **[FIXED]** USB-UART bridge **CP2102N-A02-GQFN28** on UART0, supplied from +3V3 (10 µF,
   100 nF), RST via 1 kΩ to +3V3; VBUS sense through
-  22 kΩ / 47.5 kΩ with 1 µF.
-- **[FIXED]** Auto-download circuit with two NPN transistors and 22 kΩ base resistors on DTR/RTS
+  22 kΩ / 47 kΩ with 1 µF.
+- **[FIXED]** Auto-download circuit with two NPN transistors BC817-40 and 10 kΩ base resistors on DTR/RTS
   to CHIP_PU and GPIO0, as on the DevKitC-1.
-- **[FIXED]** Three bidirectional TVS diodes on VBUS, D+ and D−; ferrite 600 Ω / 1 A in VBUS.
+- **[FIXED]** ESD protection ST USBLC6-2SC6 on D+, D− and VBUS (as in ECL9370-S3, instead of three
+  single TVS diodes); ferrite 600 Ω / 1 A in VBUS, since VBUS can supply +5V here (5.1).
 
 ### 5.4 Relay
 
-- **[FIXED]** Relay **HF118F/005-1ZS1** (5 V coil, one changeover contact), N-channel MOSFET low
-  side, 10 kΩ gate pull-down (relay off without firmware), freewheeling diode 1N4148 at the coil.
+- **[FIXED]** Relay **HF118F/005-1ZS1** (5 V coil, one changeover contact). Driver as in
+  ECL9370-S3 (user, 2026-12-29, replaces the N-MOSFET of the first design): NPN **BC817-40**,
+  1 kΩ base resistor, 10 kΩ pull-down at the base (relay off without firmware), freewheeling
+  diode **1N4148W** at the coil. ECL9370-S3 itself uses a make contact (HF32FV), here the
+  changeover contact stays.
+- Footprint `Relay_SPDT_Hongfa_HF118F-1Zx1` in the project library, drawn from the data sheet
+  (bottom view mirrored) and compared with the Hongfa 3D model; COM = 11, NC = 12, NO = 14.
 - Checked against the data sheet (HF118F, 2023 Rev. 2.00, [`datasheets/HF118F/`](datasheets/HF118F/)):
   type code 005 = 5 V coil, 1Z = changeover contact, S = plastic sealed, version 1 = 3.2 mm
   pinning, contact AgNi. VDE rating of the 1Z type **10 A 250 V AC at 85 °C**, enough for the
@@ -193,27 +222,38 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   terminal side of each IO; on the IOs these are replaced by the protection below.
 - **[FIXED]** Protection of the IOs, since they leave the enclosure: a small filter capacitor with
   a TVS diode (user, 2026-12-29); this replaces the 2 × 100 nF on IO1/IO2, so that I²C works.
-  **[OPEN]** Capacitor value (tens of pF, within the 400 pF budget of an I²C line together with
-  the cable), TVS type (3.3 V working voltage, low capacitance), whether IO3 gets the same
-  circuit, series resistor, current limit for +3V3 on X4.
+- **[FIXED]** Circuit of IO1, IO2 and IO3 (user, 2026-12-29; TVS diode and series resistor after
+  the sensor inputs of ECL9370-S3), from the terminal to the ESP32: TVS diode **TPD1E10B06DYAR**
+  to GND (working voltage 5.5 V, typ. 12 pF), ferrite 600 Ω, 100 Ω in series, 47 pF C0G to GND.
+- **[FIXED]** +3V3 on X4 through a resettable fuse with 100 mA hold and 250 mA trip current
+  (**nSMD010**, 1206). Its resistance is 1.6 Ω when new and up to 15 Ω after it has tripped, so
+  the supply on X4 is meant for sensors with a few 10 mA.
 - Background: the filter of the first design (2 × 100 nF per line) is about 500 times the 400 pF
   allowed per I²C line, so I²C would not work even at 100 kHz.
-- **[OPEN]** Pull-ups 4.7 kΩ to +3V3 that can be connected by a solder jumper, so that IO1/IO2
+- **[FIXED]** Pull-ups 4.7 kΩ to +3V3 (value as in ECL9370-S3), each connected by a solder jumper
+  (JP1 SDA, JP2 SCL) that is open as delivered (user, 2026-12-29), so that IO1/IO2
   stay usable as plain IOs; I²C only over short cables (below about 1 m), longer ones need a bus
   buffer (e.g. P82B715).
 
 ### 5.6 Status LED, Buttons
 
-- **[FIXED]** Addressable RGB LED **FZ2812-1204** on +5V with 100 nF, data from GPIO38.
-- **[FIXED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V; with V_IH = 0.7 · VDD
-  the input needs 3.5 V. Level shifter **SN74AHCT1G125** (SOT-23-5) on +5V with 100 nF and 33 Ω
+- **[FIXED]** Addressable RGB LED **WS2812B-4020-V6** (Worldsemi, side view) on
+  +5V with 100 nF, data from GPIO38 (user, 2026-12-29). It replaces the FZ2812-1204 of the first
+  design, which JLCPCB does not list.
+- **[OPEN]** The data sheet of the WS2812B-4020-V6 has no land pattern. The pads of the project
+  footprint are derived from its package drawing; check them before ordering.
+- **[FIXED]** Data level: the LED runs on 5 V, the ESP32 drives 3.3 V. The input needs
+  V_IH = 0.55 · VDD = 2.75 V (data sheet; the FZ2812 needed 3.5 V), so the level shifter is now
+  margin, no longer a must. Level shifter **SN74AHCT1G125** (SOT-23-5) on +5V with 100 nF and 33 Ω
   in the data line, as in ECL9370-S3 (user, 2026-12-29). Not chosen: the LED on
-  3.3 V, since its operation there is not assured and its up to 37 mA would load the 3.3 V
+  3.3 V, since its operation there is not assured and its about 36 mA would load the 3.3 V
   regulator (5.1).
 - **[FIXED]** Power LED (Würth 155124RV73200, red/green) switched by an N-MOSFET from CHIP_PU,
   1 kΩ per colour.
-- **[FIXED]** RESET button on CHIP_PU and BOOT button on GPIO0, each with 100 nF.
-- **[OPEN]** Designators of the LED and button sheet are not annotated yet.
+- **[FIXED]** RESET button on CHIP_PU, without its own capacitor as in ECL9370-S3 (the 1 µF of
+  the RC is on the same line), and BOOT button on GPIO0 with 100 nF.
+- **[FIXED]** Both buttons are HRO **K2-1114SA-A4SW-06** (right angle, SMD; user, 2026-12-29).
+- **[OPEN]** Reach of the buttons to the enclosure front.
 
 ## 6. Safety
 
@@ -251,7 +291,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Quality | IPC-A-600 class 2, UL 796, electrically tested | [FIXED] |
 | Outline | milled, from the ME housing drawing | [FIXED], drawing [OPEN] |
 | Fiducials | 4 | [FIXED] |
-| Manufacturer and assembly | [OPEN]; **[PROPOSED]** JLCPCB as in ECL9370-S3 | [OPEN] |
+| Component source | all parts from JLCPCB (user, 2026-12-29), numbers in 9 | [FIXED] |
+| Manufacturer and assembly | JLCPCB as in ECL9370-S3 | [PROPOSED] |
 | Passives | 0805 where possible | [PROPOSED] |
 
 Schematic structure **[FIXED]** (sheets of the design):
@@ -279,22 +320,59 @@ per ordered revision in `kicad/fabrication/rev-A/`, ….
 |---|---|---|
 | Enclosure | Phoenix ME, lower part 2908838, upper part 2907761 | [FIXED] |
 | Terminals | Phoenix headers 2200325 (2 ×), 2278351; plugs 2200332, 2202344, 1773604 | [FIXED] |
-| Power supply | Mean Well IRM-02-5 → proposed IRM-05-5 (5.1) | [OPEN] |
+| Power supply | Mean Well IRM-03-5 (5.1) | [FIXED] |
 | X capacitor | 330 nF / 305 V | [FIXED] |
-| Y capacitors | 2.2 nF / 2 kV (2 ×) | [FIXED] |
+| Y capacitors | 2.2 nF, X1/Y2, SMD 2220 (2 ×) | [FIXED] |
 | Ferrites mains | 110 Ω / 5.4 A (3 ×) | [FIXED] |
-| Fuse | type and rating [OPEN] | [OPEN] |
+| Fuse | Schurter UMT-H 3403.0274.11, T 1 A (5.1) | [FIXED] |
 | 3.3 V | SPX1117M3-L-3.3 | [FIXED] |
 | MCU | ESP32-S3-WROOM-1U-N16R8 | [FIXED] |
-| USB-C | Würth 629722000214 | [FIXED] |
+| USB-C | HRO TYPE-C-31-M-12 | [FIXED] |
 | USB-UART | Silicon Labs CP2102N-A02-GQFN28 | [FIXED] |
+| Voltage supervisor | TI TLV803SDBZR | [FIXED] |
+| USB supply diode | SS14 | [FIXED] |
+| Relay driver | BC817-40, 1N4148W | [FIXED] |
 | Relay | Hongfa HF118F/005-1ZS1 | [FIXED] |
-| Status LED | FZ2812-1204 | [FIXED] |
+| Status LED | Worldsemi WS2812B-4020-V6 | [FIXED] |
+| LED level shifter | TI SN74AHCT1G125DBVR | [FIXED] |
 | Power LED | Würth 155124RV73200 | [FIXED] |
+| RESET and BOOT buttons | HRO K2-1114SA-A4SW-06 | [FIXED] |
 | Ferrites signals | 600 Ω / 1 A | [FIXED] |
+| IO protection | TI TPD1E10B06DYAR (3 ×) | [FIXED] |
+| Fuse for +3V3 on X4 | TECHFUSE nSMD010 | [FIXED] |
+
+JLCPCB availability (query of 2026-12-29; extended parts unless noted):
+
+| Part | LCSC | Stock | Note |
+|---|---|---|---|
+| IRM-03-5 | C6969425 | 1706 | |
+| TDK B32922C3334M189 (X2, 330 nF) | C341256 | 1412 | same capacitor as in the first design, other packing |
+| PSA FK20X222K502EFQ (X1/Y2, 2.2 nF) | C3013447 | 3776 | two per board |
+| Würth 74279221111 (mains ferrites) | C6848492 | 429 | three per board |
+| SPX1117M3-L-3-3/TR | C6862 | 65955 | |
+| ESP32-S3-WROOM-1U-N16R8 | C3013946 | 17561 | |
+| CP2102N-A02-GQFN28R | C964632 | 59329 | |
+| HRO TYPE-C-31-M-12 | C165948 | 161992 | |
+| USBLC6-2SC6 | C7519 | 31588 | |
+| BC817-40 | C52801 | 307107 | |
+| TLV803SDBZR | C132016 | 16709 | |
+| SS14 (MDD) | C2480 | 2381331 | basic part |
+| HF118F/005-1ZS1 | C5322223 | 667 | |
+| 1N4148W | C81598 | 2527804 | basic part |
+| IRLML6344TRPBF | C53550 | 40314 | |
+| SN74AHCT1G125DBVR | C7484 | 9817 | |
+| 155124RV73200 | C7164000 | 1954 | |
+| Ferrite 742792651 | C2914338 | 24866 | six per board |
+| TPD1E10B06DYAR | C3712135 | 18351 | three per board |
+| nSMD010 | C70065 | 1134112 | |
+| Phoenix 2278351 | C6077395 | 120 | |
+| Phoenix 2200325 | C5485513 | 6 | two per board, enough for 3 boards **[OPEN]** |
+| Fuse 3403.0274.11 | C6384960 | 0 | listed, not in stock; pre-order or solder by hand **[OPEN]** |
+| WS2812B-4020-V6 | C52941387 | 26650 | replaces the FZ2812-1204 of the first design (not listed) |
+| K2-1114SA-A4SW-06 | C136662 | 2719 | two per board; replaces the button 431256058716 of the first design (stock 0) |
 
 Manufacturer part numbers of the passives, transistors, TVS diodes and buttons are taken from the
-design during the KiCad import and checked against the data sheets.
+first design as a reference when the schematic is redrawn, and checked against the data sheets.
 
 ## 10. Verification [PROPOSED]
 
@@ -309,12 +387,12 @@ design during the KiCad import and checked against the data sheets.
 
 ## 11. Open Points
 
-1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, own footprint, bulk capacitor (5.1)
+1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, release the footprint, bulk capacitor (5.1)
 2. Cable length and antenna type for the antenna outside the distribution box (5.2)
-3. IO protection: capacitor value, TVS type, IO3, series resistor; I²C pull-ups (5.5)
+3. IO protection (5.5): decided 2026-12-29; I²C with the intended cable to be measured on rev A
 4. ME housing drawing: outline, keep-outs, heights (7)
 5. Creepage and clearance in the layout (6)
-6. Annotation of the LED sheet (5.6); X4 plug labels and USB-C designator (4)
+6. Pads of the status LED and reach of the buttons to the front (5.6); X4 plug labels and USB-C designator (4)
 7. Manufacturer and assembly (8)
 
 ## 12. Sources

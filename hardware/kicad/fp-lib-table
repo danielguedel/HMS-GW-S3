@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+
+  (lib (name "HMS-GW-S3") (type "KiCad") (uri "${KIPRJMOD}/lib/HMS-GW-S3.pretty") (options "") (descr "")))
