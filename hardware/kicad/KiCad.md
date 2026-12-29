@@ -1,6 +1,6 @@
 # HMS-GW-S3 – KiCad
 
-Status: 2026-12-28. How to work in KiCad: rules for schematic and layout of the gateway PCB.
+Status: 2026-12-29. How to work in KiCad: rules for schematic and layout of the gateway PCB.
 Concrete values (outline, layers, clearances, components, sheet list, placement) are not here but
 in the [hardware specification](../Specification.md). The rules follow
 [ECL9370-S3](https://github.com/danielguedel/ECL9370-S3) (`controller/hardware/kicad/KiCad.md`).
@@ -29,6 +29,11 @@ in the [hardware specification](../Specification.md). The rules follow
 - Every supply has exactly one `PWR_FLAG`. Decoupling: 100 nF per supply pin, bulk capacitor per
   sheet or area.
 - Text in English.
+- Compliance and warning symbols use the symbol font **Mooretronics** (private submodule,
+  `hardware/datasheets/Mooretronics/`; install it on every machine with KiCad). Each letter is a
+  symbol, digits and punctuation are missing: only for single symbols, never as the default font.
+  All other text stays in the KiCad font. Which symbols: specification, section 8. Konnect's
+  schematic text tool cannot set a font, so these texts are placed in the KiCad GUI.
 - ERC without errors. Warnings only with a comment in the schematic.
 
 **Drawing**
@@ -74,7 +79,7 @@ in the [hardware specification](../Specification.md). The rules follow
 - Buttons accessible with the enclosure open.
 - Test points for all supplies and important signals (`+5V`, `+3V3`, `GND`, UART0 TX/RX,
   relay driver).
-- Silkscreen: terminal labels, version, date, mounting direction.
+- Silkscreen: terminal labels, version, date, mounting direction, symbols (font Mooretronics, see 2).
 
 ## 4. Checks and Output
 

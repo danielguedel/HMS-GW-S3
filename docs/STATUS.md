@@ -114,14 +114,15 @@ project `hardware/kicad/HMS-GW-S3` with the sheets of the specification, project
 footprint library with the fuse UMT-H and the CP2102N taken over from ECL9370-S3.
 
 Next steps:
-1. **Resume here:** review of the complete schematic by the user. All sheets are drawn (Power,
-   ESP32-S3, USB, Relay, LED and GPIO confirmed; System and the top sheet with X1, X2, X4,
-   review pending). ERC without findings on 2026-12-29. The circuit follows the Altium schematic;
-   later decisions in the specification take precedence.
+1. **Resume here:** the schematic is complete and confirmed by the user (2026-12-29), ERC without
+   findings. Next is the layout; it starts with the board outline from the ME housing drawing.
+   The circuit follows the Altium schematic; later decisions in the specification take precedence.
+   Still to be placed by the user in the KiCad GUI: the symbols `e`, `R`, `W`, `C` in the font
+   Mooretronics on the top level sheet (`hardware/kicad/KiCad.md` section 2).
 2. USB sheet: circuit after ECL9370-S3 sheet `04_USB` (user, 2026-12-29), but with the horizontal
    socket HRO TYPE-C-31-M-12 (C165948), which ECL9370-S3 had before 2026-11-03. All parts come
    from JLCPCB (user, 2026-12-29); numbers and gaps in `hardware/Specification.md` section 9.
-3. Remaining open points of the specification (section 11): bulk capacitor on +5V, pads of the status LED,
+3. Remaining open points of the specification (section 11): pads of the status LED,
    reach of the buttons, cable length and antenna type, height check of the IRM-03-5 with the STEP models.
 4. Review, layout, fabrication data for rev A.
 

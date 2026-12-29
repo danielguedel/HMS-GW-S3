@@ -75,9 +75,12 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   robust package (user, 2026-12-29). Selected: PSA FK20X222K502EFQ, 2.2 nF, X1/Y2 to IEC 60384-14
   (TUV, UL, CQC), 5 kV impulse, SMD 2220, 3.3 mm between the pads (3.0 mm required, 6). It replaces
   the 1206GC222KAT1A of the first design (no Y approval).
-- **[OPEN]** There is no discharge resistor across the 330 nF, so the contacts of X1 can stay
-  charged after unplugging (X1 is pluggable). F1 now also carries the charging pulse of the 330 nF,
-  which the inrush calculation below does not include; covered by the measurement (10).
+- **[FIXED]** Discharge resistors across the 330 nF: R19 and R20, 2 × 470 kΩ in series, 1206,
+  200 V each (user, 2026-12-29), since X1 is pluggable. Time constant about 0.34 s with C3 at +10 %;
+  from the 373 V peak (264 V AC) to 60 V in about 0.6 s. Two in series because of the voltage (187 V
+  peak each); loss about 0.06 W at 230 V.
+- F1 now also carries the charging pulse of the 330 nF, which the inrush calculation below does
+  not include; covered by the measurement (10).
 - **[FIXED]** Fuse F1 as in ECL9370-S3: SMD fuse, time-lag, 277 V AC, breaking capacity 1500 A
   (Schurter UMT-H series), soldered in, no holder (user, 2026-12-29). It only blows when the
   power supply module fails, which is a repair anyway; the high breaking capacity is needed on
@@ -92,7 +95,9 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   back-calculated, warm start); measure on the prototype (Verification). The first design uses a Schurter OMT
   3403.0116.11 (T 1 A, 250 V AC, breaking capacity only 50–100 A, data sheet in
   [`datasheets/OMT/`](datasheets/OMT/)); it is replaced by the UMT-H type above.
-- **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF.
+- **[FIXED]** Mean Well IRM module, 5 V output with 10 µF and 100 nF, plus the bulk capacitor C27,
+  470 µF / 25 V, 8 × 12 mm, the same part as in ECL9370-S3 (user, 2026-12-29). The data sheet of the
+  IRM-03 gives no maximum capacitive load: measure the start-up on the prototype (10).
 - Space in the enclosure (drawing ME 22,5 UT/FE, 2908838, in [`datasheets/ME-22-5/`](datasheets/ME-22-5/)):
   the PCB stands in a 2 mm guide slot; component side 15.7 ±0.32 mm to the housing wall (worst
   case 15.38 mm), solder side 1.9 mm (solder joints and flat SMD parts only). The component height
@@ -294,6 +299,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Component source | all parts from JLCPCB (user, 2026-12-29), numbers in 9 | [FIXED] |
 | Manufacturer and assembly | JLCPCB as in ECL9370-S3 | [PROPOSED] |
 | Passives | 0805 where possible | [PROPOSED] |
+| Symbols in the schematic | symbol font Mooretronics, as in the first design, top level sheet: `e` ESD, `R` RoHS, `W` WEEE, `C` CE | [PROPOSED] |
+| Symbols on the PCB | symbol font Mooretronics, as in the first design, silkscreen: `e` ESD, `W` WEEE; no CE mark | [PROPOSED] |
 
 Schematic structure **[FIXED]** (sheets of the design):
 
@@ -325,6 +332,8 @@ per ordered revision in `kicad/fabrication/rev-A/`, ….
 | Y capacitors | 2.2 nF, X1/Y2, SMD 2220 (2 ×) | [FIXED] |
 | Ferrites mains | 110 Ω / 5.4 A (3 ×) | [FIXED] |
 | Fuse | Schurter UMT-H 3403.0274.11, T 1 A (5.1) | [FIXED] |
+| Discharge resistors | 2 × 470 kΩ, 1206 | [FIXED] |
+| Bulk capacitor +5V | 470 µF / 25 V, 8 × 12 mm | [FIXED] |
 | 3.3 V | SPX1117M3-L-3.3 | [FIXED] |
 | MCU | ESP32-S3-WROOM-1U-N16R8 | [FIXED] |
 | USB-C | HRO TYPE-C-31-M-12 | [FIXED] |
@@ -349,6 +358,8 @@ JLCPCB availability (query of 2026-12-29; extended parts unless noted):
 | TDK B32922C3334M189 (X2, 330 nF) | C341256 | 1412 | same capacitor as in the first design, other packing |
 | PSA FK20X222K502EFQ (X1/Y2, 2.2 nF) | C3013447 | 3776 | two per board |
 | Würth 74279221111 (mains ferrites) | C6848492 | 429 | three per board |
+| 1206W4F4703T5E (470 kΩ) | C17997 | 113836 | two per board |
+| KM477M025F12RR0VH2FP0 (470 µF) | C43839 | 123400 | |
 | SPX1117M3-L-3-3/TR | C6862 | 65955 | |
 | ESP32-S3-WROOM-1U-N16R8 | C3013946 | 17561 | |
 | CP2102N-A02-GQFN28R | C964632 | 59329 | |
@@ -378,7 +389,7 @@ first design as a reference when the schematic is redrawn, and checked against t
 
 | Area | Test |
 |---|---|
-| Power supply | voltages and ripple, mains dip, full load with relay, LED and WiFi transmitting; inrush current with shunt or current clamp (cold and warm, switched on at the peak several times), target I²t ≤ 0.79 A²s for F1 |
+| Power supply | voltages and ripple, start-up with C27 (470 µF) cold and warm, voltage at X1 after unplugging (below 60 V within 2 s), mains dip, full load with relay, LED and WiFi transmitting; inrush current with shunt or current clamp (cold and warm, switched on at the peak several times), target I²t ≤ 0.79 A²s for F1 |
 | Firmware | merged.bin from CI flashed via USB-C, boot tests of the esp32-testbench (`test/`) |
 | Relay and IO | switching via web GUI and MQTT, relay off during power-up, reset and OTA |
 | Safety | clearance and creepage in the layout and on the assembled board, PE connection |
@@ -387,7 +398,7 @@ first design as a reference when the schematic is redrawn, and checked against t
 
 ## 11. Open Points
 
-1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, release the footprint, bulk capacitor (5.1)
+1. Power supply module IRM-03-5: check the height with the STEP models in KiCad, release the footprint (5.1)
 2. Cable length and antenna type for the antenna outside the distribution box (5.2)
 3. IO protection (5.5): decided 2026-12-29; I²C with the intended cable to be measured on rev A
 4. ME housing drawing: outline, keep-outs, heights (7)

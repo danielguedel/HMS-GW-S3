@@ -1616,6 +1616,325 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286)
+						(xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794)
+						(xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 60.96 63.5)
@@ -1711,6 +2030,36 @@
 		(at 157.48 160.02)
 		(diameter 0)
 		(uuid "014f22b3-9823-49dc-a637-a23d35593dbe")
+	)
+	(junction
+		(at 132.08 63.5)
+		(diameter 0)
+		(uuid "32cfd469-e6ea-4118-942d-e43a17b785df")
+	)
+	(junction
+		(at 132.08 83.82)
+		(diameter 0)
+		(uuid "e5a023fc-ec78-461d-b609-4d711e94c8b8")
+	)
+	(junction
+		(at 132.08 63.5)
+		(diameter 0)
+		(uuid "fcaf25a4-0593-4415-b0a7-462669e64dea")
+	)
+	(junction
+		(at 132.08 83.82)
+		(diameter 0)
+		(uuid "8b36dfd0-3b8a-4222-bf6a-f4b80457b94a")
+	)
+	(junction
+		(at 220.98 63.5)
+		(diameter 0)
+		(uuid "c64b6c69-1f0c-4a89-8030-6c5d42d4a581")
+	)
+	(junction
+		(at 220.98 83.82)
+		(diameter 0)
+		(uuid "1a24ff6c-e6d8-45ad-b49e-a04bd3e72474")
 	)
 	(wire
 		(pts
@@ -2111,6 +2460,55 @@
 		)
 		(uuid "aea2d9a5-2735-4827-9fdf-c9947bd9b4cd")
 	)
+	(wire
+		(pts
+			(xy 132.08 63.5)
+			(xy 132.08 64.77)
+		)
+		(uuid "8a8e0ed0-8d87-425c-ab50-7d3a0901336e")
+	)
+	(wire
+		(pts
+			(xy 132.08 72.39)
+			(xy 132.08 74.93)
+		)
+		(uuid "5229b6fb-66e5-468f-b3eb-d0f82774e34e")
+	)
+	(wire
+		(pts
+			(xy 132.08 82.55)
+			(xy 132.08 83.82)
+		)
+		(uuid "1fb250da-95ae-49db-84ba-2088b378934b")
+	)
+	(wire
+		(pts
+			(xy 220.98 63.5)
+			(xy 228.6 63.5)
+		)
+		(uuid "14354df8-2e98-4e8b-9f95-8967c546f1ca")
+	)
+	(wire
+		(pts
+			(xy 228.6 63.5)
+			(xy 228.6 69.85)
+		)
+		(uuid "e9bc51bc-0669-4f69-9ac3-53c4faf83563")
+	)
+	(wire
+		(pts
+			(xy 228.6 77.47)
+			(xy 228.6 83.82)
+		)
+		(uuid "14bbbf81-1ea7-4b92-8334-08b052b5bf25")
+	)
+	(wire
+		(pts
+			(xy 228.6 83.82)
+			(xy 220.98 83.82)
+		)
+		(uuid "1c8120a9-447f-41bc-a756-b7fb11ebb4b2")
+	)
 	(text "MAINS AREA 230 V AC"
 		(at 20.32 50.8 0)
 		(effects
@@ -2219,10 +2617,10 @@
 		)
 		(uuid "1877963d-bdd4-4cca-938c-f42f03a718b9")
 	)
-  (text "Power: mains input with EMI filter, 5 V supply, 3.3 V regulator\nPurpose: 230 V AC to +5V (IRM-03-5, 0.6 A) and +3V3 (SPX1117). Circuit after the first design (Altium, revision 0), F1 moved to the front.\nAssumptions: PE is always connected; C1/C2 divert burst to PE, approved X1/Y2 types only; C3 is class X2; line protection by the installation.\nOpen: no discharge resistor across C3, bulk capacitor on +5V, F1 not in stock at JLCPCB."
+  (text "Power: mains input with EMI filter, 5 V supply, 3.3 V regulator\nPurpose: 230 V AC to +5V (IRM-03-5, 0.6 A) and +3V3 (SPX1117). Circuit after the first design (Altium, revision 0), F1 moved to the front.\nAssumptions: PE is always connected; C1/C2 divert burst to PE, approved X1/Y2 types only; C3 is class X2; R19/R20 discharge C3 after unplugging X1.\nOpen: start-up of U1 with C27 to be measured on the prototype, F1 not in stock at JLCPCB."
     (at 20.32 33.02 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "e19839f3-f59f-444b-8057-9cabedc8fcfc")
+    (uuid "4614b8f5-98b0-4e36-9cbe-8011eb43294b")
   )
 	(symbol
 		(lib_id "Device:C")
@@ -4338,4 +4736,267 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 68.58 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "524eec11-fbe4-4ef1-adeb-1a0eb05ec11f")
+		(property "Reference" "R19"
+			(at 134.112 68.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470k"
+			(at 132.08 68.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 132.08 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 132.08 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "HMS-GW-S3"
+				(path "/a23dcf6b-cac9-40ce-8465-18aa180c6d1c/57ddf2a4-0135-4384-a3c9-4e9fc1189a10/54e37910-daa3-4983-a58b-da793afb38cc"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C17997"
+			(at 132.08 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206W4F4703T5E"
+			(at 132.08 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 132.08 68.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 78.74 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "61569548-a2d2-4521-a797-eb06ce3cacdf")
+		(property "Reference" "R20"
+			(at 134.112 78.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470k"
+			(at 132.08 78.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 132.08 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 132.08 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "HMS-GW-S3"
+				(path "/a23dcf6b-cac9-40ce-8465-18aa180c6d1c/57ddf2a4-0135-4384-a3c9-4e9fc1189a10/54e37910-daa3-4983-a58b-da793afb38cc"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C17997"
+			(at 132.08 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206W4F4703T5E"
+			(at 132.08 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 132.08 78.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 228.6 73.66 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6ee02534-b300-4260-a39a-0a39efeb91b3")
+		(property "Reference" "C27"
+			(at 229.235 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470uF 25V"
+			(at 229.235 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+			(at 228.6 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 228.6 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "HMS-GW-S3"
+				(path "/a23dcf6b-cac9-40ce-8465-18aa180c6d1c/57ddf2a4-0135-4384-a3c9-4e9fc1189a10/54e37910-daa3-4983-a58b-da793afb38cc"
+					(reference "C27")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C43839"
+			(at 228.6 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KM477M025F12RR0VH2FP0"
+			(at 228.6 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Chengxing"
+			(at 228.6 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 )
