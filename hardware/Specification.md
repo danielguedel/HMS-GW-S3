@@ -69,7 +69,7 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 - **[FIXED]** Mains input with EMI filter: Y capacitors 2 × 2.2 nF from L and N to PE,
   ferrites 110 Ω / 5.4 A in L and N, X capacitor 330 nF / 305 V behind the ferrites, fuse F1 in L
   directly behind X1, in front of the filter, so that it also protects the capacitors (user,
-  2026-12-29; in the first design it sat behind the X capacitor). A third ferrite connects the shield net `SHLD` to PE. Otherwise the circuit is as in
+  2026-12-29; in the first design it sat behind the X capacitor). A third ferrite connects the shield net `SHLD` to the functional earth `FE` (6). Otherwise the circuit is as in
   the first design (user, 2026-12-29).
 - **[FIXED]** The Y capacitors stay, they divert burst (EN 61000-4-4) to PE; only approved types in a
   robust package (user, 2026-12-29). Selected: PSA FK20X222K502EFQ, 2.2 nF, X1/Y2 to IEC 60384-14
@@ -270,14 +270,33 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   are to be checked against the existing layout.
 - **[PROPOSED]** Implementation in KiCad with net classes and a rule file `HMS-GW-S3.kicad_dru`,
   slots on `Edge.Cuts` where the distance is tight.
-- Y capacitors to PE: PE must be connected (X1.4); leakage current of 2 × 2.2 nF to be checked
-  **[OPEN]**.
+- **[FIXED]** The design has no protective earth, only functional earth (user, 2026-12-29). The two
+  sides divert separately (user, 2026-12-29):
+  - Mains side: C1/C2 (Y2) to the net `PE` at X1.4. `PE` only serves interference suppression and
+    belongs to the mains area: 6.0 mm to GND and `FE`, because it can carry mains voltage if a Y
+    capacitor fails while X1.4 is not connected.
+  - SELV side: net `FE` through the FE contact of the enclosure (X5) to the DIN rail, mandatory
+    (user, 2026-12-29). Phoenix specifies this contact as functional earth only (data sheet
+    107719_en_01, page 30).
+  - `PE` and `FE` are never joined on the PCB, not even through a capacitor.
+- **[FIXED]** SELV GND is coupled to `FE` through a capacitor (user, 2026-12-29). **[PROPOSED]** C28
+  10 nF / 1 kV X7R 1206, with R21 1 MΩ in parallel against static charge and the open solder jumper JP3
+  for a direct connection (to be tried on the prototype).
+- Leakage current of C1 from L to `PE`: about 0.16 mA at 230 V; to be measured **[OPEN]**.
+- **[PROPOSED]** Marking of X1.4 with the functional earth symbol, not the protective earth symbol.
 
 ## 7. Mechanics
 
 - **[FIXED]** Enclosure **Phoenix Contact ME** (modular electronics housing): lower part 2908838,
   upper part 2907761.
-- **[OPEN]** PCB outline and component-free areas from the Phoenix drawing for this housing;
+- **[FIXED]** The FE contact of the lower part (fork, touches both sides of the PCB) connects the
+  functional earth to the DIN rail (user, 2026-12-29). Contact area at the lower edge, centre 20 mm to the right of the
+  middle seen from the component side (data sheet figure 17; STEP model of 2908838: 20.1 mm).
+- **[PROPOSED]** Contact area on both sides, free of solder mask, joined by vias above the area;
+  6.5 × 8 mm from 0.6 mm above the lower edge (figure 17: 2.5 × 6 mm from 1 mm). Footprint
+  `FE_Contact_Phoenix_ME-22.5`, unverified.
+- **[OPEN]** PCB outline and component-free areas from the Phoenix drawing for this housing
+  (configurator, web code 0512);
   component height (IRM, relay, USB-C) against the upper part; access to USB-C and buttons;
   position of the SMA socket for the external antenna (5.2).
 
@@ -285,7 +304,10 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 | Parameter | Value | Status |
 |---|---|---|
-| Layers | 2 | [FIXED] |
+| Layers | 4 (user, 2026-12-29; first design: 2) | [FIXED] |
+| Layer use | L1 parts and signals, L2 GND, L3 +3V3/+5V, L4 signals; no planes in the mains area, mains and SELV never overlap on different layers | [PROPOSED] |
+| Stack-up | JLCPCB standard for 4 layers, 1.6 mm, as in ECL9370-S3 (Phoenix allows 1.4 to 1.8 mm); replaces the 1.5 mm below | [PROPOSED] |
+| Signal track / gap | 0.2 mm / 0.2 mm, needed for the CP2102N (0.5 mm pitch); 0.6 mm / 0.4 mm stays for supplies | [PROPOSED] |
 | Thickness | 1.5 mm ± 0.14 mm | [FIXED] |
 | Copper | 35 µm | [FIXED] |
 | Material | FR4, Tg ≥ 130 °C, CTI ≥ 175, UL94-V0, RoHS | [FIXED] |
@@ -358,6 +380,8 @@ JLCPCB availability (query of 2026-12-29; extended parts unless noted):
 | TDK B32922C3334M189 (X2, 330 nF) | C341256 | 1412 | same capacitor as in the first design, other packing |
 | PSA FK20X222K502EFQ (X1/Y2, 2.2 nF) | C3013447 | 3776 | two per board |
 | Würth 74279221111 (mains ferrites) | C6848492 | 429 | three per board |
+| CC1206KKX7RCBB103 (10 nF, 1 kV) | C107192 | 763419 | |
+| 1206W4F1004T5E (1 MΩ) | C17927 | 2030467 | |
 | 1206W4F4703T5E (470 kΩ) | C17997 | 113836 | two per board |
 | KM477M025F12RR0VH2FP0 (470 µF) | C43839 | 123400 | |
 | SPX1117M3-L-3-3/TR | C6862 | 65955 | |
@@ -392,7 +416,7 @@ first design as a reference when the schematic is redrawn, and checked against t
 | Power supply | voltages and ripple, start-up with C27 (470 µF) cold and warm, voltage at X1 after unplugging (below 60 V within 2 s), mains dip, full load with relay, LED and WiFi transmitting; inrush current with shunt or current clamp (cold and warm, switched on at the peak several times), target I²t ≤ 0.79 A²s for F1 |
 | Firmware | merged.bin from CI flashed via USB-C, boot tests of the esp32-testbench (`test/`) |
 | Relay and IO | switching via web GUI and MQTT, relay off during power-up, reset and OTA |
-| Safety | clearance and creepage in the layout and on the assembled board, PE connection |
+| Safety | clearance and creepage in the layout and on the assembled board, FE contact to the DIN rail, isolation PE to GND/FE |
 | Mechanics | STEP against the ME housing drawing, trial fit |
 | WiFi | RSSI at the installation site with the chosen external antenna |
 

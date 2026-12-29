@@ -119,6 +119,10 @@ Next steps:
    The circuit follows the Altium schematic; later decisions in the specification take precedence.
    Still to be placed by the user in the KiCad GUI: the symbols `e`, `R`, `W`, `C` in the font
    Mooretronics on the top level sheet (`hardware/kicad/KiCad.md` section 2).
+   Decided 2026-12-29: 4 layers instead of 2; no protective earth: mains side diverts to PE (X1.4),
+   SELV side to FE through the FE contact to the DIN rail, GND coupled to FE by a capacitor (drawn on
+   the Power sheet). The board outline is prepared as DXF, import into the PCB still to be done;
+   compare it with the Phoenix PCB drawing (web code 0512).
 2. USB sheet: circuit after ECL9370-S3 sheet `04_USB` (user, 2026-12-29), but with the horizontal
    socket HRO TYPE-C-31-M-12 (C165948), which ECL9370-S3 had before 2026-11-03. All parts come
    from JLCPCB (user, 2026-12-29); numbers and gaps in `hardware/Specification.md` section 9.
