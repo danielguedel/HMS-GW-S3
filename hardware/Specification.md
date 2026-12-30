@@ -111,7 +111,8 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
   limits the module, not the board area.
 - **[FIXED]** Module **Mean Well IRM-03-5** (3 W, 5 V, 0.6 A, 37 × 24 × 15 mm; user, 2026-12-29):
   the strongest candidate that fits the height. Not a drop-in for the IRM-02: larger footprint and other pin
-  positions; footprint from the KiCad library (`Converter_ACDC_MeanWell_IRM-03-xx_THT`), pin
+  positions; footprint from the KiCad library (`Converter_ACDC_MeanWell_IRM-03-xx_THT`), copied to the
+  project library with pad 3 reduced to 2.3 × 2.0 mm (3.08 mm between L and N instead of 2.93 mm), pin
   positions and body compared with the data sheet drawing, **unverified** until released by the user. The design uses the IRM-02-5 (0.4 A), which is below the
   power budget below.
 
@@ -278,14 +279,19 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 
 ## 6. Safety
 
-- **[PROPOSED]** Mains and low voltage spatially separated with a continuous isolation zone
+- **[FIXED]** (user, 2026-12-30, as working values) Mains and low voltage spatially separated with a continuous isolation zone
   (reinforced insulation), values as in ECL9370-S3: pollution degree 2, overvoltage category III,
   6.0 mm clearance and creepage between mains and SELV, 3.0 mm between different mains
-  potentials, 6.0 mm from mains copper to the enclosure. Values from IEC 60664-1 **[unverified]**.
+  potentials, 6.0 mm from mains copper to the enclosure. Values from IEC 60664-1 **[unverified]**,
+  to be checked before fabrication.
 - **[OPEN]** The design requires a minimum track gap of 0.4 mm; the isolation distances above
   are to be checked against the existing layout.
-- **[PROPOSED]** Implementation in KiCad with net classes and a rule file `HMS-GW-S3.kicad_dru`,
-  slots on `Edge.Cuts` where the distance is tight.
+- **[FIXED]** Implementation in KiCad with net classes (8) and the rule file `HMS-GW-S3.kicad_dru`
+  (user, 2026-12-30), slots on `Edge.Cuts` where the distance is tight.
+- **[PROPOSED]** Exceptions in the rule file: 0.5 mm across the ferrites FB1 and FB2 (same conductor),
+  1.5 mm from the node between R19 and R20 to mains. The free pins X1.3 and X2.1 count as mains,
+  because a swapped plug can put voltage on X1.3. The distance to the enclosure is not in the rule
+  file yet.
 - **[FIXED]** The design has no protective earth, only functional earth (user, 2026-12-29). The two
   sides divert separately (user, 2026-12-29):
   - Mains side: C1/C2 (Y2) to the net `PE` at X1.4. `PE` only serves interference suppression and
@@ -321,16 +327,15 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Parameter | Value | Status |
 |---|---|---|
 | Layers | 4 (user, 2026-12-29; first design: 2) | [FIXED] |
-| Layer use | L1 parts and signals, L2 GND, L3 +3V3/+5V, L4 signals; no planes in the mains area, mains and SELV never overlap on different layers | [PROPOSED] |
-| Stack-up | JLCPCB standard for 4 layers, 1.6 mm, as in ECL9370-S3 (Phoenix allows 1.4 to 1.8 mm); replaces the 1.5 mm below | [PROPOSED] |
-| Signal track / gap | 0.2 mm / 0.2 mm, needed for the CP2102N (0.5 mm pitch); 0.6 mm / 0.4 mm stays for supplies | [PROPOSED] |
-| Thickness | 1.5 mm ± 0.14 mm | [FIXED] |
-| Copper | 35 µm | [FIXED] |
+| Layer use | L1 parts and signals, L2 GND, L3 +3V3/+5V, L4 signals; no planes in the mains area, mains and SELV never overlap on different layers | [FIXED] (user, 2026-12-30) |
+| Stack-up | JLCPCB standard for 4 layers (JLC04161H-7628): prepreg 0.21 mm, core 1.065 mm; prepreg thickness and εr (4.4 or 4.6) differ between sources, check when ordering | [FIXED] (user, 2026-12-30), values [OPEN] |
+| Thickness | 1.6 mm (user, 2026-12-30; first design: 1.5 mm; Phoenix allows 1.4 to 1.8 mm) | [FIXED] |
+| Copper | outer layers 35 µm, inner layers 17.5 µm (JLCPCB standard for 4 layers; user, 2026-12-30) | [FIXED] |
 | Material | FR4, Tg ≥ 130 °C, CTI ≥ 175, UL94-V0, RoHS | [FIXED] |
 | Surface | ENIG | [FIXED] |
 | Solder mask | white, vias tented and filled | [FIXED] |
 | Silkscreen | black, both sides | [FIXED] |
-| Minimum track / gap | 0.6 mm / 0.4 mm | [FIXED] |
+| Minimum track / gap | 0.2 mm / 0.2 mm for signals (user, 2026-12-30; first design: 0.6 mm / 0.4 mm, stays for supplies) | [FIXED] |
 | Quality | IPC-A-600 class 2, UL 796, electrically tested | [FIXED] |
 | Outline | milled, from the ME housing drawing | [FIXED], drawing [OPEN] |
 | Fiducials | 4 | [FIXED] |
@@ -339,6 +344,22 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Passives | 0805 where possible | [PROPOSED] |
 | Symbols in the schematic | symbol font Mooretronics, as in the first design, top level sheet: `e` ESD, `R` RoHS, `W` WEEE, `C` CE | [PROPOSED] |
 | Symbols on the PCB | symbol font Mooretronics, as in the first design, silkscreen: `e` ESD, `W` WEEE; no CE mark | [PROPOSED] |
+
+Net classes (signals and supplies **[FIXED]**, user, 2026-12-30; the other values **[PROPOSED]**):
+
+| Class | Nets | Track | Clearance | Via / drill |
+|---|---|---|---|---|
+| Default | signals, GND (plane) | 0.2 mm | 0.2 mm | 0.6 / 0.3 mm |
+| Power | +5V, +3V3, USB_VBUS | 0.6 mm | 0.4 mm; 0.2 mm between pads and at J1, U3, U5, U6 | 0.8 / 0.4 mm |
+| USB | D+/D− before and after U5 | 0.3 mm, pair gap 0.2 mm | 0.2 mm | 0.6 / 0.3 mm |
+| Mains | L, N, PE, relay contacts, free pins of X1 and X2 | 2.0 mm | rule file (6) | 1.6 / 0.8 mm |
+| Mains_Discharge | node between R19 and R20 | 0.5 mm | rule file (6) | 0.8 / 0.4 mm |
+
+- USB: own field calculation without solder mask for the stack-up above (0.21 mm to the plane on L2): 90 to 92 Ω
+  differential. With 0.2 mm tracks it would be 106 to 108 Ω.
+- Relay contacts (8 A), **[FIXED]** (user, 2026-12-30): copper areas 3.5 mm wide with 45° corners, COM on
+  L1, NC on L4, NO on both; 2.0 mm only at the NC pin of X2, between its neighbours. Estimate with
+  the IPC-2221 formula: about 20 K at 8 A for 3.5 mm on one outer layer. The mains input is limited to 1 A by F1.
 
 Schematic structure **[FIXED]** (sheets of the design):
 

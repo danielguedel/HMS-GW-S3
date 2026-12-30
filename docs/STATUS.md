@@ -115,8 +115,31 @@ footprint library with the fuse UMT-H and the CP2102N taken over from ECL9370-S3
 
 Next steps:
 1. **Resume here:** the schematic is complete and confirmed by the user (2026-12-29), ERC without
-   findings; all parts are placed on the PCB. Next: stack-up, net classes and design rules
-   (6.0 mm mains to SELV, 3.0 mm between mains nets), then routing.
+   findings; all parts are placed on the PCB. Rules confirmed 2026-12-30 (specification sections 6 and
+   8): rule file `HMS-GW-S3.kicad_dru`, net classes, stack-up and the project footprint of U1 with a
+   smaller pad 3 are in the project and on the PCB. Still to be done, in this order:
+   a) The placement is not final (user, 2026-12-30): it is optimised group by group together with the
+      tracks; X1, X2 and X4 are fixed and belong to no group. Footprints stay as they are for now.
+      Relay done: K1 stays in place, copper areas 3.5 mm wide with 45° corners from X2 to K1, COM on
+      F.Cu, NC on B.Cu, NO on both, driver tracks between K1, D2, Q3, R9 and R10.
+   b) Next: mains input and U1. Draft made 2026-12-30 in a copy, DRC there without new errors, shown to
+      the user, **not confirmed and not yet on the PCB**. Mains copper keeps x >= 136.0 mm beside the relay.
+      - Positions (rotation unchanged): F1 141.55/71.7, C1 139.55/86.2, C2 148.45/86.2, FB1 137/91.75,
+        FB2 151/91.75, R19 140.8/93.32, R20 147.2/93.32, C3 137/101.7, U1 136/110.5.
+      - Tracks 2.0 mm (vias 1.6/0.8). L: B.Cu 134.3/57.9, 138.9/57.9, via 142.9/61.9, F.Cu to 142.9/64.8.
+        L_FUSED: F.Cu 141.55/78.575, 139.5/78.575, 137/81.075, 137/90.175. L_FILT: F.Cu 138.9/93.32,
+        137/93.32, 137/109.5, 136/110.5.
+      - N: B.Cu 134.3/62.9, 136.8/62.9, 144.3/70.4, 144.3/75.7, via 151/82.4, F.Cu to 151/90.175.
+        N_FILT: F.Cu 149.1/93.32, 151/93.32, 151/100.7, 152/101.7, B.Cu 152/102.5, 138.92/115.58, 136/115.58.
+      - PE: B.Cu 134.3/67.9, 139.3/72.9, 139.3/80.3, 144/85, via 144/86.2; F.Cu area 141.2 to 146.8 /
+        83.5 to 88.9 (corners 0.5 mm, solid) over the PE pads of C1 and C2. Node R19 to R20: 0.5 mm, y 93.32.
+      - L is on B.Cu because F.Cu leaves only about 0.25 mm between SW1 and the N pin. It passes the pads
+        of SW1 at about 2.7 mm sideways on the other side of the board (not checked by the DRC); keep
+        the inner planes out of the whole mains area, also near SW1.
+      - Afterwards: C4 and C5 follow the +5V pin of U1 (4 mm down) with the supply group.
+   c) Open: SW1 is 5.4 mm from the free pin 3 of X1, which the net classes count as mains (swapped
+      relay plug); the button positions are fixed by the front. Courtyards of X1 and X2 overlap by
+      0.9 mm; solder mask bridge messages at JP1 to JP3.
    The circuit follows the Altium schematic; later decisions in the specification take precedence.
    Still to be placed by the user in the KiCad GUI: the symbols `e`, `R`, `W`, `C` in the font
    Mooretronics on the top level sheet (`hardware/kicad/KiCad.md` section 2).
@@ -127,8 +150,7 @@ Next steps:
    Placement complete 2026-12-29 (not routed). X1 and X2 reassigned (specification section 4).
    Spacing between courtyards as in ECL9370-S3: SMD 0.25 mm, QFN, ESP32 module and THT 1.0 mm; pads
    of connected parts on one line where possible; every pin of X4 leads straight to its first pad. To
-   do in the layout: shrink the pads of U1 pins 1 and 3 (2.93 mm between L and N, 3.0 mm required),
-   route EN and +5V around U1, not under it.
+   do in the layout: route EN and +5V around U1, not under it.
    Wanted by the user: a short press of BOOT switches the relay (firmware, not started).
 2. USB sheet: circuit after ECL9370-S3 sheet `04_USB` (user, 2026-12-29), but with the horizontal
    socket HRO TYPE-C-31-M-12 (C165948), which ECL9370-S3 had before 2026-11-03. All parts come

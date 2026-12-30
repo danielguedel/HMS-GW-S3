@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(general
-		(thickness 1.6)
+		(thickness 1.61)
 		(legacy_teardrops no)
 	)
 	(paper "A4")
@@ -47,29 +47,29 @@
 			)
 			(layer "dielectric 1"
 				(type "prepreg")
-				(thickness 0.1)
+				(thickness 0.21)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
 			(layer "In1.Cu"
 				(type "copper")
-				(thickness 0.035)
+				(thickness 0.0175)
 			)
 			(layer "dielectric 2"
 				(type "core")
-				(thickness 1.24)
+				(thickness 1.065)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
 			(layer "In2.Cu"
 				(type "copper")
-				(thickness 0.035)
+				(thickness 0.0175)
 			)
 			(layer "dielectric 3"
 				(type "prepreg")
-				(thickness 0.1)
+				(thickness 0.21)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
@@ -1144,7 +1144,7 @@
 			(uuid "0763db29-cded-4a3b-9bb9-34c4b7b55779")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "3c9049d1-5576-4ce4-bd6b-9b94e2f40330")
@@ -2472,7 +2472,7 @@
 		(descr "Inductor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 80, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "inductor")
 		(property "Reference" "FB2"
-			(at 0 -1.9 -90)
+			(at 0 -1.9 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "cc894c00-aff5-4e59-aefb-ce7e867e5cd1")
@@ -2484,7 +2484,7 @@
 			)
 		)
 		(property "Value" "110R@100MHz 5.4A"
-			(at 0 1.9 -90)
+			(at 0 1.9 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2497,7 +2497,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3b951976-044c-45e6-aa13-d57b162ebf24")
@@ -2508,7 +2508,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d8a6e8b1-05ff-43e1-946c-71f38ab7ba7a")
@@ -2996,7 +2996,7 @@
 		(descr "Inductor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 80, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "inductor")
 		(property "Reference" "FB1"
-			(at 0 -1.9 -90)
+			(at 0 -1.9 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c70a155d-18b2-4e38-8155-53de40da59ca")
@@ -3008,7 +3008,7 @@
 			)
 		)
 		(property "Value" "110R@100MHz 5.4A"
-			(at 0 1.9 -90)
+			(at 0 1.9 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3021,7 +3021,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7917bef7-5517-4c59-b5ce-a2fea092894d")
@@ -3032,7 +3032,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f3e9afe1-b6fd-4647-8f74-36d2a6e0fa82")
@@ -3282,289 +3282,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Converter_ACDC:Converter_ACDC_MeanWell_IRM-03-xx_THT"
-		(layer "F.Cu")
-		(uuid "317d54fa-092f-4196-81ea-264f77beca11")
-		(at 136 106.5)
-		(property "Reference" "U1"
-			(at 8.89 -4.5 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "a8dcdae7-ec16-4342-9a07-45285a5cdb2b")
-			(effects
-				(font
-					(size 1 1)
-					(line_spacing 0)
-				)
-			)
-		)
-		(property "Value" "IRM-03-5"
-			(at 8.89 16.24 0)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "94e0a5c3-b68c-46a1-9185-723ca24446aa")
-			(effects
-				(font
-					(size 1 1)
-					(line_spacing 0)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4ee8fc43-33e5-4028-8a31-3e7d0adf4a25")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "61405ce2-3dd4-4160-9857-5aef784e26f9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/57ddf2a4-0135-4384-a3c9-4e9fc1189a10/54e37910-daa3-4983-a58b-da793afb38cc/cead38e8-ff21-4882-b6c3-a7594abcd6f7")
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -3.61 -2)
-			(end -3.61 4)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "0232af1a-e8a0-4997-81aa-d884110579db")
-		)
-		(fp_line
-			(start -3.23 -3.38)
-			(end -3.23 33.86)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "2752027f-8aa0-45ac-90fe-b69c153c71b6")
-		)
-		(fp_line
-			(start -3.23 33.86)
-			(end 21.01 33.86)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "fd59a198-31dc-4393-9cf8-e359f760b4ed")
-		)
-		(fp_line
-			(start 21.01 -3.38)
-			(end -3.23 -3.38)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "cdf647db-4f35-4410-b72e-8b8daad6b820")
-		)
-		(fp_line
-			(start 21.01 -3.38)
-			(end 21.01 33.86)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "a596abe0-3b3e-465b-8d78-006fdbec5fff")
-		)
-		(fp_line
-			(start -3.36 -3.51)
-			(end -3.36 33.99)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "c3dc04cf-b35f-4424-845e-690d078bb122")
-		)
-		(fp_line
-			(start 21.14 -3.51)
-			(end -3.36 -3.51)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "b762a84e-a08e-43a5-bcc2-ecccc6c6d4e9")
-		)
-		(fp_line
-			(start 21.14 -3.51)
-			(end 21.14 33.99)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "f5a373d8-f140-4a2e-a27b-025ede49437a")
-		)
-		(fp_line
-			(start 21.14 33.99)
-			(end -3.36 33.99)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(layer "F.CrtYd")
-			(uuid "f07b2d65-670f-4f8a-becb-27c60d644979")
-		)
-		(fp_line
-			(start -3.11 -1)
-			(end -3.11 -3.26)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "074c24e8-c0e0-448d-b167-f6bbe6391485")
-		)
-		(fp_line
-			(start -3.11 1)
-			(end -3.11 33.74)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "cf215df2-5903-4a95-b879-498f49b387d2")
-		)
-		(fp_line
-			(start -3.11 1)
-			(end -2.11 0)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "29b18576-cc6e-447a-a23b-8308058384b3")
-		)
-		(fp_line
-			(start -2.11 0)
-			(end -3.11 -1)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "10eb86e4-e232-4291-8bec-80f39fb85977")
-		)
-		(fp_line
-			(start 20.89 -3.26)
-			(end -3.11 -3.26)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "6e41bcb5-641a-414d-b7ea-20b2fe614fe0")
-		)
-		(fp_line
-			(start 20.89 -3.26)
-			(end 20.89 33.74)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "b8d2c895-bc7b-4e38-b721-bf5b76b06aa6")
-		)
-		(fp_line
-			(start 20.89 33.74)
-			(end -3.11 33.74)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "57a73f22-7f32-4a25-af3f-7add67f2782f")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 8.89 14.24 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(uuid "aff35213-48c6-4c93-b46b-a893485d1327")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 2.3 2)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/System/Power/L_FILT")
-			(uuid "305dead6-94a7-46ec-aee4-c84ee2fe2478")
-		)
-		(pad "3" thru_hole circle
-			(at 0 5.08)
-			(size 2.3 2.3)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/System/Power/N_FILT")
-			(uuid "5da19607-2f20-45a1-ba01-e2df272937bc")
-		)
-		(pad "5" thru_hole circle
-			(at 0 30.48)
-			(size 2.3 2.3)
-			(drill 0.76)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "unconnected-(U1-NC-Pad5)")
-			(uuid "065a62f5-15f2-4a5c-8a09-4e2d0bdc041c")
-		)
-		(pad "14" thru_hole circle
-			(at 17.78 30.48)
-			(size 2.3 2.3)
-			(drill 0.76)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "GND")
-			(uuid "756207ca-993c-4ab7-84ea-320f1f422d44")
-		)
-		(pad "16" thru_hole circle
-			(at 17.78 25.4)
-			(size 2.3 2.3)
-			(drill 0.76)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "+5V")
-			(uuid "a1e5e849-65de-4428-ab74-e287b3bfbc8e")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Converter_ACDC.3dshapes/Converter_ACDC_MeanWell_IRM-03-xx_THT.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4729,7 +4446,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C10"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "4ae70655-6897-405f-8be7-a1e7dfbf0c1c")
@@ -4741,7 +4458,7 @@
 			)
 		)
 		(property "Value" "1uF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4754,7 +4471,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7eaaaf56-c7ae-4f58-bd28-ff538641f658")
@@ -4765,7 +4482,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "13333952-5514-4d9f-ab93-97cc248f74eb")
@@ -4776,7 +4493,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4834,7 +4551,7 @@
 			(uuid "507d3401-44b5-4f80-a941-9a73b68eda77")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "02ee5316-53c1-42ce-86fe-b17e6436a17f")
@@ -6887,7 +6604,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C8"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "525ece6d-52dc-4dd5-a6e3-d866ff1796cd")
@@ -6899,7 +6616,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6912,7 +6629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8e6814be-191e-48b5-a797-b0f3497e3405")
@@ -6923,7 +6640,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f97a7e1d-fe4c-4596-8fec-6027b55d55cb")
@@ -6934,7 +6651,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6992,7 +6709,7 @@
 			(uuid "5b68cb47-ede7-44b2-b682-95b9e6748fbd")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "9dc64e6f-632c-4fa9-9d96-a77391108b9e")
@@ -7039,7 +6756,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C4"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fcaeb0ba-b0f8-49cd-b28d-14eb385fb059")
@@ -7051,7 +6768,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7064,7 +6781,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a3677648-8ee7-4fe4-a5d7-45a3858bf724")
@@ -7075,7 +6792,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3255c99f-2329-4afa-a6c4-aec7dc55acb1")
@@ -7086,7 +6803,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7144,7 +6861,7 @@
 			(uuid "b7acdb24-d721-4c75-a719-85e658e8fd02")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "1a48200c-9304-43bf-a4db-2bbfc9e56bb4")
@@ -8517,7 +8234,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C9"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "f84e2f6a-9bdf-4504-96c2-89cd700ade4f")
@@ -8529,7 +8246,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8542,7 +8259,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1ae38410-0c68-4e7c-83c6-3f573c22824a")
@@ -8553,7 +8270,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "696c530c-94e6-4f75-92f4-f59bbcdc9891")
@@ -8564,7 +8281,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8622,7 +8339,7 @@
 			(uuid "d17b5752-1bd6-4133-b55c-282285ffb70d")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "78b82ba5-e2dd-4ff0-9b8e-519bebaf11b5")
@@ -9288,7 +9005,7 @@
 		(at 141.55 69.7 -90)
 		(descr "SMD-Sicherung Schurter UMT-H, 5,3 x 16 mm, T, 277 VAC, 1500 A (Datenblatt typ_UMT-H 21.07.2026): Loetflaechen 3,75 x 5,6 mm, Luecke 10 mm (Mitte 13,75 mm); Koerper 15,4 x 5,35 mm. Nach Herstellerbibliothek LIB_3403.0274.23, Courtyard 0,25 mm. Netzklasse.")
 		(property "Reference" "F1"
-			(at 0 -1 -90)
+			(at 0 -1 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "35473784-e39f-40e2-ac52-ea5e2ff90caa")
@@ -9300,7 +9017,7 @@
 			)
 		)
 		(property "Value" "T1A 277V 1500A"
-			(at 0 1 -90)
+			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9566,7 +9283,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=3.50mm, diameter=8mm, height=12mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "C27"
-			(at 1.75 -5.25 -90)
+			(at 1.75 -5.25 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "4b597420-e9e7-4394-b721-0b90deb8ffbc")
@@ -9578,7 +9295,7 @@
 			)
 		)
 		(property "Value" "470uF 25V"
-			(at 1.75 5.25 -90)
+			(at 1.75 5.25 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9591,7 +9308,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "07fcebab-08e8-4f15-a2d1-6eb02f27876d")
@@ -9602,7 +9319,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "49dff480-ed30-42b5-b6fa-7291952632c0")
@@ -12351,6 +12068,289 @@
 			)
 		)
 	)
+	(footprint "HMS-GW-S3:Converter_ACDC_MeanWell_IRM-03-xx_THT"
+		(layer "F.Cu")
+		(uuid "a2d9b371-b9f9-46ad-9115-9d7660428289")
+		(at 136 106.5)
+		(property "Reference" "U1"
+			(at 8.89 -4.5 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(uuid "a1c3a0f2-2f2f-40b3-8374-635a3aaa3548")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Value" "IRM-03-5"
+			(at 8.89 16.239999 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "df744e61-791a-4000-b929-7ab5b3ca53df")
+			(effects
+				(font
+					(size 1 1)
+					(line_spacing 0)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d69f77b-8883-4256-ab1b-57c725a83188")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7dd5f176-f3e9-4473-a950-7de61634448b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/57ddf2a4-0135-4384-a3c9-4e9fc1189a10/54e37910-daa3-4983-a58b-da793afb38cc/cead38e8-ff21-4882-b6c3-a7594abcd6f7")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.61 -2)
+			(end -3.61 4)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "986b64de-bc68-4490-b8bb-9317a150aaee")
+		)
+		(fp_line
+			(start -3.23 -3.38)
+			(end -3.23 33.86)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "32981408-f0eb-4189-a9fd-4cf30199f150")
+		)
+		(fp_line
+			(start -3.23 33.86)
+			(end 21.01 33.86)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "0bc7e50c-015d-4113-a253-8bdf2ca33851")
+		)
+		(fp_line
+			(start 21.01 -3.38)
+			(end -3.23 -3.38)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "5859a9ea-ecbe-40b1-9f81-9aab819979a3")
+		)
+		(fp_line
+			(start 21.01 -3.38)
+			(end 21.01 33.86)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "3c09844b-a07f-40f9-b69b-f3f8453d5b2d")
+		)
+		(fp_line
+			(start -3.36 -3.51)
+			(end -3.36 33.99)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "1494363d-4da6-4f23-88c5-813d4f872beb")
+		)
+		(fp_line
+			(start 21.14 -3.51)
+			(end -3.36 -3.51)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "de78abd4-caa4-4d34-a807-1a583fe025bf")
+		)
+		(fp_line
+			(start 21.14 -3.51)
+			(end 21.14 33.99)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "da7e97bd-7ea3-4db0-b46e-a96e93ec3582")
+		)
+		(fp_line
+			(start 21.14 33.99)
+			(end -3.36 33.99)
+			(stroke
+				(width 0.05)
+				(type default)
+			)
+			(layer "F.CrtYd")
+			(uuid "ef142539-7611-4669-a2b8-4aacd5fbaf66")
+		)
+		(fp_line
+			(start -3.11 -1)
+			(end -3.11 -3.26)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "ca7fe58b-78aa-402b-9c1c-0b2bbeba22b7")
+		)
+		(fp_line
+			(start -3.11 1)
+			(end -3.11 33.74)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "f7b5329b-7015-4327-9870-b51ed7d2ec19")
+		)
+		(fp_line
+			(start -3.11 1)
+			(end -2.11 0)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "b3e6d998-4469-4cfa-8c11-30b220e8351f")
+		)
+		(fp_line
+			(start -2.11 0)
+			(end -3.11 -1)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "9e80e1c2-5caa-4d0f-98a2-8d76ce45c1da")
+		)
+		(fp_line
+			(start 20.89 -3.26)
+			(end -3.11 -3.26)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "163fd9a0-05ea-415e-98b1-ed81a4627e69")
+		)
+		(fp_line
+			(start 20.89 -3.26)
+			(end 20.89 33.74)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "c7d58e1d-03eb-4e78-a6c5-b0dba828ed50")
+		)
+		(fp_line
+			(start 20.89 33.74)
+			(end -3.11 33.74)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "e7c627c7-f26d-4537-aa28-b8e45fd33014")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 8.89 14.24 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(uuid "c2f65ceb-584a-44ff-887d-08d8efc82d95")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0)
+			(size 2.3 2)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/System/Power/L_FILT")
+			(uuid "215159d6-7936-4ea7-92b3-99ae932eba9e")
+		)
+		(pad "3" thru_hole oval
+			(at 0 5.08)
+			(size 2.3 2)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/System/Power/N_FILT")
+			(uuid "37f99992-ffe1-4226-8e9e-327300312712")
+		)
+		(pad "5" thru_hole circle
+			(at 0 30.48)
+			(size 2.3 2.3)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "unconnected-(U1-NC-Pad5)")
+			(uuid "683716d2-b60c-41ba-a2a5-aa00d879792a")
+		)
+		(pad "14" thru_hole circle
+			(at 17.78 30.48)
+			(size 2.3 2.3)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(uuid "7ed6d8d1-40fb-4c57-8fed-7b5927c22f9d")
+		)
+		(pad "16" thru_hole circle
+			(at 17.78 25.4)
+			(size 2.3 2.3)
+			(drill 0.76)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "+5V")
+			(uuid "37f97a31-7454-4aa7-af5e-035e26c41a38")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Converter_ACDC.3dshapes/Converter_ACDC_MeanWell_IRM-03-xx_THT.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "a7c10e6c-1c52-4c63-936c-411fa31b8f61")
@@ -13787,7 +13787,7 @@
 			(uuid "17acd6e4-0fb2-48b2-924d-1d02e1f30496")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "e082d449-06bc-40ac-90e4-838388a878de")
@@ -13842,7 +13842,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
-			(at 0 -1.65 -90)
+			(at 0 -1.65 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "b1da1399-da89-4ef9-83a5-94861b177773")
@@ -13854,7 +13854,7 @@
 			)
 		)
 		(property "Value" "22k"
-			(at 0 1.65 -90)
+			(at 0 1.65 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13867,7 +13867,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fae89394-4f06-4d04-92ef-d36a0cb8775a")
@@ -13878,7 +13878,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ac812b2d-11b8-454e-8ae7-aa55cb87e6d8")
@@ -13889,7 +13889,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13947,7 +13947,7 @@
 			(uuid "bbc4d973-de2d-4da7-80a5-c08fd5934e4c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "fed14fc9-0c12-4a0b-ae2d-38cbabdff015")
@@ -13993,7 +13993,7 @@
 		(at 161.5 74 -90)
 		(descr "QFN-28 5x5 mm fuer CP2102N-A02-GQFN28R nach Silicon Labs Datenblatt Rev. 1.5, Table 6.2: Pads 0,30 x 0,95 mm, Mittenabstand gegenueber 4,80 mm, EP 3,35 x 3,35 mm (Fase C0,35 des Datenblatts nicht abgebildet). Pastenschablone EP 3x3 wie KiCad-Standard. Pin-Nummerierung wie Package_DFN_QFN:QFN-28-1EP_5x5mm.")
 		(property "Reference" "U6"
-			(at 0 -1 -90)
+			(at 0 -1 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fd805887-23d7-43ec-8d35-00f9a9c508d7")
@@ -14005,7 +14005,7 @@
 			)
 		)
 		(property "Value" "CP2102N-A02-GQFN28R"
-			(at 0 1 -90)
+			(at 0 1 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14018,7 +14018,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "60c942af-76ab-404a-b923-42af94b5b87f")
@@ -14029,7 +14029,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e7e778e9-7abc-4e60-b0c6-f9d282e6bb87")
@@ -15402,7 +15402,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C6"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "597f73e9-497c-468a-8883-c9159b293592")
@@ -15414,7 +15414,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15427,7 +15427,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "87e8aac9-1579-4580-a08c-b592376d5e7d")
@@ -15438,7 +15438,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "49849f93-d50a-49eb-bd29-c7784700afbd")
@@ -15449,7 +15449,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15507,7 +15507,7 @@
 			(uuid "f42b4c74-554f-444c-a9c0-3f25ec8ca52b")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "5abaad3f-4635-49ab-9cdf-cb7575b0946d")
@@ -16318,7 +16318,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R10"
-			(at 0 -1.65 -90)
+			(at 0 -1.65 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e7862d6a-26a6-4e47-8fcb-1c59f81d3d7e")
@@ -16330,7 +16330,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 1.649999 -90)
+			(at 0 1.649999 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16343,7 +16343,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d25ea6b3-21c0-4494-ab7c-33fd5ad54c81")
@@ -16354,7 +16354,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "80587aed-03b2-4562-a845-6286a2393752")
@@ -16365,7 +16365,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16423,7 +16423,7 @@
 			(uuid "b77e6318-e1fb-4674-8fc7-8e1aab197331")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "3495d2d9-f41d-4935-8294-32de40331cab")
@@ -17300,7 +17300,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C5"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8732e572-05dc-4b40-98eb-8917ff679d14")
@@ -17312,7 +17312,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17325,7 +17325,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "febce2fa-d1a2-42fe-8370-5dda9c5c7bd6")
@@ -17336,7 +17336,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cd129714-561b-4958-877b-592e14bde7cb")
@@ -17347,7 +17347,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17405,7 +17405,7 @@
 			(uuid "a793873e-3871-4010-ba77-09ee2c6e9003")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "d0ee8305-067b-4d4e-89bf-c95969ea4c7e")
@@ -17764,7 +17764,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C20"
-			(at 0 -1.68 -90)
+			(at 0 -1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "50a0ca65-5d6c-4fba-83aa-8b309cd281c2")
@@ -17776,7 +17776,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17789,7 +17789,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c42b729f-3d03-4002-ba59-310569367547")
@@ -17800,7 +17800,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b2553417-8b66-4955-a87c-884b21b24346")
@@ -17811,7 +17811,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17869,7 +17869,7 @@
 			(uuid "bde2309b-a45d-4772-9a73-ffe1eba28188")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "abfabc01-4913-4043-9bd1-4c79f7784fca")
@@ -17916,7 +17916,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C7"
-			(at 0 -1.680001 -90)
+			(at 0 -1.680001 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "eb61b09b-363f-4326-95d1-de518768a089")
@@ -17928,7 +17928,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.68 -90)
+			(at 0 1.68 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17941,7 +17941,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a89bb1a1-d70a-45d2-984c-90b41e85d5fd")
@@ -17952,7 +17952,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "64bc6d89-ae3f-43ae-af63-cbc8eaa7d761")
@@ -17963,7 +17963,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18021,7 +18021,7 @@
 			(uuid "e5f266d7-0284-43d6-935a-fdd956620049")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "0be01df1-a785-4620-8adb-44650bfbfe36")
@@ -18335,7 +18335,7 @@
 			(uuid "b3ec730a-c6bd-4217-b506-fb2e917b37ec")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "669992d3-8a75-4ea0-beee-be4b443d898a")
@@ -18867,7 +18867,7 @@
 		(start 111.2 88)
 		(end 111.2 150)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18877,7 +18877,7 @@
 		(start 126.5 69.2)
 		(end 126.5 88)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18887,7 +18887,7 @@
 		(start 126.5 88)
 		(end 111.2 88)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18897,7 +18897,7 @@
 		(start 135.7 50.7)
 		(end 135.7 69.2)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18907,7 +18907,7 @@
 		(start 135.7 69.2)
 		(end 126.5 69.2)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18917,7 +18917,7 @@
 		(start 164.3 50.7)
 		(end 164.3 69.2)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18927,7 +18927,7 @@
 		(start 164.3 69.2)
 		(end 173.5 69.2)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18937,7 +18937,7 @@
 		(start 173.5 69.2)
 		(end 173.5 88)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18947,7 +18947,7 @@
 		(start 173.5 88)
 		(end 188.8 88)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18957,7 +18957,7 @@
 		(start 188.8 88)
 		(end 188.8 150)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Dwgs.User")
@@ -18967,7 +18967,7 @@
 		(start 110 86.95)
 		(end 110 148)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -18977,7 +18977,7 @@
 		(start 110 148)
 		(end 111.15 150)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -18987,7 +18987,7 @@
 		(start 111.15 150)
 		(end 188.85 150)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -18997,7 +18997,7 @@
 		(start 112.22 86.95)
 		(end 110 86.95)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19007,7 +19007,7 @@
 		(start 113.42 83.9)
 		(end 113.42 85.75)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19018,7 +19018,7 @@
 		(mid 113.068528 86.598528)
 		(end 112.22 86.95)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19028,7 +19028,7 @@
 		(start 121.5 83.9)
 		(end 113.42 83.9)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19038,7 +19038,7 @@
 		(start 122.7 65.4)
 		(end 122.7 82.7)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19049,7 +19049,7 @@
 		(mid 122.348528 83.548528)
 		(end 121.5 83.9)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19059,7 +19059,7 @@
 		(start 130.7 65.4)
 		(end 122.7 65.4)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19069,7 +19069,7 @@
 		(start 131.9 50.7)
 		(end 131.9 64.2)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19080,7 +19080,7 @@
 		(mid 131.548528 65.048528)
 		(end 130.7 65.4)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19090,7 +19090,7 @@
 		(start 168.1 50.7)
 		(end 131.9 50.7)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19100,7 +19100,7 @@
 		(start 168.1 64.2)
 		(end 168.1 50.7)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19111,7 +19111,7 @@
 		(mid 168.451472 65.048528)
 		(end 168.1 64.2)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19121,7 +19121,7 @@
 		(start 177.3 65.4)
 		(end 169.3 65.4)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19131,7 +19131,7 @@
 		(start 177.3 82.7)
 		(end 177.3 65.4)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19142,7 +19142,7 @@
 		(mid 177.651472 83.548528)
 		(end 177.3 82.7)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19152,7 +19152,7 @@
 		(start 186.6 83.9)
 		(end 178.5 83.9)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19162,7 +19162,7 @@
 		(start 186.6 85.75)
 		(end 186.6 83.9)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19173,7 +19173,7 @@
 		(mid 186.951472 86.598528)
 		(end 186.6 85.75)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19183,7 +19183,7 @@
 		(start 188.85 150)
 		(end 190 148)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19193,7 +19193,7 @@
 		(start 190 86.95)
 		(end 187.8 86.95)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -19203,11 +19203,259 @@
 		(start 190 148)
 		(end 190 86.95)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
 		(uuid "bf464b5d-1f03-4c50-b0ca-ec69d1cd453b")
+	)
+	(segment
+		(start 117.48 116.8)
+		(end 117.48 120.75)
+		(width 0.6)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "2ff493dd-2241-4bd4-8e13-1b3c923b7dd1")
+	)
+	(segment
+		(start 117.48 120.75)
+		(end 121.8 120.75)
+		(width 0.6)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "83c7ff8f-77eb-497f-86d7-ef20f77f347d")
+	)
+	(segment
+		(start 125.1 116.8)
+		(end 125.1 123.2)
+		(width 0.6)
+		(layer "F.Cu")
+		(net "Net-(D2-A)")
+		(uuid "44e445e4-cbde-40d6-b372-7f1ee5c64f4e")
+	)
+	(segment
+		(start 124.15 127.1375)
+		(end 121.95 127.1375)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(Q3-B)")
+		(uuid "0cf2a9e1-4ed3-49a4-b6bf-465bb6a51185")
+	)
+	(segment
+		(start 124.15 125.0875)
+		(end 124.15 127.1375)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(Q3-B)")
+		(uuid "72e5faf5-9a4c-499a-b478-5c5b652f9955")
+	)
+	(zone
+		(net "/System/RELAY_COM")
+		(layer "F.Cu")
+		(uuid "0968753d-25a7-49b5-97c7-fa3776791940")
+		(name "RELAY_COM")
+		(hatch edge 0.508)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 124.7 68.9) (xy 129.24 68.9) (xy 133 72.66) (xy 133 92.8) (xy 129.35 96.45) (xy 124.35 96.45)
+				(xy 123.35 95.45) (xy 123.35 93.95) (xy 124.35 92.95) (xy 127.9 92.95) (xy 129.5 91.35) (xy 129.5 74)
+				(xy 127.9 72.4) (xy 124.2 72.4) (xy 123.7 71.9) (xy 123.7 69.9)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 129.20574 68.905021) (xy 129.230984 68.912434) (xy 129.28373 68.94373) (xy 132.951073 72.611073)
+				(xy 132.972223 72.639325) (xy 132.984831 72.662414) (xy 133 72.721843) (xy 133 79.433908) (xy 132.994976 79.468845)
+				(xy 132.987564 79.494086) (xy 132.956269 79.54683) (xy 132.924749 79.578349) (xy 132.924732 79.578368)
+				(xy 132.70056 79.85834) (xy 132.508544 80.161275) (xy 132.351286 80.482952) (xy 132.351038 80.483452)
+				(xy 132.351015 80.483508) (xy 132.2299 80.82108) (xy 132.146645 81.169974) (xy 132.146626 81.170085)
+				(xy 132.146541 81.170808) (xy 132.102276 81.52592) (xy 132.0995 81.606536) (xy 132.0995 81.606551)
+				(xy 132.0995 86.793448) (xy 132.102278 86.874092) (xy 132.132698 87.118143) (xy 132.133462 87.14031)
+				(xy 132.132255 87.162191) (xy 132.129057 87.184141) (xy 132.096646 87.319967) (xy 132.096645 87.319974)
+				(xy 132.052276 87.67592) (xy 132.0495 87.756536) (xy 132.0495 87.756551) (xy 132.0495 88.593448)
+				(xy 132.052278 88.67409) (xy 132.096541 89.02919) (xy 132.096625 89.029911) (xy 132.096645 89.030024)
+				(xy 132.121304 89.133361) (xy 132.177233 89.367746) (xy 132.179897 89.378908) (xy 132.291992 89.691343)
+				(xy 132.299062 89.725922) (xy 132.300761 89.754748) (xy 132.293691 89.803919) (xy 132.1799 90.12108)
+				(xy 132.096645 90.469974) (xy 132.096626 90.470085) (xy 132.096541 90.470808) (xy 132.052276 90.82592)
+				(xy 132.0495 90.906536) (xy 132.0495 90.906551) (xy 132.0495 91.743448) (xy 132.052278 91.824092)
+				(xy 132.052279 91.824102) (xy 132.052332 91.824668) (xy 132.052497 91.825848) (xy 132.096645 92.180021)
+				(xy 132.178969 92.525021) (xy 132.178971 92.525031) (xy 132.179896 92.528906) (xy 132.179898 92.528913)
+				(xy 132.267824 92.77398) (xy 132.301016 92.866494) (xy 132.301019 92.8665) (xy 132.301035 92.866539)
+				(xy 132.301248 92.866968) (xy 132.458543 93.18872) (xy 132.460045 93.191792) (xy 132.459827 93.191898)
+				(xy 132.469359 93.214784) (xy 132.473869 93.230509) (xy 132.473429 93.300378) (xy 132.471167 93.307906)
+				(xy 132.440093 93.359904) (xy 129.398926 96.401073) (xy 129.370675 96.422222) (xy 129.347587 96.43483)
+				(xy 129.288157 96.45) (xy 124.419192 96.45) (xy 124.384256 96.444977) (xy 124.359014 96.437565)
+				(xy 124.306269 96.406269) (xy 123.398926 95.498926) (xy 123.377774 95.47067) (xy 123.365167 95.447581)
+				(xy 123.35 95.388156) (xy 123.35 94.019191) (xy 123.355022 93.984258) (xy 123.362434 93.959013)
+				(xy 123.393728 93.906271) (xy 124.301076 92.998923) (xy 124.329326 92.977775) (xy 124.352418 92.965167)
+				(xy 124.411843 92.95) (xy 127.9 92.95) (xy 129.5 91.35) (xy 129.5 87.946673) (xy 129.50021 87.939463)
+				(xy 129.5055 87.848639) (xy 129.5055 85.951359) (xy 129.500178 85.852079) (xy 129.5 85.845441) (xy 129.5 81.610743)
+				(xy 129.500149 81.604664) (xy 129.501926 81.568443) (xy 129.5005 81.551583) (xy 129.5005 81.247635)
+				(xy 129.502393 81.241187) (xy 129.500148 81.195325) (xy 129.5 81.189262) (xy 129.5 76.610743) (xy 129.500149 76.604664)
+				(xy 129.501926 76.568443) (xy 129.5005 76.551583) (xy 129.5005 76.247635) (xy 129.502393 76.241187)
+				(xy 129.500148 76.195325) (xy 129.5 76.189262) (xy 129.5 74) (xy 127.9 72.4) (xy 125.71074 72.4)
+				(xy 125.704662 72.399851) (xy 125.668439 72.398073) (xy 125.651578 72.3995) (xy 124.547679 72.3995)
+				(xy 124.541207 72.397599) (xy 124.495338 72.399851) (xy 124.48926 72.4) (xy 124.269192 72.4) (xy 124.234256 72.394977)
+				(xy 124.209014 72.387565) (xy 124.156269 72.356269) (xy 123.748926 71.948926) (xy 123.727774 71.92067)
+				(xy 123.715167 71.897581) (xy 123.7 71.838156) (xy 123.7 69.969191) (xy 123.705022 69.934258) (xy 123.712434 69.909013)
+				(xy 123.743728 69.856271) (xy 124.651076 68.948923) (xy 124.679326 68.927775) (xy 124.702418 68.915167)
+				(xy 124.761843 68.9) (xy 129.170808 68.9)
+			)
+		)
+	)
+	(zone
+		(net "/System/RELAY_NO")
+		(layer "F.Cu")
+		(uuid "d1aca64d-4b90-4457-a7d2-a81d3cd56a99")
+		(name "RELAY_NO_F")
+		(hatch edge 0.508)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 119.38 85.4) (xy 126 85.4) (xy 126.5 85.9) (xy 126.5 87.9) (xy 125.5 88.9) (xy 120.83 88.9)
+				(xy 119.23 90.5) (xy 119.23 92.2) (xy 118.43 93) (xy 116.53 93) (xy 115.73 92.2) (xy 115.73 89.05)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 124.500432 85.400398) (xy 124.500435 85.400351) (xy 124.503465 85.4005) (xy 124.503468 85.4005)
+				(xy 125.696535 85.4005) (xy 125.699565 85.400351) (xy 125.699567 85.400398) (xy 125.707698 85.4)
+				(xy 125.948638 85.4) (xy 126.015677 85.419685) (xy 126.036319 85.436319) (xy 126.463681 85.863681)
+				(xy 126.497166 85.925004) (xy 126.5 85.951362) (xy 126.5 87.848638) (xy 126.480315 87.915677) (xy 126.463681 87.936319)
+				(xy 125.536319 88.863681) (xy 125.474996 88.897166) (xy 125.448638 88.9) (xy 120.829999 88.9) (xy 119.23 90.499999)
+				(xy 119.23 92.148638) (xy 119.210315 92.215677) (xy 119.193681 92.236319) (xy 118.466319 92.963681)
+				(xy 118.404996 92.997166) (xy 118.378638 93) (xy 116.581362 93) (xy 116.514323 92.980315) (xy 116.493681 92.963681)
+				(xy 115.766319 92.236319) (xy 115.732834 92.174996) (xy 115.73 92.148638) (xy 115.73 89.101362)
+				(xy 115.749685 89.034323) (xy 115.766319 89.013681) (xy 119.343681 85.436319) (xy 119.405004 85.402834)
+				(xy 119.431362 85.4) (xy 124.492302 85.4)
+			)
+		)
+	)
+	(zone
+		(net "/System/RELAY_NC")
+		(layer "B.Cu")
+		(uuid "07c858d7-c288-4ad5-8abd-b6ee69773ee3")
+		(name "RELAY_NC")
+		(hatch edge 0.508)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 124.2 80.4) (xy 130.15 80.4) (xy 133 83.25) (xy 133 98.95) (xy 129.35 102.6) (xy 119.38 102.6)
+				(xy 115.73 98.95) (xy 115.73 97) (xy 116.73 96) (xy 118.23 96) (xy 119.23 97) (xy 119.23 97.5) (xy 120.83 99.1)
+				(xy 127.9 99.1) (xy 129.5 97.5) (xy 129.5 84.7) (xy 127.2 82.4) (xy 124.2 82.4) (xy 123.7 81.9)
+				(xy 123.7 80.9)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 124.495325 80.400148) (xy 124.500432 80.400398) (xy 124.500432 80.400397) (xy 124.530384 80.401864)
+				(xy 124.547635 80.4005) (xy 125.651607 80.4005) (xy 125.65816 80.402424) (xy 125.699566 80.400397)
+				(xy 125.699567 80.400398) (xy 125.703077 80.400226) (xy 125.704675 80.400148) (xy 125.710736 80.4)
+				(xy 130.080808 80.4) (xy 130.11574 80.405021) (xy 130.140984 80.412434) (xy 130.19373 80.44373)
+				(xy 132.951073 83.201073) (xy 132.972223 83.229325) (xy 132.984831 83.252414) (xy 133 83.311843)
+				(xy 133 94.690402) (xy 132.994976 94.725341) (xy 132.987564 94.750581) (xy 132.95627 94.803323)
+				(xy 132.883879 94.875714) (xy 132.622071 95.194728) (xy 132.622069 95.194731) (xy 132.622055 95.19475)
+				(xy 132.392768 95.537902) (xy 132.392765 95.537908) (xy 132.392754 95.537927) (xy 132.198219 95.901875)
+				(xy 132.198166 95.901989) (xy 132.197932 95.902564) (xy 132.040274 96.283183) (xy 131.920462 96.678152)
+				(xy 131.920462 96.678154) (xy 131.839953 97.082909) (xy 131.83995 97.082925) (xy 131.810554 97.381407)
+				(xy 131.7995 97.493645) (xy 131.7995 97.906353) (xy 131.811801 98.031259) (xy 131.839951 98.317083)
+				(xy 131.920462 98.721844) (xy 131.920462 98.721846) (xy 131.982087 98.924996) (xy 132.035316 99.100471)
+				(xy 132.035325 99.100499) (xy 132.040275 99.116817) (xy 132.198213 99.498111) (xy 132.23482 99.566598)
+				(xy 132.246857 99.599772) (xy 132.250044 99.615078) (xy 132.244438 99.684713) (xy 132.240935 99.693856)
+				(xy 132.212824 99.737173) (xy 129.398926 102.551073) (xy 129.370675 102.572222) (xy 129.347587 102.58483)
+				(xy 129.288157 102.6) (xy 119.449192 102.6) (xy 119.414256 102.594977) (xy 119.389014 102.587565)
+				(xy 119.336269 102.556269) (xy 115.778926 98.998926) (xy 115.757774 98.97067) (xy 115.745167 98.947581)
+				(xy 115.73 98.888156) (xy 115.73 97.069191) (xy 115.735022 97.034258) (xy 115.742434 97.009013)
+				(xy 115.773728 96.956271) (xy 116.681076 96.048923) (xy 116.709327 96.027775) (xy 116.722349 96.020664)
+				(xy 116.781771 96.0055) (xy 118.179539 96.0055) (xy 118.214464 96.010519) (xy 118.220976 96.012432)
+				(xy 118.27373 96.04373) (xy 119.181073 96.951073) (xy 119.202223 96.979325) (xy 119.214831 97.002414)
+				(xy 119.23 97.061843) (xy 119.23 97.5) (xy 120.83 99.1) (xy 124.89405 99.1) (xy 124.899409 99.100116)
+				(xy 124.9047 99.100346) (xy 124.905128 99.100375) (xy 124.90786 99.100499) (xy 124.90787 99.1005)
+				(xy 125.292123 99.1005) (xy 125.29213 99.1005) (xy 125.292137 99.100499) (xy 125.294913 99.100373)
+				(xy 125.295304 99.100346) (xy 125.300618 99.100115) (xy 125.305949 99.1) (xy 127.9 99.1) (xy 129.5 97.5)
+				(xy 129.5 94.905963) (xy 129.500117 94.900575) (xy 129.500354 94.895126) (xy 129.500395 94.89452)
+				(xy 129.5005 94.892128) (xy 129.5005 94.507879) (xy 129.500392 94.505433) (xy 129.500354 94.504867)
+				(xy 129.500116 94.499414) (xy 129.5 94.494033) (xy 129.5 87.946673) (xy 129.50021 87.939463) (xy 129.5055 87.848639)
+				(xy 129.5055 85.951359) (xy 129.500178 85.852079) (xy 129.5 85.845441) (xy 129.5 84.7) (xy 128.879547 84.079547)
+				(xy 128.865653 84.062989) (xy 128.821242 83.999563) (xy 128.58889 83.738472) (xy 128.588887 83.738469)
+				(xy 128.588871 83.738452) (xy 128.161541 83.311123) (xy 128.161528 83.31111) (xy 127.922151 83.096091)
+				(xy 127.922149 83.096089) (xy 127.922142 83.096083) (xy 127.901516 83.079462) (xy 127.811762 83.010308)
+				(xy 127.799763 82.999763) (xy 127.2 82.4) (xy 126.046674 82.4) (xy 126.039464 82.39979) (xy 125.94864 82.3945)
+				(xy 125.948638 82.3945) (xy 125.707698 82.3945) (xy 125.690159 82.394929) (xy 125.688769 82.394963)
+				(xy 125.685737 82.395) (xy 124.522593 82.395) (xy 124.51922 82.394954) (xy 124.517157 82.394897)
+				(xy 124.514668 82.394929) (xy 124.514667 82.394856) (xy 124.509661 82.394924) (xy 124.492305 82.3945)
+				(xy 124.492302 82.3945) (xy 124.250461 82.3945) (xy 124.215523 82.389476) (xy 124.209012 82.387564)
+				(xy 124.156269 82.356269) (xy 123.748926 81.948926) (xy 123.727774 81.92067) (xy 123.715167 81.897581)
+				(xy 123.7 81.838156) (xy 123.7 80.969191) (xy 123.705022 80.934258) (xy 123.712434 80.909013) (xy 123.743728 80.856271)
+				(xy 124.151076 80.448923) (xy 124.179326 80.427775) (xy 124.202418 80.415167) (xy 124.261843 80.4)
+				(xy 124.489262 80.4)
+			)
+		)
+	)
+	(zone
+		(net "/System/RELAY_NO")
+		(layer "B.Cu")
+		(uuid "a802ac5c-2d64-45ec-a42a-0bdc040f2b3d")
+		(name "RELAY_NO_B")
+		(hatch edge 0.508)
+		(connect_pads yes
+			(clearance 0.2)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 119.38 85.4) (xy 126 85.4) (xy 126.5 85.9) (xy 126.5 87.9) (xy 125.5 88.9) (xy 120.83 88.9)
+				(xy 119.23 90.5) (xy 119.23 92.2) (xy 118.43 93) (xy 116.53 93) (xy 115.73 92.2) (xy 115.73 89.05)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 124.500432 85.400398) (xy 124.500435 85.400351) (xy 124.503465 85.4005) (xy 124.503468 85.4005)
+				(xy 125.696535 85.4005) (xy 125.699565 85.400351) (xy 125.699567 85.400398) (xy 125.707698 85.4)
+				(xy 125.948638 85.4) (xy 126.015677 85.419685) (xy 126.036319 85.436319) (xy 126.463681 85.863681)
+				(xy 126.497166 85.925004) (xy 126.5 85.951362) (xy 126.5 87.848638) (xy 126.480315 87.915677) (xy 126.463681 87.936319)
+				(xy 125.536319 88.863681) (xy 125.474996 88.897166) (xy 125.448638 88.9) (xy 120.829999 88.9) (xy 119.23 90.499999)
+				(xy 119.23 92.148638) (xy 119.210315 92.215677) (xy 119.193681 92.236319) (xy 118.466319 92.963681)
+				(xy 118.404996 92.997166) (xy 118.378638 93) (xy 116.581362 93) (xy 116.514323 92.980315) (xy 116.493681 92.963681)
+				(xy 115.766319 92.236319) (xy 115.732834 92.174996) (xy 115.73 92.148638) (xy 115.73 89.101362)
+				(xy 115.749685 89.034323) (xy 115.766319 89.013681) (xy 119.343681 85.436319) (xy 119.405004 85.402834)
+				(xy 119.431362 85.4) (xy 124.492302 85.4)
+			)
+		)
 	)
 	(group ""
 		(uuid "473c81f8-902c-401c-a077-7a812e340332")

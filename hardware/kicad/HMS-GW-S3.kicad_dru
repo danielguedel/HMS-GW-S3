@@ -1,0 +1,48 @@
+(version 1)
+
+# Clearances after hardware/Specification.md section 6 (IEC 60664-1, pollution degree 2,
+# overvoltage category III). Working values as in ECL9370-S3, to be checked before fabrication.
+# The classes Mains and Mains_Discharge have the default clearance; the distances come from here.
+# If several rules match, the last one in this file applies.
+
+# Supplies: 0.4 mm (class Power). The pads of small parts (jumpers, ESD protection, USB socket,
+# QFN) are closer together; the same applies to the tracks that leave the fine-pitch parts.
+(rule "Power pads"
+  (condition "A.hasNetclass('Power') && A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.2mm)))
+(rule "Power at fine-pitch parts"
+  (condition "A.hasNetclass('Power') && (A.intersectsCourtyard('J1') || A.intersectsCourtyard('U3') || A.intersectsCourtyard('U5') || A.intersectsCourtyard('U6'))")
+  (constraint clearance (min 0.2mm)))
+
+# Reinforced insulation: mains to SELV and FE
+(rule "Mains to SELV"
+  (condition "(A.hasNetclass('Mains') || A.hasNetclass('Mains_Discharge')) && !B.hasNetclass('Mains') && !B.hasNetclass('Mains_Discharge')")
+  (constraint clearance (min 6mm))
+  (constraint creepage (min 6mm)))
+
+# Between different mains potentials, including PE and the relay contacts
+(rule "Mains to mains"
+  (condition "A.hasNetclass('Mains') && B.hasNetclass('Mains')")
+  (constraint clearance (min 3mm))
+  (constraint creepage (min 3mm)))
+
+# Same conductor before and after the ferrites FB1 and FB2: no voltage between them
+(rule "Across mains ferrite L"
+  (condition "A.NetName == '/System/Power/L_FUSED' && B.NetName == '/System/Power/L_FILT'")
+  (constraint clearance (min 0.5mm))
+  (constraint creepage (min 0.5mm)))
+(rule "Across mains ferrite N"
+  (condition "A.NetName == '/System/N' && B.NetName == '/System/Power/N_FILT'")
+  (constraint clearance (min 0.5mm))
+  (constraint creepage (min 0.5mm)))
+
+# Node between the discharge resistors R19 and R20 (half the mains voltage, 1206 pads)
+(rule "Discharge node to mains"
+  (condition "A.hasNetclass('Mains_Discharge') && B.hasNetclass('Mains')")
+  (constraint clearance (min 1.5mm))
+  (constraint creepage (min 1.5mm)))
+
+# ESP32-S3-WROOM-1U: thermal vias in the exposed pad, drill 0.2 mm (KiCad footprint)
+(rule "U3 thermal vias"
+  (condition "A.Type == 'Pad' && A.memberOfFootprint('U3') && A.Pad_Number == '41'")
+  (constraint hole_size (min 0.2mm)))

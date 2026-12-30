@@ -3689,7 +3689,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Converter_ACDC:Converter_ACDC_MeanWell_IRM-03-xx_THT"
+		(property "Footprint" "HMS-GW-S3:Converter_ACDC_MeanWell_IRM-03-xx_THT"
 			(at 165.1 73.66 0)
 			(hide yes)
 			(effects

@@ -290,6 +290,52 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "clearance": 0.2,
+        "name": "Mains",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.0,
+        "tuning_profile": "",
+        "via_diameter": 1.6,
+        "via_drill": 0.8
+      },
+      {
+        "clearance": 0.2,
+        "name": "Mains_Discharge",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "clearance": 0.4,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.6,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.3,
+        "name": "USB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3
       }
     ],
     "meta": {
@@ -297,7 +343,84 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Mains",
+        "pattern": "/System/L"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/N"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/PE"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/Power/L_FUSED"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/Power/L_FILT"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/Power/N_FILT"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/RELAY_COM"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/RELAY_NC"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "/System/RELAY_NO"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "unconnected-(X1-Pin_3-Pad3)"
+      },
+      {
+        "netclass": "Mains",
+        "pattern": "unconnected-(X2-Pin_1-Pad1)"
+      },
+      {
+        "netclass": "Mains_Discharge",
+        "pattern": "Net-(R19-Pad2)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/System/USB/USB_VBUS"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/System/USB/USB_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/System/USB/USB_DN"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(J1-D+-PadA6)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(J1-D--PadA7)"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
