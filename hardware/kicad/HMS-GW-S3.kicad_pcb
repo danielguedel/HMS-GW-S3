@@ -159,6 +159,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -276,6 +277,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -531,6 +533,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -635,7 +638,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -683,6 +686,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -787,7 +791,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -835,6 +839,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1151,7 +1156,7 @@
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1223,6 +1228,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1327,7 +1333,7 @@
 			(effects
 				(font
 					(size 0.4 0.4)
-					(thickness 0.06)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1375,6 +1381,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1479,7 +1486,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1517,7 +1524,7 @@
 		(uuid "1d8223d6-9d2f-4c44-bdf6-724818edb9d0")
 		(at 123.45 120.75)
 		(property "Reference" "D2"
-			(at 0 -2 0)
+			(at 3.25 0.05 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "fc22a91e-f585-4b28-b9f3-7e880ede3336")
@@ -1525,6 +1532,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1746,7 +1754,7 @@
 			(uuid "1ff7b330-d087-4188-8aa2-c2456920127d")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -2 0)
+			(at 3.25 0.05 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "201373bb-35ec-4417-baf4-d530807ddd2b")
@@ -1790,6 +1798,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1894,7 +1903,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1941,6 +1950,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2058,6 +2068,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2162,7 +2173,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2209,6 +2220,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2328,6 +2340,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2432,7 +2445,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2480,6 +2493,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2584,7 +2598,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2624,7 +2638,7 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q3"
-			(at 0 -2.4 90)
+			(at 0.05 2.7 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "36e5a57a-11c6-4941-aa7c-2aacbc18c6c6")
@@ -2632,6 +2646,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2941,14 +2956,14 @@
 			(uuid "261fd82f-4dab-4254-ab59-bd697ac0afd1")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "60616919-1283-464d-a9b1-b192b503f716")
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3004,6 +3019,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3108,7 +3124,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3156,6 +3172,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3260,7 +3277,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3307,6 +3324,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3527,6 +3545,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3631,7 +3650,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3677,6 +3696,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4052,6 +4072,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4150,6 +4171,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4254,7 +4276,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4302,6 +4324,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4406,7 +4429,7 @@
 			(effects
 				(font
 					(size 0.4 0.4)
-					(thickness 0.06)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4454,6 +4477,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4558,7 +4582,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4606,6 +4630,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4710,7 +4735,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4758,6 +4783,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4862,7 +4888,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4910,6 +4936,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5014,7 +5041,7 @@
 			(effects
 				(font
 					(size 0.4 0.4)
-					(thickness 0.06)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5062,6 +5089,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5166,7 +5194,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5214,6 +5242,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5387,6 +5416,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5543,6 +5573,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5647,7 +5678,7 @@
 			(effects
 				(font
 					(size 0.4 0.4)
-					(thickness 0.06)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5695,6 +5726,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5799,7 +5831,7 @@
 			(effects
 				(font
 					(size 0.4 0.4)
-					(thickness 0.06)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5847,6 +5879,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5998,6 +6031,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6144,6 +6178,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6460,7 +6495,7 @@
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6514,6 +6549,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6612,6 +6648,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6716,7 +6753,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6764,6 +6801,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6868,7 +6906,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6916,6 +6954,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7020,7 +7059,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7068,6 +7107,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7172,7 +7212,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7218,6 +7258,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7316,6 +7357,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7420,7 +7462,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7468,6 +7510,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7572,7 +7615,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7618,6 +7661,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7780,6 +7824,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7884,7 +7929,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7932,6 +7977,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8036,7 +8082,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8075,7 +8121,7 @@
 		(at 121.29 104.25 90)
 		(descr "Hongfa HF118F, 1 Form C, version 1 (3.2 mm pinning), data sheet 2023 Rev. 2.00 page 239, bottom view mirrored to top view; 11 COM, 12 NC, 14 NO")
 		(property "Reference" "K1"
-			(at 0 -1 90)
+			(at -15.15 -4.59 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "147076c9-9906-4913-b9f1-4efc1fe2dda2")
@@ -8083,6 +8129,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8264,6 +8311,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8368,7 +8416,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8416,6 +8464,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8520,7 +8569,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8568,6 +8617,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8884,7 +8934,7 @@
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8938,6 +8988,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9035,6 +9086,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9161,6 +9213,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9265,7 +9318,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9313,6 +9366,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11048,6 +11102,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11277,6 +11332,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11381,7 +11437,7 @@
 			(effects
 				(font
 					(size 0.4 0.4)
-					(thickness 0.06)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11429,6 +11485,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11533,7 +11590,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11581,6 +11638,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11685,7 +11743,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11733,6 +11791,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12049,7 +12108,7 @@
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12103,6 +12162,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12388,6 +12448,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12492,7 +12553,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12532,14 +12593,15 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at 0 -1.65 180)
+			(at -0.0375 -1.7 0)
 			(unlocked yes)
 			(layer "F.SilkS")
-			(uuid "9aeec746-af90-4dc4-b4d6-851d6f504cbe")
+			(uuid "ea9268e4-36b0-428d-b99f-1619757914b1")
 			(effects
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12548,7 +12610,7 @@
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "713af824-db81-4411-a091-3e3cdf507246")
+			(uuid "764a1ad0-22d3-4094-a8e0-152c31e56625")
 			(effects
 				(font
 					(size 1 1)
@@ -12560,7 +12622,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "6d7cdf29-c621-4144-910f-a263ff31e413")
+			(uuid "c7956641-7e7a-45d9-af2f-23eaf62d2d7c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12571,7 +12633,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b20718cf-4cd9-4946-97d2-dc5564b4bfcb")
+			(uuid "3d35788e-37f3-49b6-a736-c047abbf9deb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12637,14 +12699,14 @@
 			(uuid "9a38f761-2dba-4c88-a300-a0c91ca37325")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "583019f0-4adf-4a46-a095-5e0e99445910")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12692,6 +12754,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12796,7 +12859,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12842,6 +12905,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12938,6 +13002,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13099,6 +13164,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13229,6 +13295,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13348,6 +13415,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13452,7 +13520,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13500,6 +13568,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13816,7 +13885,7 @@
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13872,6 +13941,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13976,7 +14046,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14023,6 +14093,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14420,6 +14491,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14524,7 +14596,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14572,6 +14644,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14676,7 +14749,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14724,6 +14797,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14876,6 +14950,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14980,7 +15055,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15026,6 +15101,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15216,7 +15292,7 @@
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15280,6 +15356,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15384,7 +15461,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15432,6 +15509,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15536,7 +15614,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15582,6 +15660,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16340,7 +16419,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R10"
-			(at 0 -1.65 -90)
+			(at 0 1.65 90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e7862d6a-26a6-4e47-8fcb-1c59f81d3d7e")
@@ -16348,6 +16427,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16445,14 +16525,14 @@
 			(uuid "b77e6318-e1fb-4674-8fc7-8e1aab197331")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 -90)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "3495d2d9-f41d-4935-8294-32de40331cab")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16500,6 +16580,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16604,7 +16685,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16651,6 +16732,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16870,6 +16952,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17026,6 +17109,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17130,7 +17214,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17178,6 +17262,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17282,7 +17367,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17330,6 +17415,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17434,7 +17520,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17480,6 +17566,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17642,6 +17729,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17746,7 +17834,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17794,6 +17882,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17898,7 +17987,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17946,6 +18035,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18050,7 +18140,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18098,6 +18188,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18364,7 +18455,7 @@
 			(effects
 				(font
 					(size 0.72 0.72)
-					(thickness 0.11)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18444,6 +18535,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18548,7 +18640,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18596,6 +18688,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18700,7 +18793,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18748,6 +18841,7 @@
 				(font
 					(size 1 1)
 					(line_spacing 0)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18852,7 +18946,7 @@
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.08)
+					(thickness 0.15)
 				)
 			)
 		)

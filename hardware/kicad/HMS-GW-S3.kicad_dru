@@ -88,10 +88,19 @@
   (constraint text_height (min 1.0mm))
   (constraint text_thickness (min 0.15mm)))
 
-# Texts 0.15 mm from pads, component outlines and other texts; covered tracks do not count
+# Texts 0.15 mm from pads, component outlines and other texts; covered tracks do not count. Only texts on
+# the silkscreen, not those of the assembly drawing (F.Fab)
 (rule "Silkscreen text clearance"
-  (condition "(A.Type == 'Text' || A.Type == 'Field') && (B.Type == 'Pad' || B.Layer == 'F.Silkscreen' || B.Layer == 'B.Silkscreen')")
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen') && (B.Type == 'Pad' || B.Layer == 'F.Silkscreen' || B.Layer == 'B.Silkscreen')")
   (constraint silk_clearance (min 0.15mm)))
+
+# Texts outside the courtyards: 0.05 mm to the own part, 0.25 mm to other parts
+(rule "Text to courtyard"
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen') && (B.Layer == 'F.Courtyard' || B.Layer == 'B.Courtyard')")
+  (constraint silk_clearance (min 0.05mm)))
+(rule "Text to courtyard of another part"
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen') && (B.Layer == 'F.Courtyard' || B.Layer == 'B.Courtyard') && A.Parent != B.Parent")
+  (constraint silk_clearance (min 0.25mm)))
 
 # Texts 0.15 mm from the copper ring of vias, measured from the hole as above
 (rule "Text to via 0.5 on F.Silkscreen"

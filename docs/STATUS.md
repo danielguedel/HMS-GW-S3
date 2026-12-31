@@ -128,8 +128,9 @@ Next steps:
       Relay contacts: copper areas 3.5 mm wide with 45° corners from X2 to K1, COM on F.Cu, NC on B.Cu, NO on
       both. **Not finished:** the filled areas are only 2.55 mm (COM, near FB1) and 2.34 mm (NC, near C3)
       wide, because they keep 3 mm to C1, FB1 and C3. Moving these parts (b) should solve it; refill and measure
-      again. To be done in the KiCad GUI: group K1, D2, Q3, R9, R10 with tracks and vias; the reference
-      texts of Q3 and R10 are moved at the end.
+      again. To be done in the KiCad GUI: group K1, D2, Q3, R9, R10 with tracks and vias.
+      Reference texts of the group placed 2026-12-31, stroke 0.15 mm on all 94 parts; the texts of the other
+      groups follow with their tracks. The details of the text rule are still [PROPOSED].
       Konnect cannot move or delete vias; that is done in the GUI.
    b) Next: mains input and U1. Draft made 2026-12-30 in a copy, DRC there without new errors, shown to
       the user, **not confirmed and not yet on the PCB**. Mains copper keeps x >= 136.0 mm beside the relay.

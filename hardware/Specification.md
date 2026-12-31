@@ -366,12 +366,19 @@ Net classes (signals and supplies **[FIXED]**, user, 2026-12-30; the other value
   not count. Straight track from the centre of the pad; every GND pad has its own via. Checked by the rule
   file.
 - Texts on the silkscreen, **[FIXED]** (user, 2026-12-31): 1.0 mm high, stroke 0.15 mm (JLCPCB's minimum, read
-  2026-12-31), never smaller. Outside the outline, centred on the part, parallel to its edge and as close as
-  allowed: 0.15 mm to pads, outlines, copper rings of vias and other texts. Lying parts: below (0°), if
-  occupied above; upright parts: left (90°), if occupied right. If both sides are occupied, on a free short
-  side, left before right, below before above. Without space the text is left out and shown only in the
-  assembly drawing. Covered tracks and the courtyard do not count. Size and distances are checked by the
-  rule file.
+  2026-12-31), never smaller. Outside the courtyard, centred on the part, parallel to its edge and as close
+  as allowed. If centred is not possible, flush with a corner of the outline. Without space the text is left
+  out and shown only in the assembly drawing. Covered tracks do not count. Size and distances are checked by
+  the rule file.
+- Texts on the silkscreen, details, **[PROPOSED]**:
+  - Distances: 0.05 mm to the courtyard of the own part, 0.25 mm to the courtyards of other parts (so that
+    it is clear which part the text belongs to), 0.15 mm to pads, outlines, copper rings of vias and other
+    texts.
+  - Side: lying parts below (0°), otherwise above; upright parts left (90°), otherwise right; then a short
+    side, right before left, below before above, the direction still follows the part. Large parts such as
+    the relay: on the short side of pin 1, 0°. The corner comes only after all centred positions.
+  - Grid 0.1 mm for the texts, rounded so that all distances are kept, at most 0.05 mm off the centre. The
+    parts themselves stay where the straight tracks need them.
 - USB: own field calculation without solder mask for the stack-up above (0.21 mm to the plane on L2): 90 to 92 Ω
   differential. With 0.2 mm tracks it would be 106 to 108 Ω.
 - Relay contacts (8 A), **[FIXED]** (user, 2026-12-30): copper areas 3.5 mm wide with 45° corners, COM on
