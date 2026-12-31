@@ -366,10 +366,12 @@ Net classes (signals and supplies **[FIXED]**, user, 2026-12-30; the other value
   not count. Straight track from the centre of the pad; every GND pad has its own via. Checked by the rule
   file.
 - Texts on the silkscreen, **[FIXED]** (user, 2026-12-31): 1.0 mm high, stroke 0.15 mm (JLCPCB's minimum, read
-  2026-12-31), never smaller. Outside the outline of the part and next to it, preferably right, then left,
-  above, below; 0.15 mm to pads, outlines, copper rings of vias and other texts. Only 0° or 90°; the texts of
-  a group on one line. Without space the text is left out and shown only in the assembly drawing. Covered
-  tracks and the courtyard do not count. Size and distances are checked by the rule file.
+  2026-12-31), never smaller. Outside the outline, centred on the part, parallel to its edge and as close as
+  allowed: 0.15 mm to pads, outlines, copper rings of vias and other texts. Lying parts: below (0°), if
+  occupied above; upright parts: left (90°), if occupied right. If both sides are occupied, on a free short
+  side, left before right, below before above. Without space the text is left out and shown only in the
+  assembly drawing. Covered tracks and the courtyard do not count. Size and distances are checked by the
+  rule file.
 - USB: own field calculation without solder mask for the stack-up above (0.21 mm to the plane on L2): 90 to 92 Ω
   differential. With 0.2 mm tracks it would be 106 to 108 Ω.
 - Relay contacts (8 A), **[FIXED]** (user, 2026-12-30): copper areas 3.5 mm wide with 45° corners, COM on

@@ -82,9 +82,10 @@ in the [hardware specification](../Specification.md). The rules follow
 - Buttons accessible with the enclosure open.
 - Test points for all supplies and important signals (`+5V`, `+3V3`, `GND`, UART0 TX/RX,
   relay driver).
-- Reference texts: 1.0 mm high, stroke 0.15 mm, next to the part (right, left, above, below), 0.15 mm to
-  pads, outlines, vias and other texts, only 0° or 90°, one line per group; left out if there is no space
-  (specification section 8). Placed after the tracks of a group.
+- Reference texts: 1.0 mm high, stroke 0.15 mm, centred on the part, parallel to its edge, as close as allowed
+  (0.15 mm to pads, outlines, vias and other texts). Lying parts below (0°), otherwise above; upright parts
+  left (90°), otherwise right; then a free short side; left out if there is no space (specification
+  section 8). Placed after the tracks of a group; target positions as temporary texts on User.Comments.
 - Silkscreen: terminal labels, version, date, mounting direction, symbols (font Mooretronics, see 2).
 
 ## 4. Checks and Output
