@@ -370,7 +370,7 @@ Net classes (signals and supplies **[FIXED]**, user, 2026-12-30; the other value
   as allowed. If centred is not possible, flush with a corner of the outline. Without space the text is left
   out and shown only in the assembly drawing. Covered tracks do not count. Size and distances are checked by
   the rule file.
-- Texts on the silkscreen, details, **[PROPOSED]**:
+- Texts on the silkscreen, details, **[FIXED]** (user, 2026-12-31):
   - Distances: 0.05 mm to the courtyard of the own part, 0.25 mm to the courtyards of other parts (so that
     it is clear which part the text belongs to), 0.15 mm to pads, outlines, copper rings of vias and other
     texts.
