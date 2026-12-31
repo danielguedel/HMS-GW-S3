@@ -80,3 +80,41 @@
   (layer "B.Silkscreen")
   (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter > 0.8mm")
   (constraint physical_clearance (min 0.55mm)))
+
+# Texts on the silkscreen (hardware/Specification.md section 8; JLCPCB, read 2026-12-31): at least
+# 1.0 mm high, stroke 0.15 mm
+(rule "Silkscreen text size"
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen')")
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm)))
+
+# Texts 0.15 mm from pads, component outlines and other texts; covered tracks do not count
+(rule "Silkscreen text clearance"
+  (condition "(A.Type == 'Text' || A.Type == 'Field') && (B.Type == 'Pad' || B.Layer == 'F.Silkscreen' || B.Layer == 'B.Silkscreen')")
+  (constraint silk_clearance (min 0.15mm)))
+
+# Texts 0.15 mm from the copper ring of vias, measured from the hole as above
+(rule "Text to via 0.5 on F.Silkscreen"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Via' && (B.Type == 'Text' || B.Type == 'Field') && A.Diameter <= 0.5mm")
+  (constraint physical_clearance (min 0.25mm)))
+(rule "Text to via 0.8 on F.Silkscreen"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Via' && (B.Type == 'Text' || B.Type == 'Field') && A.Diameter > 0.5mm && A.Diameter <= 0.8mm")
+  (constraint physical_clearance (min 0.35mm)))
+(rule "Text to via 1.6 on F.Silkscreen"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Via' && (B.Type == 'Text' || B.Type == 'Field') && A.Diameter > 0.8mm")
+  (constraint physical_clearance (min 0.55mm)))
+(rule "Text to via 0.5 on B.Silkscreen"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Via' && (B.Type == 'Text' || B.Type == 'Field') && A.Diameter <= 0.5mm")
+  (constraint physical_clearance (min 0.25mm)))
+(rule "Text to via 0.8 on B.Silkscreen"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Via' && (B.Type == 'Text' || B.Type == 'Field') && A.Diameter > 0.5mm && A.Diameter <= 0.8mm")
+  (constraint physical_clearance (min 0.35mm)))
+(rule "Text to via 1.6 on B.Silkscreen"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Via' && (B.Type == 'Text' || B.Type == 'Field') && A.Diameter > 0.8mm")
+  (constraint physical_clearance (min 0.55mm)))
