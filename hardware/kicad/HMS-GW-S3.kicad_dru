@@ -47,11 +47,11 @@
   (condition "A.Type == 'Pad' && A.memberOfFootprint('U3') && A.Pad_Number == '41'")
   (constraint hole_size (min 0.2mm)))
 
-# Vias next to pads (hardware/Specification.md section 8): copper ring 0.20 mm from the pad, also on
-# the same net. The solder mask opening is as large as the pad (expansion 0).
+# Vias next to pads (hardware/Specification.md section 8): copper ring 0.35 mm from the pad, also on
+# the same net, because the vias are filled with solder mask (JLCPCB). The solder mask opening is as large as the pad (expansion 0).
 (rule "Via ring to pad"
   (condition "A.Type == 'Via' && B.Type == 'Pad'")
-  (constraint physical_clearance (min 0.2mm)))
+  (constraint physical_clearance (min 0.35mm)))
 
 # Copper ring 0.15 mm from the component outline on the silkscreen. On this layer KiCad measures from
 # the hole, so the width of the ring is added: 0.5/0.3 mm: 0.10, 0.8/0.4 mm: 0.20, 1.6/0.8 mm: 0.40.

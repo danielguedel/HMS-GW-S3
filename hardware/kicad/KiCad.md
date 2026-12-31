@@ -58,9 +58,9 @@ in the [hardware specification](../Specification.md). The rules follow
 **Routing**
 - 45° corners. Tracks leave pads and vias straight; no bend inside the copper.
 - Route symmetrically; differential pairs mirror-symmetric.
-- Vias next to pads: copper ring on the clearance line of the pad (0.20 mm, class Power 0.40 mm). If the
-  silkscreen outline or a solder mask opening is in the way, behind it with 0.15 mm to the ring; texts and
-  courtyard do not count (specification section 8, checked by the rule file).
+- Vias next to pads: copper ring 0.35 mm from every pad (vias are filled with solder mask), 0.15 mm from the
+  component outline on the silkscreen, otherwise behind it; texts and courtyard do not count
+  (specification section 8, checked by the rule file). Holes of vias at most 0.5 mm.
 
 **Mains and low voltage**
 - Mains area and low voltage spatially separated with a continuous isolation zone. No track and

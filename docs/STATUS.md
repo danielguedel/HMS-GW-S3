@@ -121,8 +121,10 @@ Next steps:
    a) The placement is not final (user, 2026-12-30): it is optimised group by group together with the
       tracks; X1, X2 and X4 are fixed and belong to no group. Footprints stay as they are for now.
       Relay driver done 2026-12-31: K1, D2 and Q3 stay in place, R9 and R10 moved next to Q3, tracks and GND
-      vias after the new via rule (specification section 8: 0.5/0.3 mm, copper ring 0.20 mm from the pad,
+      vias after the new via rule (specification section 8: 0.5/0.3 mm, copper ring 0.35 mm from the pad,
       0.15 mm from the silkscreen outline). The GND vias wait for the plane on L2.
+      Vias are filled with solder mask against moisture (user, 2026-12-31). To be decided with the mains input:
+      vias of the class Mains, since a 0.8 mm hole cannot be filled (at most 0.5 mm).
       Relay contacts: copper areas 3.5 mm wide with 45° corners from X2 to K1, COM on F.Cu, NC on B.Cu, NO on
       both. **Not finished:** the filled areas are only 2.55 mm (COM, near FB1) and 2.34 mm (NC, near C3)
       wide, because they keep 3 mm to C1, FB1 and C3. Moving these parts (b) should solve it; refill and measure

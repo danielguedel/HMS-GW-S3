@@ -333,9 +333,11 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Copper | outer layers 35 µm, inner layers 17.5 µm (JLCPCB standard for 4 layers; user, 2026-12-30) | [FIXED] |
 | Material | FR4, Tg ≥ 130 °C, CTI ≥ 175, UL94-V0, RoHS | [FIXED] |
 | Surface | ENIG | [FIXED] |
-| Solder mask | white, vias tented and filled | [FIXED] |
+| Vias | filled with solder mask and covered on both sides (JLCPCB "Plugged"), so that no moisture gets in; no epoxy filling (user, 2026-12-31). JLCPCB's conditions (read 2026-12-31): hole at most 0.5 mm, no solder mask opening on the via, at least 0.35 mm to other openings. The thermal vias in the pad of U3 cannot be filled this way | [FIXED] |
+| Vias of the class Mains | the 0.8 mm hole is too large for filling, at most 0.5 mm | [OPEN] |
+| Solder mask colour | white or another colour (user, 2026-12-31: not decided). JLCPCB needs a web of 0.13 mm for white and black, 0.10 mm for green, red, yellow, blue and purple (read 2026-12-31); the via rule below leaves 0.35 mm and fits all of them | [OPEN] |
 | Solder mask expansion | 0, as in ECL9370-S3 (user, 2026-12-31) | [FIXED] |
-| Silkscreen | black, both sides | [FIXED] |
+| Silkscreen | both sides [FIXED]; colour follows the solder mask, black on white | [OPEN] |
 | Minimum track / gap | 0.2 mm / 0.2 mm for signals (user, 2026-12-30; first design: 0.6 mm / 0.4 mm, stays for supplies) | [FIXED] |
 | Quality | IPC-A-600 class 2, UL 796, electrically tested | [FIXED] |
 | Outline | milled, from the ME housing drawing | [FIXED], drawing [OPEN] |
@@ -356,12 +358,13 @@ Net classes (signals and supplies **[FIXED]**, user, 2026-12-30; the other value
 | Mains | L, N, PE, relay contacts, free pins of X1 and X2 | 2.0 mm | rule file (6) | 1.6 / 0.8 mm |
 | Mains_Discharge | node between R19 and R20 | 0.5 mm | rule file (6) | 0.8 / 0.4 mm |
 
-- Vias next to pads, **[FIXED]** (user, 2026-12-31): the copper ring of the via lies on the clearance line of
-  the pad, 0.20 mm from the pad (class Power: 0.40 mm, 0.20 mm at J1, U3, U5, U6), also on the same net.
-  If the component outline on the silkscreen or a solder mask opening is in the way, the via goes behind
-  it, ring at least 0.15 mm away. Reference texts (moved at the end) and the courtyard do not count.
-  Straight track from the centre of the pad; every GND pad has its own via. The rule file checks 0.20 mm to
-  pads and 0.15 mm to the outline.
+- Vias next to pads, **[FIXED]** (user, 2026-12-31): the copper ring of the via keeps 0.35 mm to every solder
+  mask opening, so to every pad (expansion 0), also on the same net and for all net classes, because the
+  vias are filled with solder mask. JLCPCB does not say whether it measures from the hole or the ring; the
+  ring is the safe reading. The ring keeps 0.15 mm to the component outline on the silkscreen; if the
+  outline is in the way, the via goes behind it. Reference texts (moved at the end) and the courtyard do
+  not count. Straight track from the centre of the pad; every GND pad has its own via. Checked by the rule
+  file.
 - USB: own field calculation without solder mask for the stack-up above (0.21 mm to the plane on L2): 90 to 92 Ω
   differential. With 0.2 mm tracks it would be 106 to 108 Ω.
 - Relay contacts (8 A), **[FIXED]** (user, 2026-12-30): copper areas 3.5 mm wide with 45° corners, COM on
