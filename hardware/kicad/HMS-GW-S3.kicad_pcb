@@ -91,7 +91,7 @@
 			(copper_finish "None")
 			(dielectric_constraints no)
 		)
-		(pad_to_mask_clearance 0.05)
+		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
 			(front yes)
@@ -12506,11 +12506,11 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "ac0421f1-f510-4ae0-84f9-d89e6b170a26")
-		(at 124.15 128.05 90)
+		(at 125.0625 127.3 180)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R9"
-			(at 0 -1.65 90)
+			(at 0 -1.65 180)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9aeec746-af90-4dc4-b4d6-851d6f504cbe")
@@ -12522,7 +12522,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 0 1.65 90)
+			(at 0 1.65 180)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12535,7 +12535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6d7cdf29-c621-4144-910f-a263ff31e413")
@@ -12546,7 +12546,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b20718cf-4cd9-4946-97d2-dc5564b4bfcb")
@@ -12557,7 +12557,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12573,16 +12573,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.227065 -0.735)
-			(end 0.227064 -0.735)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "F.SilkS")
-			(uuid "7b6dff83-2a22-47cb-adcf-92f5222506b8")
-		)
-		(fp_line
 			(start -0.227065 0.735)
 			(end 0.227064 0.735)
 			(stroke
@@ -12591,6 +12581,16 @@
 			)
 			(layer "F.SilkS")
 			(uuid "0ef1282f-aabf-4d1e-aaf3-704f45f5d08c")
+		)
+		(fp_line
+			(start -0.227065 -0.735)
+			(end 0.227064 -0.735)
+			(stroke
+				(width 0.12)
+				(type default)
+			)
+			(layer "F.SilkS")
+			(uuid "7b6dff83-2a22-47cb-adcf-92f5222506b8")
 		)
 		(fp_rect
 			(start -1.68 -0.95)
@@ -12615,7 +12615,7 @@
 			(uuid "9a38f761-2dba-4c88-a300-a0c91ca37325")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "583019f0-4adf-4a46-a095-5e0e99445910")
@@ -12627,7 +12627,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.9125 0 90)
+			(at -0.9125 0 180)
 			(size 1.024999 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
@@ -12635,7 +12635,7 @@
 			(uuid "47088ef7-5c16-4959-a282-49f9ec283e0d")
 		)
 		(pad "2" smd roundrect
-			(at 0.912499 0 90)
+			(at 0.912499 0 180)
 			(size 1.024999 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
@@ -16314,11 +16314,11 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "d4e80195-a43c-4fdd-93bb-1cb3b7e92fa0")
-		(at 121.95 128.05 -90)
+		(at 122.15 126 -90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R10"
-			(at 0 -1.65 270)
+			(at 0 -1.65 -90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "e7862d6a-26a6-4e47-8fcb-1c59f81d3d7e")
@@ -16330,7 +16330,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 1.649999 270)
+			(at 0 1.649999 -90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16343,7 +16343,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d25ea6b3-21c0-4494-ab7c-33fd5ad54c81")
@@ -16354,7 +16354,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "80587aed-03b2-4562-a845-6286a2393752")
@@ -16365,7 +16365,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 270)
+			(at 0 0 -90)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16423,7 +16423,7 @@
 			(uuid "b77e6318-e1fb-4674-8fc7-8e1aab197331")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 -90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "3495d2d9-f41d-4935-8294-32de40331cab")
@@ -19210,20 +19210,60 @@
 		(uuid "bf464b5d-1f03-4c50-b0ca-ec69d1cd453b")
 	)
 	(segment
-		(start 117.48 116.8)
-		(end 117.48 120.75)
-		(width 0.6)
+		(start 122.15 126.9125)
+		(end 121 126.9125)
+		(width 0.5)
 		(layer "F.Cu")
-		(net "+5V")
-		(uuid "2ff493dd-2241-4bd4-8e13-1b3c923b7dd1")
+		(net "GND")
+		(uuid "01497d2c-236f-4203-926d-f41fb38f4dd5")
 	)
 	(segment
-		(start 117.48 120.75)
+		(start 126.05 125.0875)
+		(end 127.2 125.0875)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "d7a4ea6f-422c-4f69-9a0d-84917722e381")
+	)
+	(via
+		(at 121 126.9125)
+		(size 0.5)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "7415d485-be33-425d-a734-d760164bbe78")
+	)
+	(via
+		(at 127.2 125.0875)
+		(size 0.5)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "91b0c8fd-0d2f-4c92-bf32-0d7eae554da6")
+	)
+	(segment
+		(start 118.48 120.75)
 		(end 121.8 120.75)
 		(width 0.6)
 		(layer "F.Cu")
 		(net "+5V")
-		(uuid "83c7ff8f-77eb-497f-86d7-ef20f77f347d")
+		(uuid "01073690-1950-4bf3-a103-d089903d05da")
+	)
+	(segment
+		(start 117.48 119.75)
+		(end 118.48 120.75)
+		(width 0.6)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "90069b79-7116-4a8a-b2d3-6606905e3265")
+	)
+	(segment
+		(start 117.48 116.8)
+		(end 117.48 119.75)
+		(width 0.6)
+		(layer "F.Cu")
+		(net "+5V")
+		(uuid "b996fd1a-f350-4a40-bff1-6f169b47bd84")
 	)
 	(segment
 		(start 125.1 116.8)
@@ -19234,20 +19274,20 @@
 		(uuid "44e445e4-cbde-40d6-b372-7f1ee5c64f4e")
 	)
 	(segment
-		(start 124.15 127.1375)
-		(end 121.95 127.1375)
+		(start 124.15 125.0875)
+		(end 124.15 127.3)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(Q3-B)")
-		(uuid "0cf2a9e1-4ed3-49a4-b6bf-465bb6a51185")
+		(uuid "123b0bd6-ea22-48b0-81ad-8856a4317f1a")
 	)
 	(segment
 		(start 124.15 125.0875)
-		(end 124.15 127.1375)
+		(end 122.15 125.0875)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(Q3-B)")
-		(uuid "72e5faf5-9a4c-499a-b478-5c5b652f9955")
+		(uuid "db9e9aa6-21a8-40a5-8362-13ad880f9c2c")
 	)
 	(zone
 		(net "/System/RELAY_COM")

@@ -46,3 +46,37 @@
 (rule "U3 thermal vias"
   (condition "A.Type == 'Pad' && A.memberOfFootprint('U3') && A.Pad_Number == '41'")
   (constraint hole_size (min 0.2mm)))
+
+# Vias next to pads (hardware/Specification.md section 8): copper ring 0.20 mm from the pad, also on
+# the same net. The solder mask opening is as large as the pad (expansion 0).
+(rule "Via ring to pad"
+  (condition "A.Type == 'Via' && B.Type == 'Pad'")
+  (constraint physical_clearance (min 0.2mm)))
+
+# Copper ring 0.15 mm from the component outline on the silkscreen. On this layer KiCad measures from
+# the hole, so the width of the ring is added: 0.5/0.3 mm: 0.10, 0.8/0.4 mm: 0.20, 1.6/0.8 mm: 0.40.
+# Texts are not of the type Graphic and do not count.
+(rule "Via 0.5 to outline on F.Silkscreen"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter <= 0.5mm")
+  (constraint physical_clearance (min 0.25mm)))
+(rule "Via 0.8 to outline on F.Silkscreen"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter > 0.5mm && A.Diameter <= 0.8mm")
+  (constraint physical_clearance (min 0.35mm)))
+(rule "Via 1.6 to outline on F.Silkscreen"
+  (layer "F.Silkscreen")
+  (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter > 0.8mm")
+  (constraint physical_clearance (min 0.55mm)))
+(rule "Via 0.5 to outline on B.Silkscreen"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter <= 0.5mm")
+  (constraint physical_clearance (min 0.25mm)))
+(rule "Via 0.8 to outline on B.Silkscreen"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter > 0.5mm && A.Diameter <= 0.8mm")
+  (constraint physical_clearance (min 0.35mm)))
+(rule "Via 1.6 to outline on B.Silkscreen"
+  (layer "B.Silkscreen")
+  (condition "A.Type == 'Via' && B.Type == 'Graphic' && A.Diameter > 0.8mm")
+  (constraint physical_clearance (min 0.55mm)))

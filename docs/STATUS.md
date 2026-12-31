@@ -120,8 +120,15 @@ Next steps:
    smaller pad 3 are in the project and on the PCB. Still to be done, in this order:
    a) The placement is not final (user, 2026-12-30): it is optimised group by group together with the
       tracks; X1, X2 and X4 are fixed and belong to no group. Footprints stay as they are for now.
-      Relay done: K1 stays in place, copper areas 3.5 mm wide with 45° corners from X2 to K1, COM on
-      F.Cu, NC on B.Cu, NO on both, driver tracks between K1, D2, Q3, R9 and R10.
+      Relay driver done 2026-12-31: K1, D2 and Q3 stay in place, R9 and R10 moved next to Q3, tracks and GND
+      vias after the new via rule (specification section 8: 0.5/0.3 mm, copper ring 0.20 mm from the pad,
+      0.15 mm from the silkscreen outline). The GND vias wait for the plane on L2.
+      Relay contacts: copper areas 3.5 mm wide with 45° corners from X2 to K1, COM on F.Cu, NC on B.Cu, NO on
+      both. **Not finished:** the filled areas are only 2.55 mm (COM, near FB1) and 2.34 mm (NC, near C3)
+      wide, because they keep 3 mm to C1, FB1 and C3. Moving these parts (b) should solve it; refill and measure
+      again. To be done in the KiCad GUI: group K1, D2, Q3, R9, R10 with tracks and vias; the reference
+      texts of Q3 and R10 are moved at the end.
+      Konnect cannot move or delete vias; that is done in the GUI.
    b) Next: mains input and U1. Draft made 2026-12-30 in a copy, DRC there without new errors, shown to
       the user, **not confirmed and not yet on the PCB**. Mains copper keeps x >= 136.0 mm beside the relay.
       - Positions (rotation unchanged): F1 141.55/71.7, C1 139.55/86.2, C2 148.45/86.2, FB1 137/91.75,

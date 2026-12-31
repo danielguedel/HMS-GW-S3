@@ -334,6 +334,7 @@ All terminals are Phoenix Contact, pluggable (header on the PCB, plug on the wir
 | Material | FR4, Tg ≥ 130 °C, CTI ≥ 175, UL94-V0, RoHS | [FIXED] |
 | Surface | ENIG | [FIXED] |
 | Solder mask | white, vias tented and filled | [FIXED] |
+| Solder mask expansion | 0, as in ECL9370-S3 (user, 2026-12-31) | [FIXED] |
 | Silkscreen | black, both sides | [FIXED] |
 | Minimum track / gap | 0.2 mm / 0.2 mm for signals (user, 2026-12-30; first design: 0.6 mm / 0.4 mm, stays for supplies) | [FIXED] |
 | Quality | IPC-A-600 class 2, UL 796, electrically tested | [FIXED] |
@@ -349,12 +350,18 @@ Net classes (signals and supplies **[FIXED]**, user, 2026-12-30; the other value
 
 | Class | Nets | Track | Clearance | Via / drill |
 |---|---|---|---|---|
-| Default | signals, GND (plane) | 0.2 mm | 0.2 mm | 0.6 / 0.3 mm |
+| Default | signals, GND (plane) | 0.2 mm | 0.2 mm | 0.5 / 0.3 mm |
 | Power | +5V, +3V3, USB_VBUS | 0.6 mm | 0.4 mm; 0.2 mm between pads and at J1, U3, U5, U6 | 0.8 / 0.4 mm |
-| USB | D+/D− before and after U5 | 0.3 mm, pair gap 0.2 mm | 0.2 mm | 0.6 / 0.3 mm |
+| USB | D+/D− before and after U5 | 0.3 mm, pair gap 0.2 mm | 0.2 mm | 0.5 / 0.3 mm |
 | Mains | L, N, PE, relay contacts, free pins of X1 and X2 | 2.0 mm | rule file (6) | 1.6 / 0.8 mm |
 | Mains_Discharge | node between R19 and R20 | 0.5 mm | rule file (6) | 0.8 / 0.4 mm |
 
+- Vias next to pads, **[FIXED]** (user, 2026-12-31): the copper ring of the via lies on the clearance line of
+  the pad, 0.20 mm from the pad (class Power: 0.40 mm, 0.20 mm at J1, U3, U5, U6), also on the same net.
+  If the component outline on the silkscreen or a solder mask opening is in the way, the via goes behind
+  it, ring at least 0.15 mm away. Reference texts (moved at the end) and the courtyard do not count.
+  Straight track from the centre of the pad; every GND pad has its own via. The rule file checks 0.20 mm to
+  pads and 0.15 mm to the outline.
 - USB: own field calculation without solder mask for the stack-up above (0.21 mm to the plane on L2): 90 to 92 Ω
   differential. With 0.2 mm tracks it would be 106 to 108 Ω.
 - Relay contacts (8 A), **[FIXED]** (user, 2026-12-30): copper areas 3.5 mm wide with 45° corners, COM on
